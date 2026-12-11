@@ -24,7 +24,7 @@
 		"@tiptap/starter-kit": "3.31.3"
 	},
 	"devDependencies": {
-		"@playwright/test": "1.63.0",
+		"@playwright/test": "1.65.2",
 		"@sveltejs/adapter-node": "5.5.8",
 		"@sveltejs/kit": "2.70.4",
 		"@sveltejs/vite-plugin-svelte": "7.3.2",
