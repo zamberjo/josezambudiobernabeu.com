@@ -154,8 +154,7 @@ crawlers that gather AI training data out (GPTBot, ClaudeBot, Google-Extended, C
 Each company runs its search crawler under a separate user agent, so blocking training does not
 drop the site from ChatGPT search, Perplexity or Google. The file also states those terms in the
 format of [contentsignals.org](https://contentsignals.org) (`search=yes, ai-input=yes,
-ai-train=no`), as a comment: Lighthouse fails its robots.txt audit on a `Content-Signal`
-directive.
+ai-train=no`), with a `Content-Signal` directive in the `User-agent: *` group.
 
 `robots.txt` is a request that well-behaved crawlers honour. Enforcing it needs a proxy in front
 of Firebase Hosting, which cannot filter by user agent: Cloudflare's AI Crawl Control can block

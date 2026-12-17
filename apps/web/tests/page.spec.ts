@@ -135,6 +135,7 @@ test('robots.txt keeps AI training crawlers out and lets search in', async ({ re
 	for (const agent of ['Googlebot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'])
 		expect(groupOf(agent)).toBeUndefined();
 	expect(groupOf('\\*')).toMatch(/^Allow: \/$/m);
+	expect(groupOf('\\*')).toMatch(/^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m);
 	expect(robots).toContain('Sitemap: https://josezambudiobernabeu.com/sitemap.xml');
 });
 
