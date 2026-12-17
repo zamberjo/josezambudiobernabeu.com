@@ -7,8 +7,9 @@ export default defineConfig({
 	// CI must not pass by accident: a forgotten test.only fails the run.
 	forbidOnly: ci,
 	// In CI, a line per test in the job log and annotations on the PR, plus
-	// the HTML report the workflow uploads when something fails.
-	reporter: ci ? [['github'], ['list'], ['html', { open: 'never' }]] : 'list',
+	// the HTML report the workflow uploads when something fails, with only the
+	// failed and flaky tests in it.
+	reporter: ci ? [['github'], ['list'], ['html', { open: 'never', onlyFailures: true }]] : 'list',
 	use: {
 		// The trace of a failed test is in the HTML report: DOM, network and console.
 		trace: ci ? 'retain-on-failure' : 'off'
