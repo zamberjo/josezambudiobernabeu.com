@@ -3,12 +3,8 @@
 # Search engines and AI search assistants may crawl and cite this site.
 # Using its content to train AI models is not allowed.
 #
-# The same terms as a Content Signals Policy line (https://contentsignals.org):
-#
-#   Content-Signal: search=yes, ai-input=yes, ai-train=no
-#
-# It stays a comment because robots.txt validators, Lighthouse among them,
-# reject the directive as unknown.
+# The Content-Signal line below states the same terms in the format of the
+# Content Signals Policy (https://contentsignals.org).
 
 # Crawlers that collect training data. Their search counterparts
 # (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
@@ -33,6 +29,7 @@ User-agent: img2dataset
 Disallow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://josezambudiobernabeu.com/sitemap.xml
