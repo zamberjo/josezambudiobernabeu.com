@@ -33,6 +33,28 @@ export default [
 		}
 	},
 	{
+		// Type information, for the rules below that need it. The files outside
+		// every tsconfig.json fall back to the default project.
+		files: ['**/*.ts', '**/*.svelte'],
+		languageOptions: {
+			parserOptions: {
+				projectService: {
+					allowDefaultProject: [
+						'vitest.config.ts',
+						'apps/*/playwright.config.ts',
+						'apps/web/scripts/*.ts'
+					]
+				},
+				tsconfigRootDir: import.meta.dirname,
+				extraFileExtensions: ['.svelte']
+			}
+		},
+		rules: {
+			// A dependency update that deprecates something we call fails the lint.
+			'@typescript-eslint/no-deprecated': 'error'
+		}
+	},
+	{
 		files: ['**/*.svelte'],
 		languageOptions: {
 			parserOptions: {

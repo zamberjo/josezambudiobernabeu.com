@@ -190,6 +190,9 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
   `export let`.
 - `*.svelte.ts` rune modules need the TS parser, which `eslint.config.js` sets explicitly; the
   svelte parser cannot read them.
+- `@typescript-eslint/no-deprecated` is an error, so a dependency update that deprecates something
+  we call fails the lint. It needs type information: a new `.ts` file outside every `tsconfig.json`
+  goes in `allowDefaultProject` in `eslint.config.js`.
 - Tailwind utilities with arbitrary `clamp()` values carry the fluid type scale. Prefer the theme
   tokens (`px-gutter`, `py-band`, `text-ink`, `bg-accent`) over re-deriving values.
 - Playwright specs live in `apps/web/tests/` and run against a production build, not the dev
