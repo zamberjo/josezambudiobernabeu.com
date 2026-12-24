@@ -90,6 +90,8 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
   `<dialog>` instead and moves the URL there with SvelteKit shallow routing (`pushState`,
   `page.state.reader`); Esc, the back button and browser Back all close it and restore `/` (or
   `/en`). `Article.svelte` is the one article view, shared by the dialog and the post page.
+  In the dialog, its index scrolls without a history entry and a neighbouring post replaces the
+  current one, so the reader always owns exactly one entry.
   `Seo.svelte` writes each page's title, description, canonical, Open Graph/Twitter tags (with the
   post's own share card or the default card `static/assets/og.png` as the image) and JSON-LD
   (`Person` on home, `BlogPosting` on posts). Drafts never reach a build: `toPortfolioView` drops
@@ -115,9 +117,10 @@ into a section would reintroduce that gap.
 The design is the **Modernist** system from a Claude Design canvas: `--color-bg` off-white,
 `--color-accent` red, Archivo at weights 400–900, square corners, 2px rules between sections.
 
-The blog redesign (phase 7 of `docs/plan-mejoras.md`) starts from a private artifact with
-screenshots of the site and the brief for Claude Design:
-https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh. Update that artifact instead of creating another.
+The blog (article page, reader and Blog band) follows proposal A of a private Claude Design canvas:
+https://claude.ai/artifact/TeWWgWYUp7f8arqECRWuUc. The brief and the screenshots it started from are
+in https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh; update those artifacts instead of creating
+others.
 
 ### Where things live
 
@@ -143,10 +146,14 @@ https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh. Update that artifact instead 
   `apps/backoffice/src/lib/components/RichTextEditor.svelte`, which has an HTML source mode.
   They are sanitised at build time and injected by `BlogReader.svelte` with `{@html}`. The view
   model (`PostView`) carries only the rendered article, never the raw `body`, so unsanitised
-  markup never reaches the page data. Article typography is `.article` in `app.css`; a new
-  allowed tag means editing the renderer's allow-list and that stylesheet. Adding a site section or
+  markup never reaches the page data. The renderer returns the opening
+  paragraph or quote apart (`lead`), so anything that needs the whole article joins `lead + html`,
+  as the RSS feed does. The article's layout and typography are the `.post*` classes in `app.css`:
+  container queries, as the page and the dialog share them, with each block's width set by its
+  tag. A new allowed tag means editing the renderer's allow-list and that stylesheet. Adding a site section or
   UI string means editing `site.ts` (domain), the `site_section` enum (migration) if it is a new
-  section, the descriptors in `forms.ts`, and the snapshot.
+  section, the descriptors in `forms.ts`, and the snapshot. A new UI string also needs a value in
+  `UI_DEFAULTS`: the database does not have it yet, and without one the next deploy would fail.
 - `apps/web/src/lib/components/` has one component per section plus `SectionHeading`, `Tag` and
   `ImageSlot`.
 - Images follow a naming convention instead of a manifest: an optimised image is

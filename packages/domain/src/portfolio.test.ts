@@ -7,6 +7,7 @@ import {
 	bandNumbers,
 	featuredPost,
 	isReadable,
+	neighboursOf,
 	readingMinutes,
 	toPortfolioView,
 	type ArticleRenderer
@@ -30,7 +31,12 @@ const post = (overrides: Partial<Post> = {}): Post => ({
 const parsePost = parseWith(entitySchemas.posts);
 
 /** Stands in for the HTML adapter: marks what it was given so the test can see it ran. */
-const render: ArticleRenderer = (html) => ({ html: `[${html}]`, outline: [], words: 1 });
+const render: ArticleRenderer = (html) => ({
+	lead: '',
+	html: `[${html}]`,
+	outline: [],
+	words: 1
+});
 
 const valid = (): Portfolio => {
 	const result = parsePortfolio(snapshot);
@@ -49,6 +55,16 @@ describe('the content snapshot', () => {
 		const result = parsePortfolio(broken);
 		expect(result.ok).toBe(false);
 		if (!result.ok) expect(result.error.issues[0]?.path).toBe('skills.0.detail.en');
+	});
+
+	it('fills interface strings the store does not have yet, and only those', () => {
+		const older = structuredClone(snapshot) as { site: { ui: Record<string, unknown> } };
+		delete older.site.ui.keepReading;
+		const result = parsePortfolio(older);
+		expect(result.ok && result.value.site.ui.keepReading.es).toBe('Seguir leyendo');
+
+		delete older.site.ui.read;
+		expect(parsePortfolio(older).ok).toBe(false);
 	});
 
 	it('rejects duplicate natural keys', () => {
@@ -111,11 +127,46 @@ describe('read model', () => {
 	it('renders every language of every post through the injected renderer', () => {
 		const view = toPortfolioView({ ...valid(), posts: [post()] }, render);
 		expect(view.blog?.featured?.article.en).toEqual({
+			lead: '',
 			html: '[<p>Body</p>]',
 			outline: [],
 			words: 1,
 			minutes: 1
 		});
+	});
+
+	it('lists the other posts newest first, with undated drafts ahead', () => {
+		const posts = [
+			post({ slug: 'first', date: '2026-01-01' }),
+			post({ slug: 'third', date: '2026-03-01' }),
+			post({ slug: 'second', date: '2026-02-01' }),
+			post({ slug: 'draft', status: 'draft', date: null })
+		];
+		const view = toPortfolioView({ ...valid(), posts }, render, { drafts: true });
+		expect(view.blog?.featured?.slug).toBe('third');
+		expect(view.blog?.others.map((p) => p.slug)).toEqual(['draft', 'second', 'first']);
+	});
+
+	it('links each post to the one before and the one after it', () => {
+		const posts = [
+			post({ slug: 'second', date: '2026-02-01' }),
+			post({ slug: 'first', date: '2026-01-01' }),
+			post({ slug: 'third', date: '2026-03-01' })
+		];
+		const blog = toPortfolioView({ ...valid(), posts }, render).blog!;
+		const slugs = (slug: string) => {
+			const { previous, next } = neighboursOf(blog, slug);
+			return [previous?.slug, next?.slug];
+		};
+		expect(slugs('first')).toEqual([undefined, 'second']);
+		expect(slugs('second')).toEqual(['first', 'third']);
+		expect(slugs('third')).toEqual(['second', undefined]);
+	});
+
+	it('gives a lone post, or an unknown one, no neighbours', () => {
+		const blog = toPortfolioView({ ...valid(), posts: [post()] }, render).blog!;
+		for (const slug of ['a-post', 'nope'])
+			expect(neighboursOf(blog, slug)).toEqual({ previous: undefined, next: undefined });
 	});
 
 	it('drops the blog band, its nav link and renumbers when there are no posts', () => {

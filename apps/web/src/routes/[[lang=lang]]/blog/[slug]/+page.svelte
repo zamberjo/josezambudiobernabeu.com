@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { alternatePaths, isIndexable, localePath, shareCardPath } from '@jzb/domain';
+	import {
+		alternatePaths,
+		isIndexable,
+		localePath,
+		neighboursOf,
+		shareCardPath
+	} from '@jzb/domain';
 	import { lang, t } from '$lib/i18n.svelte';
 	import { motionRoot } from '$lib/motion.svelte';
 	import Article from '$lib/components/Article.svelte';
@@ -13,6 +19,9 @@
 	const view = $derived(data.view);
 	const post = $derived(data.post);
 	const site = $derived(view.site);
+	const neighbours = $derived(
+		view.blog ? neighboursOf(view.blog, post.slug) : { previous: undefined, next: undefined }
+	);
 	const origin = $derived(site.footer.siteUrl);
 	const absolute = (path: string) => new URL(path, origin).href;
 
@@ -65,9 +74,9 @@
 {/snippet}
 
 <div use:motionRoot class="overflow-x-clip bg-bg">
-	<SiteNav links={view.nav} base={home} />
+	<SiteNav links={view.nav} menu={site.ui.menu} base={home} />
 	<main>
-		<Article {post} ui={site.ui} site={site.footer.site} {back} priority />
+		<Article {post} ui={site.ui} {neighbours} {back} priority />
 	</main>
 	<SiteFooter
 		footer={site.footer}

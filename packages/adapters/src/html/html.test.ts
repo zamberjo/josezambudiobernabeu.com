@@ -5,14 +5,15 @@ describe('article renderer', () => {
 	it('keeps the formatting an editor produces', () => {
 		const source =
 			'<p>Hola <strong>mundo</strong> y <a href="https://x.dev">un enlace</a></p><ul><li>uno</li></ul><pre><code class="language-py">print(1)</code></pre>';
-		expect(render(source).html).toBe(source);
+		const { lead, html } = render(source);
+		expect(lead + html).toBe(source.replace('<pre>', '<pre tabindex="0">'));
 	});
 
 	it('drops scripts, handlers, styles and javascript: URLs', () => {
-		const { html } = render(
+		const { lead, html } = render(
 			'<p onclick="x()" style="color:red">a</p><script>alert(1)</script><a href="javascript:alert(1)">b</a><iframe src="https://evil"></iframe>'
 		);
-		expect(html).toBe('<p>a</p><a>b</a>');
+		expect(lead + html).toBe('<p>a</p><a>b</a>');
 	});
 
 	it('numbers the h2s, as anchors and as text, and indexes them', () => {
@@ -25,6 +26,27 @@ describe('article renderer', () => {
 			{ id: 'post-01', number: '01', text: 'Intro' },
 			{ id: 'post-02', number: '02', text: 'El problema' }
 		]);
+	});
+
+	it('sets the opening paragraph or quote apart as the lede', () => {
+		expect(render('<p>Uno <em>dos</em></p>\n<p>Tres</p>')).toMatchObject({
+			lead: '<p>Uno <em>dos</em></p>',
+			html: '\n<p>Tres</p>'
+		});
+		expect(render('<blockquote><p>Cita ñ</p></blockquote><p>x</p>').lead).toBe(
+			'<blockquote><p>Cita ñ</p></blockquote>'
+		);
+		for (const source of ['<h2>Uno</h2><p>x</p>', '<p><img src="/a.png" alt="" /></p><p>x</p>', ''])
+			expect(render(source).lead).toBe('');
+	});
+
+	it('lets wide tables scroll, leaving code that mentions one alone', () => {
+		const { html } = render(
+			'<h2>a</h2><table><tbody><tr><td>1</td></tr></tbody></table><p>&lt;table&gt;</p>'
+		);
+		expect(html).toContain('<div class="table-scroll"><table><tbody>');
+		expect(html).toContain('</table></div>');
+		expect(html).toContain('<p>&lt;table&gt;</p>');
 	});
 
 	it('counts the words a reader reads, not the markup', () => {

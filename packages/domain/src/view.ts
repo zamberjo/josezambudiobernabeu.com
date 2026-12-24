@@ -36,6 +36,13 @@ export const featuredPost = <P extends Pick<Post, 'status' | 'date'>>(
 		.filter((post) => post.status === 'published')
 		.toSorted((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
 
+/**
+ * Newest first. A post without a date is a draft still to come, so it counts
+ * as newer than any published one; ties keep the later stored one first.
+ */
+export const newestFirst = <P extends Pick<Post, 'date'>>(posts: readonly P[]): P[] =>
+	posts.toReversed().toSorted((a, b) => (b.date ?? '9999').localeCompare(a.date ?? '9999'));
+
 /** A post only opens the reader once it actually has a body written. */
 export const isReadable = (post: Post): boolean => LOCALES.some((lang) => hasText(post.body[lang]));
 
@@ -45,7 +52,14 @@ export type OutlineEntry = { id: string; number: string; text: string };
  * An article body made safe to inject, with its headings indexed for the side
  * nav and its words counted (the renderer has the parser, so it counts).
  */
-export type RenderedArticle = { html: string; outline: OutlineEntry[]; words: number };
+export type RenderedArticle = {
+	/** The opening paragraph or quote, set apart as the lede; empty if it opens with anything else. */
+	lead: string;
+	/** Everything after the lede. */
+	html: string;
+	outline: OutlineEntry[];
+	words: number;
+};
 
 /** A rendered article plus what the page derives from it. */
 export type ArticleView = RenderedArticle & { minutes: number };
@@ -128,7 +142,9 @@ export const toPortfolioView = (
 		site: portfolio.site,
 		nav: portfolio.site.nav.links.filter((link) => link.href !== '#blog' || hasPosts),
 		bands: bandNumbers(rendered),
-		blog: hasPosts ? { featured, others: posts.filter((post) => post !== featured) } : null,
+		blog: hasPosts
+			? { featured, others: newestFirst(posts.filter((post) => post !== featured)) }
+			: null,
 		experience: portfolio.experience,
 		skills: portfolio.skills,
 		projects: orderProjects(portfolio.projects)
@@ -146,6 +162,19 @@ export const postPages = (view: PortfolioView): PostView[] =>
 				(post): post is PostView => post !== undefined && post.readable
 			)
 		: [];
+
+export type Neighbours = { previous: PostView | undefined; next: PostView | undefined };
+
+/** The posts published just before and just after this one, to keep reading from its foot. */
+export const neighboursOf = (view: BlogView, slug: string): Neighbours => {
+	const posts = newestFirst(
+		[...view.others, ...(view.featured ? [view.featured] : [])].filter((post) => post.readable)
+	);
+	const at = posts.findIndex((post) => post.slug === slug);
+	return at === -1
+		? { previous: undefined, next: undefined }
+		: { previous: posts[at + 1], next: posts[at - 1] };
+};
 
 /** Only published posts are meant to be found. */
 export const isIndexable = (post: Pick<Post, 'status'>): boolean => post.status === 'published';

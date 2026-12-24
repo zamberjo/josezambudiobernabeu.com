@@ -49,7 +49,7 @@
 <!-- The single motion root: it carries the scroll-velocity --skew and --squash
      that individual elements read in their own transforms. -->
 <div use:motionRoot class="overflow-x-clip bg-bg">
-	<SiteNav links={view.nav} />
+	<SiteNav links={view.nav} menu={ui.menu} />
 	<main>
 		<Hero hero={site.hero} social={site.social.links} />
 		<CodeLoop />
@@ -59,7 +59,6 @@
 				number={band('blog')}
 				blog={view.blog}
 				intro={site.blog.intro}
-				site={site.footer.site}
 				{ui}
 			/>
 		{/if}

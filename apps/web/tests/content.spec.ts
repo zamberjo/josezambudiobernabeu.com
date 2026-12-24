@@ -60,13 +60,22 @@ test('the reader renders the post body and index from the content', async ({ pag
 	test.skip(readable.length === 0, 'no post with a body written yet');
 
 	await page.goto('/en');
-	await page.getByRole('link', { name: 'Read', exact: true }).click();
+	await page.getByRole('link', { name: /^Read: / }).click();
 
 	const reader = page.getByRole('dialog');
 	await expect(reader).toBeVisible();
 	await expect(reader.getByRole('navigation', { name: 'In this post' })).toBeVisible();
 	// The build-time renderer numbers the headings, so the first one always leads with 01.
 	await expect(reader.getByRole('heading', { name: /^01 — / })).toBeVisible();
+
+	// The index scrolls the reader without a history entry of its own, so
+	// closing still leads home.
+	const last = reader.getByRole('navigation', { name: 'In this post' }).getByRole('link').last();
+	await last.click();
+	await expect(last).toHaveAttribute('aria-current', 'true');
+	await page.keyboard.press('Escape');
+	await expect(reader).toBeHidden();
+	await expect(page).toHaveURL(/\/en$/);
 });
 
 test('skills come from the content, featured projects lead the grid', async ({ page }) => {

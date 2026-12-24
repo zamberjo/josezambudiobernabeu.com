@@ -88,7 +88,7 @@ test('the blog reader opens at the post URL and closes with Escape or Back', asy
 	await expect(reader).toBeHidden();
 
 	// Opening moves the address bar to the post's own page, without leaving home.
-	await page.getByRole('link', { name: 'Read', exact: true }).click();
+	await page.getByRole('link', { name: /^Read: / }).click();
 	await expect(reader).toBeVisible();
 	await expect(page).toHaveURL(/\/en\/blog\/[a-z0-9-]+$/);
 
@@ -97,10 +97,24 @@ test('the blog reader opens at the post URL and closes with Escape or Back', asy
 	await expect(page).toHaveURL(/\/en$/);
 
 	// The browser's Back button closes it too.
-	await page.getByRole('link', { name: 'Read', exact: true }).click();
+	await page.getByRole('link', { name: /^Read: / }).click();
 	await expect(reader).toBeVisible();
 	await page.goBack();
 	await expect(reader).toBeHidden();
+});
+
+test('on a phone the sections open from the menu button', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/');
+	const link = page.getByRole('navigation').getByRole('link', { name: 'Experiencia' });
+	await expect(link).toBeHidden();
+
+	await page.getByRole('button', { name: 'Menú' }).click();
+	await expect(link).toBeVisible();
+	await link.click();
+	await expect(link).toBeHidden();
+	await expect(page).toHaveURL(/#experiencia$/);
+	await expect(page.locator('#experiencia')).toBeInViewport();
 });
 
 test('the home page carries its canonical URL and social card', async ({ page }) => {
