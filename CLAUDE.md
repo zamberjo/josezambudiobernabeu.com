@@ -245,7 +245,8 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
   we call fails the lint. It needs type information: a new `.ts` file outside every `tsconfig.json`
   goes in `allowDefaultProject` in `eslint.config.js`.
 - The skills in `.agents/skills/` and their links in `.claude/skills/` are third-party and stay out of
-  git; only `skills-lock.json` is committed. `npx autoskills install --frozen-lockfile -a claude-code`
+  git; only `skills-lock.json` is committed. The exception is the project's own `figuras-blog`, on
+  how to write a post's charts and diagrams; another one of ours needs its own line in `.gitignore`. `npx autoskills install --frozen-lockfile -a claude-code`
   installs them from it. Where a skill and this file disagree, this file wins.
 - Playwright specs live in `apps/web/tests/` and run against a production build, not the dev
   server. `page.spec.ts` covers structure and behaviour (sections, language toggle, the reader

@@ -18,4 +18,5 @@ playwright-report/
 .lighthouseci/
 
 .agents/
-.claude/skills/
+.claude/skills/*
+!.claude/skills/figuras-blog/
