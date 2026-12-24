@@ -306,6 +306,56 @@
 	],
 	"projects": [
 		{
+			"name": "Cotos - backend",
+			"featured": true,
+			"projectUrl": "https://github.com/zamberjo/cotos_backend",
+			"productionUrl": null,
+			"technologies": [
+				"nodejs",
+				"docker",
+				"socket.io",
+				"Google App Engine",
+				"github",
+				"github-actions"
+			],
+			"description": {
+				"es": "El servidor de un juego de cartas, con Node.js, Express y Socket.io.",
+				"en": "The server of a card game, with Node.js, Express and Socket.io."
+			}
+		},
+		{
+			"name": "Cotos - web",
+			"featured": true,
+			"projectUrl": "https://github.com/zamberjo/cotos_web",
+			"productionUrl": null,
+			"technologies": [
+				"reactjs",
+				"bootstrap",
+				"docker",
+				"socket.io",
+				"react-redux",
+				"redux-saga",
+				"Google App Engine",
+				"github",
+				"github-actions"
+			],
+			"description": {
+				"es": "El mismo juego en el navegador, con React, Redux y Socket.io.",
+				"en": "The same game in the browser, with React, Redux and Socket.io."
+			}
+		},
+		{
+			"name": "Cotos - IA",
+			"featured": false,
+			"projectUrl": "https://github.com/zamberjo/cotos_ia",
+			"productionUrl": null,
+			"technologies": ["rlcard", "github"],
+			"description": {
+				"es": "Una red que aprende a jugar a Cotos, con RLCard. En fase inicial.",
+				"en": "A network that learns to play Cotos, with RLCard. At an early stage."
+			}
+		},
+		{
 			"name": "josezambudiobernabeu.com",
 			"featured": true,
 			"projectUrl": "https://github.com/zamberjo/josezambudiobernabeu.com",
