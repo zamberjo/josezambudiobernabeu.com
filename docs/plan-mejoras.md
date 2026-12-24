@@ -145,7 +145,8 @@ y aparece en el sitemap; la versión EN es rastreable.
 - [x] **6.2** `404.html` propio, coherente con el diseño. **Hecho** en la rama del backend.
 - [x] **6.3** Skip-link al contenido principal y repaso de `:focus-visible` en nav, tarjetas y el
       reader. **Hecho**: además, nada enfocado queda debajo de la barra.
-- [ ] **6.4** Test de accesibilidad con `@axe-core/playwright` en el spec, corriendo en CI.
+- [x] **6.4** Test de accesibilidad con `@axe-core/playwright` en el spec, corriendo en CI.
+      **Hecho**, con posts de ejemplo para que el blog y el lector también se prueben.
 - [x] **6.5** Presupuesto de rendimiento (Lighthouse CI) sobre el preview de cada PR. **Hecho**
       en la rama del backend, sobre el build de producción en vez del preview.
 

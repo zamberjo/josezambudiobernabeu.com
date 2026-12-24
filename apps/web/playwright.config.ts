@@ -1,6 +1,15 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
+import content from './tests/content.ts';
 
 const ci = !!process.env.CI;
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 3000);
+
+const cache = join(import.meta.dirname, 'node_modules/.cache');
+const contentFile = join(cache, 'test-content.json');
+mkdirSync(cache, { recursive: true });
+writeFileSync(contentFile, JSON.stringify(content));
 
 export default defineConfig({
 	testDir: './tests',
@@ -18,11 +27,11 @@ export default defineConfig({
 		// The repo is pnpm-only (there is no npm lockfile), so the specs build and
 		// serve through pnpm too. They run against the production build, never the
 		// dev server, because the site is prerendered.
-		command: 'pnpm run build && pnpm run preview --port 3000',
-		port: 3000,
+		command: `pnpm run build && pnpm run preview --port ${port} --strictPort`,
+		port,
 		reuseExistingServer: !ci,
-		// Always the committed snapshot: the specs assert what content/portfolio.json
-		// says, whatever source the surrounding build uses.
-		env: { CONTENT_SOURCE: 'json' }
+		// Always the committed snapshot plus the sample posts, whatever source the
+		// surrounding build uses.
+		env: { CONTENT_SOURCE: 'json', CONTENT_FILE: contentFile }
 	}
 });

@@ -41,7 +41,7 @@ CI: `lint.yaml` runs on pull requests: lint, check and unit tests; the Playwrigh
 report is uploaded when it fails); and Lighthouse. `deploy.yaml` runs on push to `main`,
 `workflow_dispatch` and `repository_dispatch: content-published` (the backoffice's Publish
 button). It checks, runs the unit tests and the Playwright suite as a gate, builds, and deploys to
-Firebase Hosting. Playwright always builds from the snapshot (`webServer.env` in
+Firebase Hosting. Playwright always builds from the snapshot and its sample posts (`webServer.env` in
 `apps/web/playwright.config.ts`), so the specs test the code whatever the content source. It builds
 from Supabase when the `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` secrets exist, and from the
 snapshot otherwise. It also needs `FIREBASE_SERVICE_ACCOUNT_JOSEZAMBUDIOBERNABEU`. PR previews
@@ -246,7 +246,9 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
   installs them from it. Where a skill and this file disagree, this file wins.
 - Playwright specs live in `apps/web/tests/` and run against a production build, not the dev
   server. `page.spec.ts` covers structure and behaviour (sections, language toggle, the reader
-  dialog); `content.spec.ts` asserts `content/portfolio.json` really drives the page.
+  dialog); `content.spec.ts` asserts the content really drives the page; `a11y.spec.ts` runs axe. They
+  test `content/portfolio.json` plus `tests/sample-posts.ts`, since the snapshot has no posts.
+  `PLAYWRIGHT_PORT` changes the port when 3000 is taken.
 - Workspace packages are TypeScript source (no build step) and import each other's files with
   explicit `.ts` extensions (`allowImportingTsExtensions`, `erasableSyntaxOnly`), so Node can run
   the scripts in `packages/adapters/scripts` directly.

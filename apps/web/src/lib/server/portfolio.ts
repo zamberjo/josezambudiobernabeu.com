@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { building, dev } from '$app/env';
 import { loadPortfolioView, type PortfolioReader, type ReadError } from '@jzb/application';
 import { jsonPortfolioReader } from '@jzb/adapters/json';
@@ -17,10 +18,12 @@ type Source = 'json' | 'supabase';
 /** Strategy table: one reader factory per content source. */
 const readers: Record<Source, () => PortfolioReader> = {
 	// The snapshot lives at the repo root, shared with the seed script, the unit
-	// tests and the backoffice.
+	// tests and the backoffice. CONTENT_FILE is the Playwright suite's.
 	json: () =>
-		jsonPortfolioReader(
-			async () => (await import('../../../../../content/portfolio.json')).default
+		jsonPortfolioReader(async () =>
+			process.env.CONTENT_FILE
+				? JSON.parse(await readFile(process.env.CONTENT_FILE, 'utf8'))
+				: (await import('../../../../../content/portfolio.json')).default
 		),
 	// The publishable key only reads the `api` views; row level security keeps
 	// everything else out of reach even if it leaked.

@@ -17,6 +17,7 @@
 		"og:image": "node scripts/og-image.ts"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
 		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-static": "4.0.2",
 		"@sveltejs/kit": "3.7.0",
