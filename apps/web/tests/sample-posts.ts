@@ -16,6 +16,11 @@ const body = (text: string) => `
 <blockquote><p>${text}</p></blockquote>
 <figure><img src="${cover}" alt="Una portada"><figcaption>${text}</figcaption></figure>
 <h2>Tres</h2>
+<pre><code class="language-mermaid">flowchart LR
+  A["&lt;b&gt;Registro&lt;/b&gt;&lt;br/&gt;Alguien lo modifica"] --&gt; B["&lt;b&gt;bus.bus&lt;/b&gt;&lt;br/&gt;Una vez"]
+  B --&gt;|lee| C[Conexión 1]
+  B --&gt;|lee| D[Conexión 100]
+  caption: ${text}</code></pre>
 ${`<p>${text}</p>\n`.repeat(12)}`;
 
 const post = (slug: string, status: Post['status'], date: string | null): Post => ({

@@ -80,6 +80,26 @@ test('the reader renders the post body and index from the content', async ({ pag
 	await expect(page).toHaveURL(/\/en$/);
 });
 
+test('a diagram reads at phone width, scrolling in its own box', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto('/blog/sample-new');
+	const diagram = page.locator('.diagram');
+	await expect(diagram.getByRole('img')).toHaveAccessibleName(/bus\.bus Una vez → Conexión 1/);
+
+	const {
+		scale,
+		scrolls,
+		page: overflow
+	} = await diagram.evaluate((box) => ({
+		scale: box.querySelector('svg')!.getScreenCTM()!.a,
+		scrolls: box.scrollWidth > box.clientWidth,
+		page: document.documentElement.scrollWidth - innerWidth
+	}));
+	expect(scale).toBeGreaterThan(0.99);
+	expect(scrolls).toBe(true);
+	expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test('skills come from the content, featured projects lead the list', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('#skills li')).toHaveCount(6);

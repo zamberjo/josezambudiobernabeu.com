@@ -83,3 +83,51 @@ describe('article renderer', () => {
 		expect(html).toContain('loading="lazy"');
 	});
 });
+
+describe('diagrams', () => {
+	const block = (source: string) =>
+		`<p>Uno dos</p><pre><code class="language-mermaid">${source}</code></pre>`;
+
+	it('draws a mermaid block, described in words and with its caption', () => {
+		const { html, words } = render(
+			block(
+				'flowchart LR\n  A[Registro] --&gt; B["bus &amp; cola"]\n  B --&gt;|lee| C[Conexión]\n  caption: De 1 a 2 &lt; 3'
+			)
+		);
+		expect(html).toMatch(/^<figure><div class="diagram" tabindex="0"><svg role="img"/);
+		expect(html).toContain(
+			'aria-label="Registro → bus &amp; cola; bus &amp; cola → Conexión (lee)"'
+		);
+		expect(html).toContain('<figcaption>De 1 a 2 &lt; 3</figcaption></figure>');
+		expect(html).not.toContain('language-mermaid');
+		expect(words).toBe(2);
+	});
+
+	it('is self-contained: no styles, variables or outside requests', () => {
+		const { html } = render(
+			block('flowchart TD\n  subgraph F[Fase]\n  A --&gt; B\n  end\n  B --&gt; C[(db)]')
+		);
+		expect(html).not.toMatch(/<style|var\(|https?:|@import/);
+	});
+
+	it('gives each diagram its own arrow heads', () => {
+		const one = block('flowchart LR\n  A --&gt; B');
+		const { html } = render(one + one);
+		expect(html).toContain('id="arrow-1"');
+		expect(html).toContain('url(#arrow-2)');
+	});
+
+	it('lets no markup through from the source', () => {
+		const { html } = render(
+			block(
+				'flowchart LR\n  A["&lt;script&gt;x()&lt;/script&gt;"] --&gt; B\n  style A fill:red" onload="x()'
+			)
+		);
+		expect(html).not.toMatch(/<script| onload="/);
+	});
+
+	it('fails with the source when it cannot be drawn', () => {
+		expect(() => render(block('no es mermaid'))).toThrow(/Invalid "mermaid" block.*no es mermaid/s);
+		expect(() => render(block('flowchart LR\n  A--&gt;B'))).toThrow(/space on each side/);
+	});
+});
