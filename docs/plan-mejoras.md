@@ -143,8 +143,8 @@ y aparece en el sitemap; la versión EN es rastreable.
       `Referrer-Policy`, `Permissions-Policy`, HSTS. Objetivo A+ en securityheaders.com.
       **Hecho** en #52; la CSP lleva hashes por página (`kit.csp`).
 - [x] **6.2** `404.html` propio, coherente con el diseño. **Hecho** en la rama del backend.
-- [ ] **6.3** Skip-link al contenido principal y repaso de `:focus-visible` en nav, tarjetas y el
-      reader.
+- [x] **6.3** Skip-link al contenido principal y repaso de `:focus-visible` en nav, tarjetas y el
+      reader. **Hecho**: además, nada enfocado queda debajo de la barra.
 - [ ] **6.4** Test de accesibilidad con `@axe-core/playwright` en el spec, corriendo en CI.
 - [x] **6.5** Presupuesto de rendimiento (Lighthouse CI) sobre el preview de cada PR. **Hecho**
       en la rama del backend, sobre el build de producción en vez del preview.

@@ -200,6 +200,7 @@ others.
   shared by the backoffice's Media page and `pnpm images:optimize`.
 - Images in rows are grey and ease into colour while their row is hovered or focused. Inside a post
   they are always in colour. The About portrait is always grey.
+- Every page has a `<main id="main" tabindex="-1">`, the target of the skip link in `+layout.svelte`.
 - Small text uses `accent-700`/`neutral-700`, and white text sits on `accent-600`: the base
   `accent` red is below AA contrast at body sizes. The base red stays for large
   display type and rules.

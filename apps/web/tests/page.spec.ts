@@ -151,6 +151,57 @@ test('on a phone the sections open from the menu button', async ({ page }) => {
 	await expect(link).toHaveAttribute('aria-current', 'true');
 });
 
+test('the first Tab stop skips the bar, on every page', async ({ page }) => {
+	for (const [path, name] of [
+		['/', 'Saltar al contenido'],
+		['/en', 'Skip to content'],
+		['/no-existe', 'Saltar al contenido'],
+		['/en/nope', 'Skip to content']
+	] as const) {
+		await page.goto(path);
+		await page.waitForLoadState('networkidle');
+		const skip = page.getByRole('link', { name });
+		await expect(skip).not.toBeInViewport();
+		await page.keyboard.press('Tab');
+		await expect(skip).toBeFocused();
+		await expect(skip).toBeInViewport();
+		await page.keyboard.press('Enter');
+		await expect(page.locator('main')).toBeFocused();
+		await page.keyboard.press('Tab');
+		await expect(page.locator('main :focus')).toBeVisible();
+	}
+});
+
+test('every Tab stop is marked and never under the bar', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	for (const width of [390, 1440]) {
+		await page.setViewportSize({ width, height: 600 });
+		await page.goto('/');
+		const stops = await page.locator('main :is(a, button, [tabindex="0"])').count();
+		await page.locator('main').focus();
+		// Forwards and then back: going up is when a stop can land under the bar.
+		for (const [key, presses] of [
+			['Tab', stops],
+			['Shift+Tab', stops - 1]
+		] as const) {
+			for (let press = 0; press < presses; press++) {
+				await page.keyboard.press(key);
+				const { name, marked, top } = await page.evaluate(() => {
+					const focused = document.activeElement!;
+					const box = focused.closest('.row') ?? focused;
+					return {
+						name: focused.textContent,
+						marked: [focused, box].some((el) => parseFloat(getComputedStyle(el).outlineWidth) >= 3),
+						top: box.getBoundingClientRect().top - document.querySelector('.bar')!.clientHeight
+					};
+				});
+				expect(marked, `${name} has a focus ring`).toBe(true);
+				expect(top, `${name} clears the bar`).toBeGreaterThanOrEqual(0);
+			}
+		}
+	}
+});
+
 test('with reduced motion the page is complete and still', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');

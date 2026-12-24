@@ -69,7 +69,7 @@
 
 <div class="site">
 	<SiteNav links={view.nav} menu={site.ui.menu} base={home} current="#blog" />
-	<main>
+	<main id="main" tabindex="-1">
 		<Article {post} ui={site.ui} {neighbours} {back} priority />
 	</main>
 	<SiteFooter footer={site.footer} social={site.social.links} hasPosts={view.blog !== null} />

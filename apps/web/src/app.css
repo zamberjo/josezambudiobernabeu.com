@@ -67,6 +67,21 @@
 
    Layered as components, so a utility still wins. */
 @layer components {
+	.skip {
+		position: fixed;
+		top: 0;
+		left: 0;
+		z-index: 10;
+		padding: 1rem;
+		background: var(--color-ink);
+		color: var(--color-bg);
+		font-weight: 700;
+
+		&:not(:focus) {
+			translate: 0 -100%;
+		}
+	}
+
 	.site {
 		/* The whole type scale: small, text, row title, section title, huge. */
 		--text-1: 0.9375rem;
@@ -100,6 +115,16 @@
 		& :focus-visible {
 			outline: 3px solid var(--color-ink);
 			outline-offset: 3px;
+		}
+
+		& main {
+			outline: 0;
+			scroll-margin-top: var(--bar);
+		}
+
+		/* A focused element never stops under the bar. */
+		& > :not(.bar) :is(a, button, summary, pre) {
+			scroll-margin-block: calc(var(--bar) + 2rem) 2rem;
 		}
 
 		& :is(h1, h2, h3, .title) {
