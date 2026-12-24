@@ -151,6 +151,28 @@ y aparece en el sitemap; la versión EN es rastreable.
 
 _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro categorías.
 
+## Fase 7 — Blog: diseño y figuras (mejoras futuras)
+
+- [ ] **7.1** Rediseñar la página de artículo para aprovechar el ancho. Hoy, en el post de orjson,
+      quedan 453 px vacíos entre el índice y el texto a 1440 px (696 px a 1920), y el texto empieza
+      240 px por debajo de la primera pantalla. Sin portada sale un recuadro gris. Las capturas y
+      el encargo para Claude Design están en
+      [este artifact](https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh) (privado).
+- [ ] **7.2** Bloques `mermaid` y `chart` en los posts, convertidos en build a SVG estático con
+      los colores y la fuente del sitio: beautiful-mermaid para los diagramas y ECharts para los
+      gráficos. La prueba dio SVG de 6,4 y 1,6 KB, sin JavaScript en el navegador. Hay que
+      quitar el `@import` de Google Fonts que añade beautiful-mermaid. Incluye tests y
+      documentación. Los anchos de las figuras salen de 7.1.
+- [ ] **7.3** Skill del proyecto para escribir esos bloques: qué tipo de figura elegir, pasos
+      agrupados por fase y una aclaración corta en cada caja.
+- [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
+
+Archify queda descartado como base: no usa los colores ni la fuente del sitio, no hace gráficos de
+datos y su SVG de prueba pesó 253 KB. Puede servir para un diagrama suelto exportado como imagen.
+
+_Aceptación_: a 1440 × 900 se lee el primer párrafo sin hacer scroll, con y sin portada; las figuras
+se leen a 390 px de ancho y la CSP no cambia.
+
 ---
 
 ## Fuera de alcance, y por qué
