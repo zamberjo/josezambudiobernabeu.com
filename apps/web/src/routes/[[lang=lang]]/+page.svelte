@@ -3,6 +3,7 @@
 	import { lang, t } from '$lib/i18n.svelte';
 	import About from '$lib/components/About.svelte';
 	import Blog from '$lib/components/Blog.svelte';
+	import CodeBand from '$lib/components/CodeBand.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import Quote from '$lib/components/Quote.svelte';
 	import Row from '$lib/components/Row.svelte';
@@ -10,6 +11,7 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import SiteNav from '$lib/components/SiteNav.svelte';
+	import SocialLinks from '$lib/components/SocialLinks.svelte';
 
 	let { data } = $props();
 
@@ -41,7 +43,17 @@
 <div class="site">
 	<SiteNav links={view.nav} menu={ui.menu} />
 	<main>
-		<Hero hero={site.hero} social={site.social.links} {ui} hasPosts={view.blog !== null} />
+		<Hero names={site.hero.names} title={t(site.hero.headline)}>
+			<p class="large">{t(site.hero.tagline)}</p>
+			<p class="actions">
+				{#if view.blog}
+					<a class="button primary" href="#blog">{t(ui.readBlog)}</a>
+				{/if}
+				<a class={['button', !view.blog && 'primary']} href="#projects">{t(ui.seeProjects)}</a>
+			</p>
+			<SocialLinks links={site.social.links} />
+		</Hero>
+		<CodeBand />
 		<About title={ui.aboutTitle} about={site.about} />
 		{#if view.blog}
 			<Blog blog={view.blog} {ui} />

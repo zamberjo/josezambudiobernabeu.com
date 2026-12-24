@@ -117,13 +117,33 @@ test('on a phone the sections open from the menu button', async ({ page }) => {
 	await expect(link).toHaveAttribute('aria-current', 'true');
 });
 
+test('with reduced motion the page is complete and still', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+	await expect(page.locator('.names > :first-child')).toHaveCSS('opacity', '1');
+	await expect(page.locator('#estudios .content')).toHaveCSS('opacity', '1');
+});
+
+test('every section has arrived once it is read', async ({ page }) => {
+	await page.goto('/');
+	for (const id of ['sobre-mi', 'projects', 'experiencia', 'skills', 'estudios']) {
+		// The end of the page is the tight case: the last section cannot scroll any higher.
+		await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+		await expect(page.locator(`#${id} > .content`)).toHaveCSS('opacity', '1');
+	}
+});
+
 test('nothing overflows sideways, at any width', async ({ page }) => {
+	// In their final place: on their way in, sections start off to one side.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('/');
 	for (const width of [320, 390, 768, 959, 960, 1440, 1920, 2560]) {
 		await page.setViewportSize({ width, height: 800 });
 		const cut = await page.evaluate(() =>
 			[...document.querySelectorAll('.site *')]
-				.filter((el) => el.checkVisibility() && el.getBoundingClientRect().right > innerWidth + 1)
+				.filter((el) => el.checkVisibility() && !el.closest('[aria-hidden=true]'))
+				.filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
 				.map((el) => el.outerHTML.slice(0, 80))
 		);
 		expect(cut, `at ${width}px`).toEqual([]);

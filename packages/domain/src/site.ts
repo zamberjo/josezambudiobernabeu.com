@@ -92,6 +92,8 @@ export const siteSectionSchemas = {
 	social: v.strictObject({ links: v.array(LinkSchema) }),
 	nav: v.strictObject({ links: v.array(NavLinkSchema) }),
 	hero: v.object({
+		/** The big words above the heading. The page alternates three. */
+		names: v.optional(v.pipe(v.array(Text), v.minLength(1)), ['JZB', 'ZamBerJo', 'Zambu']),
 		/** The page's heading: who this is and what they do. */
 		headline: v.optional(LocalizedSchema, {
 			es: 'Jose Zambudio, desarrollador senior de Odoo en Alcoi',

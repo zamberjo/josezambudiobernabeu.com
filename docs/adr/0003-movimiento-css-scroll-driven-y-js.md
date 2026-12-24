@@ -29,3 +29,10 @@ inclinación al hacer scroll rápido.
 - Una animación de entrada nunca debe salir del bloque `@supports`: donde no hay soporte dejaría
   el contenido en `opacity: 0`.
 - Una combinación nueva de efectos se añade como clase en `app.css`, no como `transform` en línea.
+
+## Revisión (2026-12-24)
+
+La división sigue, con dos cambios. El parallax pasa a CSS, porque solo depende de la posición del
+scroll. El JS queda en `apps/web/src/lib/motion.ts`, con el aplastado de los nombres y el imán de los
+botones, y escribe `scale` o `translate` directamente: al ser propiedades separadas de `transform`,
+ya no hacen falta variables intermedias.

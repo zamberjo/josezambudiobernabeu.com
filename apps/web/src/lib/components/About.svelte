@@ -9,7 +9,7 @@
 
 <Section id="sobre-mi" title={t(title)}>
 	<div class="about">
-		<Image src="/assets/img/me.webp" alt="Jose Zambudio Bernabeu" />
+		<div class="portrait"><Image src="/assets/img/me.webp" alt="Jose Zambudio Bernabeu" /></div>
 		<div>
 			{#each about.paragraphs as paragraph, i (i)}
 				<p>{t(paragraph)}</p>

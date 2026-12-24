@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { localePath, translate, type Localized } from '@jzb/domain';
+	import CodeBand from '$lib/components/CodeBand.svelte';
+	import Hero from '$lib/components/Hero.svelte';
 	import Row from '$lib/components/Row.svelte';
 	import Section from '$lib/components/Section.svelte';
 
@@ -34,8 +36,6 @@
 			text: { es: 'Lo que hago fuera del trabajo.', en: 'What I do outside work.' }
 		}
 	];
-
-	const code = 'me = Person()\nwhile(me.awake()):\n    me.code()';
 </script>
 
 <svelte:head>
@@ -46,13 +46,8 @@
 <div class="site">
 	<header class="bar"><a class="brand" href={home}>Zambu</a></header>
 	<main>
-		<section class="frame hero">
-			<p class="monogram" aria-hidden="true">{page.status}</p>
-			<div class="content">
-				<h1>{t(title)}</h1>
-				<pre><code>{code}</code></pre>
-			</div>
-		</section>
+		<Hero names={[String(page.status)]} title={t(title)} />
+		<CodeBand />
 		<Section title={t({ es: 'Puedes ir a', en: 'You can go to' })} plain>
 			<ul class="rows">
 				{#each places as place (place.hash)}

@@ -150,7 +150,8 @@ others.
   for the site (60rem) and one for posts (110rem), both container queries on `.site` and in rem, so
   a large text size falls back to one column. Prefer something that wraps by itself to a new
   breakpoint.
-- Five type sizes, `--text-1` to `--text-5`. Do not add others.
+- Five type sizes, `--text-1` to `--text-5`. Do not add others. The word behind the first screen is
+  artwork and has its own.
 - `Row.svelte` is every list on the site: title on the left, text on the right, and the link covers
   the whole row. `Section.svelte` is every section.
 
@@ -200,8 +201,20 @@ others.
 
 ### Motion
 
-The site barely moves: smooth scrolling and the colour of row images, both only under
-`prefers-reduced-motion: no-preference`. Nothing moves the layout.
+Every effect starts from the finished state and changes only `translate`, `scale` and `opacity`, so
+nothing moves the layout. With `prefers-reduced-motion` or on paper the page is
+complete and still; without scroll-driven animations it is complete, and only the names, the caret,
+the squash and the buttons move. The list of effects is the "Movimiento" page of the canvas.
+
+- What depends on the **scroll position or on time** is CSS, in the Motion block of `app.css`: the
+  names, the caret, the parallax, the entrances and the red progress line of the bar. Scroll-driven
+  effects sit inside its `@supports`; never move an entrance out of it, as it would leave the content
+  at `opacity: 0` in browsers without them.
+- What depends on the **scroll speed or the pointer** is `apps/web/src/lib/motion.ts`: `squash`
+  flattens the names, `magnetism` pulls the buttons towards a mouse. They set the one property the
+  CSS animations leave free on that element (`scale`, `translate`).
+
+`Hero.svelte` (the names over "ZAMBUDIO") and `CodeBand.svelte` are shared by the home page and the 404. The names alternate only when there are three.
 
 The blog reader is a native `<dialog>` opened with `showModal()`, so Esc, focus trapping and
 inerting the page come from the platform; do not reintroduce manual scroll locking.

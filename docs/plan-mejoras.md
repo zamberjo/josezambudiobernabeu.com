@@ -179,6 +179,8 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
       y años de cada puesto (4.3).
 - [x] **7.7** Aplicar esas reglas al blog: quitar las barras de color a la izquierda en citas e índice,
       las flechas y rayas de los enlaces, hacer pulsable la fila entera de la lista y pasar de unos 40 tamaños de letra a cinco.
+- [x] **7.8** Devolver a la web la portada con los nombres, la banda de código y el movimiento, según
+      la revisión del diseño. **Hecho** en `feat/web-redesign`.
 
 Archify queda descartado como base: no usa los colores ni la fuente del sitio, no hace gráficos de
 datos y su SVG de prueba pesó 253 KB. Puede servir para un diagrama suelto exportado como imagen.

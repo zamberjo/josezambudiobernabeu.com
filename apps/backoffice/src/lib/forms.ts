@@ -113,6 +113,7 @@ export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
 	social: [{ kind: 'links', key: 'links', label: 'Enlaces', localized: false }],
 	nav: [{ kind: 'links', key: 'links', label: 'Enlaces (#sección)', localized: true }],
 	hero: [
+		{ kind: 'strings', key: 'names', label: 'Nombres que rotan', hint: 'Uno por línea, tres' },
 		{ kind: 'localized', key: 'headline', label: 'Titular' },
 		{ kind: 'localized', key: 'tagline', label: 'Lema', multiline: true }
 	],

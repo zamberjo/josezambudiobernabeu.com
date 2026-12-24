@@ -15,6 +15,7 @@
 	--color-ink: #201e1d;
 	--color-accent: #ec3013;
 	--color-accent-200: #ffe0d9;
+	--color-accent-400: #ff9783;
 	--color-accent-600: #dd2b0f;
 	--color-accent-700: #ae1800;
 
@@ -72,7 +73,7 @@
 		--text-2: clamp(1.0625rem, 1rem + 0.2cqi, 1.25rem);
 		--text-3: clamp(1.375rem, 1.25rem + 0.4cqi, 1.625rem);
 		--text-4: min(12cqi, clamp(2rem, 1rem + 2.1cqi, 3.25rem));
-		--text-5: min(38cqi, clamp(6rem, 10.4cqi, 10.5rem));
+		--text-5: min(17cqi, 13rem);
 
 		/* Content stops at 104rem and centres. */
 		--gutter: max(clamp(16px, 4cqi, 56px), calc((100cqi - 104rem) / 2));
@@ -190,8 +191,18 @@
 		padding: 4px var(--gutter) 0;
 		background: var(--color-bg);
 		box-shadow:
-			inset 0 4px var(--color-accent),
+			inset 0 4px var(--color-neutral-500),
 			inset 0 -2px var(--color-ink);
+
+		/* The red line on top is also the reading progress (see Motion). */
+		&::before {
+			position: absolute;
+			inset: 0 0 auto;
+			height: 4px;
+			background: var(--color-accent);
+			transform-origin: 0 0;
+			content: '';
+		}
 
 		& > :is(.button, .language) {
 			font-size: min(var(--text-1), 5.2cqi);
@@ -343,22 +354,60 @@
 	}
 
 	/* ── First screen, also the 404 ── */
-	.monogram {
-		padding-top: 0.06em;
-		color: var(--color-accent);
-		font-size: var(--text-5);
-		font-weight: 900;
-		letter-spacing: -0.04em;
-		line-height: 0.78;
-	}
+	.hero {
+		position: relative;
+		overflow: clip;
+		padding: clamp(3.5rem, 8cqi, 8rem) var(--gutter) clamp(2.5rem, 5cqi, 5rem);
 
-	.hero .content {
 		& > * + * {
 			margin-top: 1.5rem;
 		}
 
+		& > :not(.backdrop) {
+			position: relative;
+		}
+
+		& h1 {
+			margin-top: clamp(1.5rem, 3cqi, 2.5rem);
+		}
+
 		& .large {
 			max-width: 31em;
+		}
+	}
+
+	/* The surname behind the first screen, cut off at the right edge. */
+	.backdrop {
+		position: absolute;
+		top: clamp(1rem, 2cqi, 2rem);
+		left: -1cqi;
+		color: var(--color-neutral-200);
+		font-size: 24cqi;
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 0.8;
+		white-space: nowrap;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	/* The names share one grid cell, so swapping them never moves the page. */
+	.names {
+		display: grid;
+		margin-left: -0.03em;
+		color: var(--color-accent);
+		font-size: var(--text-5);
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 0.86;
+		transform-origin: 0 100%;
+
+		& > * {
+			grid-area: 1 / 1;
+		}
+
+		& > * + * {
+			opacity: 0;
 		}
 	}
 
@@ -460,12 +509,6 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: no-preference) {
-		.row img {
-			transition: filter 450ms ease-out;
-		}
-	}
-
 	.row .row-media {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) min(32%, 10rem);
@@ -518,11 +561,19 @@
 			flex: 1 1 min(100%, 17rem);
 		}
 
-		& img {
-			width: 100%;
-			min-width: 0;
+		/* The photo is taller than its frame, so it can slide inside it. */
+		& .portrait {
+			position: relative;
 			max-width: 30rem;
 			aspect-ratio: 4 / 3;
+			overflow: clip;
+		}
+
+		& img {
+			position: absolute;
+			inset: 0 0 auto;
+			width: 100%;
+			height: 112%;
 			object-fit: cover;
 			object-position: 50% 100%;
 			filter: grayscale(1) contrast(1.08);
@@ -539,6 +590,7 @@
 
 	.quote {
 		align-items: end;
+		overflow-x: clip;
 		padding-block: clamp(2rem, 3.5cqi, 3.5rem);
 		background: var(--color-accent-600);
 		color: white;
@@ -832,6 +884,34 @@
 		}
 	}
 
+	/* The dark band under the first screen. */
+	.site pre.code-band {
+		display: grid;
+		overflow: clip;
+		padding: clamp(2.5rem, 4.5cqi, 4.5rem) var(--gutter);
+		color: var(--color-neutral-400);
+		font-size: min(var(--text-4), 8.2cqi);
+		line-height: 1.4;
+
+		& .value {
+			color: var(--color-accent-400);
+		}
+
+		& .call {
+			color: white;
+
+			&::after {
+				display: inline-block;
+				width: 0.55em;
+				height: 1em;
+				margin-left: 0.12em;
+				background: var(--color-accent);
+				vertical-align: -0.14em;
+				content: '';
+			}
+		}
+	}
+
 	.table-scroll {
 		overflow-x: auto;
 		scrollbar-color: var(--color-neutral-700) var(--color-neutral-200);
@@ -1015,5 +1095,198 @@
 				display: inline-flex;
 			}
 		}
+	}
+
+	/* ── Motion ───────────────────────────────────────────────────────────
+	   Every effect starts from the finished state: with reduced motion or on
+	   paper the page is complete and still, and without scroll-driven
+	   animations it is complete.
+	   Only translate, scale and opacity change, so nothing pushes the content.
+	   The squash of the names and the pull of the buttons are in motion.ts. */
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.button {
+			transition:
+				background-color 0.15s,
+				color 0.15s,
+				translate 0.2s ease-out;
+		}
+
+		:is(.row, .link) {
+			transition:
+				background-color 0.15s,
+				color 0.15s;
+		}
+
+		.row img {
+			transition: filter 0.3s;
+		}
+
+		/* Three names, 2.8 s each. */
+		.names:has(> :nth-child(3)) > * {
+			animation: name 8.4s ease-in-out infinite;
+
+			&:nth-child(2) {
+				animation-delay: -5.6s;
+			}
+
+			&:nth-child(3) {
+				animation-delay: -2.8s;
+			}
+		}
+
+		.code-band .call::after {
+			animation: caret 1.1s steps(1) infinite;
+		}
+
+		/* Never move an entrance out of this block: without support it would
+		   leave the content at opacity 0. */
+		@supports ((animation-timeline: view()) and (animation-range: entry)) {
+			.bar::before {
+				animation: progress linear both;
+				animation-timeline: scroll();
+			}
+
+			.backdrop {
+				animation: backdrop linear both;
+				animation-timeline: scroll();
+				animation-range: 0 50rem;
+			}
+
+			.names {
+				animation: names linear both;
+				animation-timeline: scroll();
+				animation-range: 0 50rem;
+			}
+
+			.code-band code {
+				animation: code linear both;
+				animation-timeline: view();
+			}
+
+			.quote blockquote {
+				animation: quote linear both;
+				animation-timeline: view();
+			}
+
+			.portrait img {
+				animation: portrait linear both;
+				animation-timeline: view();
+			}
+
+			.section {
+				overflow-x: clip;
+				view-timeline: --section;
+
+				& > :is(h2, .content) {
+					animation: from-left ease-out both;
+					animation-timeline: --section;
+					animation-range: cover 0 cover 16rem;
+				}
+
+				& > .content {
+					animation-name: from-below;
+				}
+
+				&:nth-of-type(even) > .content {
+					animation-name: from-right;
+				}
+			}
+
+			.rows > .row::before {
+				transform-origin: 0 0;
+				animation: progress ease-out both;
+				animation-timeline: view();
+				animation-range: cover 0 cover 14rem;
+			}
+
+			.post-body > :is(figure, pre, .table-scroll) {
+				animation: from-below ease-out both;
+				animation-timeline: view();
+				animation-range: cover 0 cover 14rem;
+			}
+		}
+	}
+}
+
+@keyframes name {
+	0%,
+	27.3% {
+		opacity: 1;
+	}
+	33.3%,
+	94% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes caret {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes progress {
+	from {
+		scale: 0 1;
+	}
+}
+
+@keyframes from-below {
+	from {
+		opacity: 0;
+		translate: 0 3.5rem;
+	}
+}
+
+@keyframes from-left {
+	from {
+		opacity: 0;
+		translate: -4rem 0;
+	}
+}
+
+@keyframes from-right {
+	from {
+		opacity: 0;
+		translate: 4rem 0;
+	}
+}
+
+@keyframes backdrop {
+	to {
+		translate: 0 11rem;
+	}
+}
+
+@keyframes names {
+	to {
+		translate: 0 -2.5rem;
+	}
+}
+
+@keyframes code {
+	from {
+		translate: 0 2.5rem;
+	}
+	to {
+		translate: 0 -2.5rem;
+	}
+}
+
+@keyframes quote {
+	from {
+		translate: calc(var(--gutter) * 0.75) 0;
+	}
+	to {
+		translate: calc(var(--gutter) * -0.75) 0;
+	}
+}
+
+@keyframes portrait {
+	to {
+		translate: 0 -10.7%;
 	}
 }

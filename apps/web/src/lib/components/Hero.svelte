@@ -1,30 +1,23 @@
 <script lang="ts">
-	import { t } from '../i18n.svelte';
-	import type { Site, Ui } from '@jzb/domain';
-	import SocialLinks from './SocialLinks.svelte';
+	import type { Snippet } from 'svelte';
+	import { squash } from '../motion';
 
 	interface Props {
-		hero: Site['hero'];
-		social: Site['social']['links'];
-		ui: Ui;
-		/** With no posts there is no blog to lead to. */
-		hasPosts: boolean;
+		/** The big red words. With three they take turns; otherwise only the first shows. */
+		names: string[];
+		title: string;
+		children?: Snippet;
 	}
 
-	let { hero, social, ui, hasPosts }: Props = $props();
+	let { names, title, children }: Props = $props();
 </script>
 
-<section id="top" class="frame hero">
-	<p class="monogram" aria-hidden="true">JZB</p>
-	<div class="content">
-		<h1>{t(hero.headline)}</h1>
-		<p class="large">{t(hero.tagline)}</p>
-		<p class="actions">
-			{#if hasPosts}
-				<a class="button primary" href="#blog">{t(ui.readBlog)}</a>
-			{/if}
-			<a class={['button', !hasPosts && 'primary']} href="#projects">{t(ui.seeProjects)}</a>
-		</p>
-		<SocialLinks links={social} />
-	</div>
+<!-- The first screen of the home page and of the 404. -->
+<section id="top" class="hero">
+	<p class="backdrop" aria-hidden="true">ZAMBUDIO</p>
+	<p class="names" aria-hidden="true" {@attach squash}>
+		{#each names as name, i (i)}<span>{name}</span>{/each}
+	</p>
+	<h1>{title}</h1>
+	{@render children?.()}
 </section>
