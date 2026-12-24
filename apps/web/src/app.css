@@ -1103,16 +1103,9 @@
 	   paper the page is complete and still, and without scroll-driven
 	   animations it is complete.
 	   Only translate, scale and opacity change, so nothing pushes the content.
-	   The squash of the names and the pull of the buttons are in motion.ts. */
+	   The squash of the names is in motion.ts. */
 	@media screen and (prefers-reduced-motion: no-preference) {
-		.button {
-			transition:
-				background-color 0.15s,
-				color 0.15s,
-				translate 0.2s ease-out;
-		}
-
-		:is(.row, .link) {
+		:is(.button, .row, .link) {
 			transition:
 				background-color 0.15s,
 				color 0.15s;

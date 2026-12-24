@@ -203,16 +203,17 @@ others.
 
 Every effect starts from the finished state and changes only `translate`, `scale` and `opacity`, so
 nothing moves the layout. With `prefers-reduced-motion` or on paper the page is
-complete and still; without scroll-driven animations it is complete, and only the names, the caret,
-the squash and the buttons move. The list of effects is the "Movimiento" page of the canvas.
+complete and still; without scroll-driven animations it is complete, and only the names, the caret
+and the squash move. The list of effects is the "Movimiento" page of the canvas.
 
 - What depends on the **scroll position or on time** is CSS, in the Motion block of `app.css`: the
   names, the caret, the parallax, the entrances and the red progress line of the bar. Scroll-driven
   effects sit inside its `@supports`; never move an entrance out of it, as it would leave the content
   at `opacity: 0` in browsers without them.
-- What depends on the **scroll speed or the pointer** is `apps/web/src/lib/motion.ts`: `squash`
-  flattens the names, `magnetism` pulls the buttons towards a mouse. They set the one property the
-  CSS animations leave free on that element (`scale`, `translate`).
+- What depends on the **scroll speed** is `squash` in `apps/web/src/lib/motion.ts`, which flattens the
+  names. It sets `scale`, the property the CSS animations leave free on them.
+
+Nothing follows the pointer: the user removed the pull of the buttons, though the canvas still has it.
 
 `Hero.svelte` (the names over "ZAMBUDIO") and `CodeBand.svelte` are shared by the home page and the 404. The names alternate only when there are three.
 

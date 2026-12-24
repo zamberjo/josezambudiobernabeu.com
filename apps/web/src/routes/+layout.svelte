@@ -4,7 +4,6 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { localePath, unlocalizedPath } from '@jzb/domain';
-	import { magnetism } from '$lib/motion';
 	import { lang, rememberedLang } from '$lib/i18n.svelte';
 	// The two faces above the fold: body text and the display heading. Without
 	// a preload the browser only finds them after downloading and parsing the
@@ -20,8 +19,6 @@
 	$effect(() => {
 		document.documentElement.lang = lang.current;
 	});
-
-	onMount(magnetism);
 
 	// A visitor who picked a language with the toggle gets it back on their
 	// next visit, wherever they land. Links and crawlers reach a page in its

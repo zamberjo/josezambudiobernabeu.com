@@ -1,8 +1,7 @@
 /*
- * The two effects CSS cannot do: they follow the speed of the scroll and the
- * pointer. Each one only sets `scale` or `translate`, which the scroll-driven
- * animations in app.css leave free on those elements. Neither runs with
- * reduced motion.
+ * The one effect CSS cannot do, since it follows the speed of the scroll. It
+ * only sets `scale`, which the scroll-driven animations in app.css leave free
+ * on the names. It does not run with reduced motion.
  */
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,43 +34,6 @@ export function squash(node: HTMLElement) {
 	window.addEventListener('scroll', onscroll, { passive: true });
 	return () => {
 		window.removeEventListener('scroll', onscroll);
-		cancelAnimationFrame(frame);
-	};
-}
-
-/** How far from a button the pointer starts to pull it, and how far it goes. */
-const REACH = 24;
-const PULL = 6;
-
-/** Buttons lean towards a nearby mouse. Touch screens get nothing. */
-export function magnetism() {
-	const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-	let frame = 0;
-
-	function pull(x: number, y: number) {
-		frame = 0;
-		// Every read before any write, so a move costs one layout at most.
-		const moves = [...document.querySelectorAll<HTMLElement>('.button')].map((button) => {
-			const box = button.getBoundingClientRect();
-			const dx = (x - box.left - box.width / 2) / (box.width / 2 + REACH);
-			const dy = (y - box.top - box.height / 2) / (box.height / 2 + REACH);
-			const near = Math.abs(dx) < 1 && Math.abs(dy) < 1;
-			return [
-				button,
-				near ? `${(PULL * dx).toFixed(1)}px ${(PULL * dy).toFixed(1)}px` : ''
-			] as const;
-		});
-		for (const [button, translate] of moves) button.style.translate = translate;
-	}
-
-	function onpointermove({ clientX, clientY }: PointerEvent) {
-		if (frame || !mouse.matches || reduced()) return;
-		frame = requestAnimationFrame(() => pull(clientX, clientY));
-	}
-
-	window.addEventListener('pointermove', onpointermove, { passive: true });
-	return () => {
-		window.removeEventListener('pointermove', onpointermove);
 		cancelAnimationFrame(frame);
 	};
 }
