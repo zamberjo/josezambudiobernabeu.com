@@ -126,21 +126,21 @@
 		}}
 	>
 		{#if mode === 'visual'}
-			<button type="button" class:on={is('bold')} onclick={() => run((c) => c.toggleBold())} title="Negrita"><b>B</b></button>
-			<button type="button" class:on={is('italic')} onclick={() => run((c) => c.toggleItalic())} title="Cursiva"><i>I</i></button>
-			<button type="button" class:on={is('underline')} onclick={() => run((c) => c.toggleUnderline())} title="Subrayado"><u>U</u></button>
-			<button type="button" class:on={is('strike')} onclick={() => run((c) => c.toggleStrike())} title="Tachado"><s>S</s></button>
-			<button type="button" class:on={is('code')} onclick={() => run((c) => c.toggleCode())} title="Código en línea">&lt;/&gt;</button>
+			<button type="button" class={{ on: is('bold') }} onclick={() => run((c) => c.toggleBold())} title="Negrita"><b>B</b></button>
+			<button type="button" class={{ on: is('italic') }} onclick={() => run((c) => c.toggleItalic())} title="Cursiva"><i>I</i></button>
+			<button type="button" class={{ on: is('underline') }} onclick={() => run((c) => c.toggleUnderline())} title="Subrayado"><u>U</u></button>
+			<button type="button" class={{ on: is('strike') }} onclick={() => run((c) => c.toggleStrike())} title="Tachado"><s>S</s></button>
+			<button type="button" class={{ on: is('code') }} onclick={() => run((c) => c.toggleCode())} title="Código en línea">&lt;/&gt;</button>
 			<span class="sep"></span>
-			<button type="button" class:on={is('paragraph')} onclick={() => run((c) => c.setParagraph())} title="Párrafo">¶</button>
-			<button type="button" class:on={is('heading', { level: 2 })} onclick={() => run((c) => c.toggleHeading({ level: 2 }))} title="Encabezado (entra en el índice)">H2</button>
-			<button type="button" class:on={is('heading', { level: 3 })} onclick={() => run((c) => c.toggleHeading({ level: 3 }))} title="Subencabezado">H3</button>
-			<button type="button" class:on={is('bulletList')} onclick={() => run((c) => c.toggleBulletList())} title="Lista">•</button>
-			<button type="button" class:on={is('orderedList')} onclick={() => run((c) => c.toggleOrderedList())} title="Lista numerada">1.</button>
-			<button type="button" class:on={is('blockquote')} onclick={() => run((c) => c.toggleBlockquote())} title="Cita">❝</button>
-			<button type="button" class:on={is('codeBlock')} onclick={() => run((c) => c.toggleCodeBlock())} title="Bloque de código">{'{ }'}</button>
+			<button type="button" class={{ on: is('paragraph') }} onclick={() => run((c) => c.setParagraph())} title="Párrafo">¶</button>
+			<button type="button" class={{ on: is('heading', { level: 2 }) }} onclick={() => run((c) => c.toggleHeading({ level: 2 }))} title="Encabezado (entra en el índice)">H2</button>
+			<button type="button" class={{ on: is('heading', { level: 3 }) }} onclick={() => run((c) => c.toggleHeading({ level: 3 }))} title="Subencabezado">H3</button>
+			<button type="button" class={{ on: is('bulletList') }} onclick={() => run((c) => c.toggleBulletList())} title="Lista">•</button>
+			<button type="button" class={{ on: is('orderedList') }} onclick={() => run((c) => c.toggleOrderedList())} title="Lista numerada">1.</button>
+			<button type="button" class={{ on: is('blockquote') }} onclick={() => run((c) => c.toggleBlockquote())} title="Cita">❝</button>
+			<button type="button" class={{ on: is('codeBlock') }} onclick={() => run((c) => c.toggleCodeBlock())} title="Bloque de código">{'{ }'}</button>
 			<span class="sep"></span>
-			<button type="button" class:on={is('link')} onclick={setLink} title="Enlace">🔗</button>
+			<button type="button" class={{ on: is('link') }} onclick={setLink} title="Enlace">🔗</button>
 			<button type="button" onclick={addImage} title="Imagen">🖼</button>
 			<button type="button" onclick={() => run((c) => c.setHorizontalRule())} title="Separador">―</button>
 			<span class="sep"></span>
@@ -150,7 +150,7 @@
 		<span class="grow"></span>
 		<button
 			type="button"
-			class:on={mode === 'html'}
+			class={{ on: mode === 'html' }}
 			onclick={() => (mode === 'html' ? toVisual() : (mode = 'html'))}
 			title="Editar el HTML directamente"
 		>
