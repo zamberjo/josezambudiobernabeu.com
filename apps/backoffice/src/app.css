@@ -496,6 +496,14 @@ button.on,
 	font-size: 1.3rem;
 }
 
+.rich-surface aside {
+	max-width: 20rem;
+	padding-top: 0.4rem;
+	border-top: 2px solid var(--rule);
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
 .rich-surface pre {
 	padding: 1rem;
 	background: #2d2b2b;

@@ -118,6 +118,40 @@ test('the bars of a chart keep their proportion at phone width', async ({ page }
 	}
 });
 
+test('a margin note sits beside its paragraph where it fits, and under it where not', async ({
+	page
+}) => {
+	await page.goto('/blog/sample-new');
+	const call = page.locator('[role=doc-noteref]');
+	const paragraph = page.locator('p', { has: call });
+	const note = page.locator('[role=doc-footnote]');
+	await expect(note).toHaveText(/^1 /);
+
+	for (const [width, beside] of [
+		[1920, true],
+		[1440, true],
+		[390, false]
+	] as const) {
+		await page.setViewportSize({ width, height: 844 });
+		const [text, aside] = [(await paragraph.boundingBox())!, (await note.boundingBox())!];
+		expect(aside.x >= text.x + text.width).toBe(beside);
+		expect(aside.y >= text.y + text.height).toBe(!beside);
+		expect(text.x).toBe((await page.locator('.post-body > ul').boundingBox())!.x);
+	}
+});
+
+test('following a note in the reader keeps the one step back that closes it', async ({ page }) => {
+	await page.goto('/');
+	await page.locator('a[href="/blog/sample-new"]').first().click();
+	const reader = page.getByRole('dialog');
+	await reader.locator('[role=doc-noteref]').click();
+	await expect(reader.locator('[role=doc-footnote]')).toBeFocused();
+	await expect(page).toHaveURL('/blog/sample-new');
+	await page.goBack();
+	await expect(reader).toBeHidden();
+	await expect(page).toHaveURL('/');
+});
+
 test('skills come from the content, featured projects lead the list', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('#skills li')).toHaveCount(6);

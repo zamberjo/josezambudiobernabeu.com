@@ -3,6 +3,7 @@ import { getElementsByTagName, textContent } from 'domutils';
 import { parseDocument } from 'htmlparser2';
 import sanitizeHtml from 'sanitize-html';
 import { withFigures, withoutFigures } from './figures.ts';
+import { besideNotes, withNotes } from './notes.ts';
 
 /*
  * The article renderer: runs at build time only, so the parser never ships to
@@ -37,6 +38,7 @@ const OPTIONS: sanitizeHtml.IOptions = {
 		'ol',
 		'li',
 		'blockquote',
+		'aside',
 		'pre',
 		'img',
 		'figure',
@@ -131,7 +133,7 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 	// Sanitised h2s carry no attributes, so each opening tag is exactly this
 	// one; literal text has its `<` escaped.
 	let headings = 0;
-	const html = clean.replaceAll('<h2>', () => `<h2 id="${outline[headings++]!.id}">`);
+	const html = withNotes(clean).replaceAll('<h2>', () => `<h2 id="${outline[headings++]!.id}">`);
 
 	// Counted on the clean markup with every tag as a space, so adjacent blocks
 	// ("…fin</h2><p>Otro…") never fuse into one word.
@@ -143,7 +145,7 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 	const split = leadLength(html);
 	return {
 		lead: html.slice(0, split),
-		html: withScrollers(withFigures(html.slice(split))),
+		html: withScrollers(withFigures(besideNotes(html.slice(split)))),
 		outline,
 		words
 	};
