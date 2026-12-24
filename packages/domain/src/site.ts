@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import { LocalizedSchema } from './i18n.ts';
+import { LocalizedSchema, type Localized } from './i18n.ts';
 
 /*
  * The page copy that is not a list: one value per section, stored as one row
@@ -36,13 +36,45 @@ export const UI_KEYS = [
 	'latestPostImage',
 	'coverImage',
 	'backToBlog',
-	'inThisPost'
+	'inThisPost',
+	'sections',
+	'menu',
+	'keepReading',
+	'previousPost',
+	'nextPost',
+	'firstPost',
+	'firstPostNote',
+	'followRss'
 ] as const;
 
 export type UiKey = (typeof UI_KEYS)[number];
 
+/**
+ * Strings added after the content store was filled. A stored `ui` section
+ * without them is still valid and gets these, so a new string never breaks a
+ * build from the database; saving the section in the backoffice stores them.
+ */
+const UI_DEFAULTS = {
+	sections: { es: 'secciones', en: 'sections' },
+	menu: { es: 'Menú', en: 'Menu' },
+	keepReading: { es: 'Seguir leyendo', en: 'Keep reading' },
+	previousPost: { es: 'Anterior', en: 'Previous' },
+	nextPost: { es: 'Siguiente', en: 'Next' },
+	firstPost: { es: 'Es el primer artículo del blog', en: 'This is the first post on the blog' },
+	firstPostNote: {
+		es: 'Cuando salga el siguiente, aparecerá aquí y en el RSS.',
+		en: 'When the next one is out, it will show up here and in the RSS feed.'
+	},
+	followRss: { es: 'Seguir por RSS', en: 'Follow by RSS' }
+} satisfies Partial<Record<UiKey, Localized>>;
+
+const uiEntry = (key: UiKey) =>
+	key in UI_DEFAULTS
+		? v.optional(LocalizedSchema, UI_DEFAULTS[key as keyof typeof UI_DEFAULTS])
+		: LocalizedSchema;
+
 const UiSchema = v.strictObject(
-	Object.fromEntries(UI_KEYS.map((key) => [key, LocalizedSchema])) as Record<
+	Object.fromEntries(UI_KEYS.map((key) => [key, uiEntry(key)])) as Record<
 		UiKey,
 		typeof LocalizedSchema
 	>

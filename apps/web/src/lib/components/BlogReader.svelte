@@ -1,8 +1,7 @@
 <script lang="ts">
-	import type { PostView, Ui } from '@jzb/domain';
-	import { pushState } from '$app/navigation';
+	import { pushState, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import { localePath } from '@jzb/domain';
+	import { localePath, neighboursOf, type BlogView, type PostView, type Ui } from '@jzb/domain';
 	import { lang, t } from '../i18n.svelte';
 	import Article from './Article.svelte';
 
@@ -12,17 +11,20 @@
 	let scroller: HTMLDivElement;
 	let post = $state<PostView | null>(null);
 
-	let { site, ui }: { site: string; ui: Ui } = $props();
+	let { blog, ui }: { blog: BlogView; ui: Ui } = $props();
 
 	/**
 	 * Opens over the home page and moves the address bar to the post's own
 	 * URL (shallow routing: no navigation, no reload), so what is on screen
 	 * can be copied, shared and reloaded as /blog/<slug> (or /en/blog/<slug>).
+	 * Moving on to a neighbouring post swaps the article in place, so one step
+	 * back still leads home.
 	 */
 	export function open(next: PostView) {
 		post = next;
-		pushState(localePath(lang.current, `/blog/${next.slug}`), { reader: next.slug });
-		dialog.showModal();
+		const go = dialog.open ? replaceState : pushState;
+		go(localePath(lang.current, `/blog/${next.slug}`), { reader: next.slug });
+		if (!dialog.open) dialog.showModal();
 		scroller.scrollTop = 0;
 	}
 
@@ -52,7 +54,7 @@
 {/snippet}
 
 <dialog bind:this={dialog} {onclose} class="reader" aria-label={post ? t(post.title) : ''}>
-	<div bind:this={scroller} class="h-full overflow-y-auto overscroll-contain bg-bg text-ink">
+	<div bind:this={scroller} class="h-full scroll-pt-20 overflow-y-auto overscroll-contain bg-bg text-ink">
 		<div class="sticky top-0 z-3 bg-bg">
 			<div aria-hidden="true" class="scroll-progress-nearest h-1 bg-accent"></div>
 			<div
@@ -70,7 +72,7 @@
 		</div>
 
 		{#if post}
-			<Article {post} {ui} {site} {back} />
+			<Article {post} {ui} {back} neighbours={neighboursOf(blog, post.slug)} onopen={open} />
 		{/if}
 	</div>
 </dialog>

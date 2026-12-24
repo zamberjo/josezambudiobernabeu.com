@@ -61,6 +61,34 @@ const OPTIONS: sanitizeHtml.IOptions = {
 	allowProtocolRelative: false
 };
 
+const IMAGE_SIZES = '(min-width: 1800px) 1284px, (min-width: 1100px) 1040px, 100vw';
+
+/**
+ * Where the lede ends: the article's first element, when it is a paragraph or
+ * a quote with something to read. The page lays it out apart from the rest.
+ */
+const leadLength = (html: string): number => {
+	const first = parseDocument(html, { withStartIndices: true, withEndIndices: true }).children.find(
+		(node) => node.type !== 'text' || node.data.trim() !== ''
+	);
+	return first?.type === 'tag' &&
+		['p', 'blockquote'].includes(first.name) &&
+		textContent(first).trim() !== '' &&
+		first.endIndex !== null
+		? first.endIndex + 1
+		: 0;
+};
+
+/**
+ * Wide tables and long code lines scroll inside their own box. Sanitised
+ * output escapes every literal `<`, so these exact tags are always markup.
+ */
+const withScrollers = (html: string): string =>
+	html
+		.replaceAll('<table>', '<div class="table-scroll"><table>')
+		.replaceAll('</table>', '</table></div>')
+		.replaceAll('<pre>', '<pre tabindex="0">');
+
 /**
  * Sanitises an article and numbers its `<h2>`s: each gets `id="post-NN"`, the
  * anchor the reader's side index links to, and an "01 — " prefix, added here
@@ -76,8 +104,8 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 				tagName: 'a',
 				attribs: attribs.target === '_blank' ? { ...attribs, rel: 'noopener noreferrer' } : attribs
 			}),
-			// Optimised uploads get their responsive siblings; the article column is
-			// at most ~700px wide, so phones take 640w and desktops 1280w.
+			// Optimised uploads get their responsive siblings; a figure is
+			// wider than the text, up to these widths (see .post-body in app.css).
 			img: (_tagName, { srcset: _ignored, ...attribs }) => {
 				const srcset = attribs.src ? srcsetFor(attribs.src) : undefined;
 				return {
@@ -86,7 +114,7 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 						loading: 'lazy',
 						decoding: 'async',
 						...attribs,
-						...(srcset && { srcset, sizes: '(min-width: 1024px) 700px, 100vw' })
+						...(srcset && { srcset, sizes: IMAGE_SIZES })
 					}
 				};
 			}
@@ -137,5 +165,11 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 		.split(/\s+/)
 		.filter(Boolean).length;
 
-	return { html, outline, words };
+	const split = leadLength(html);
+	return {
+		lead: html.slice(0, split),
+		html: withScrollers(html.slice(split)),
+		outline,
+		words
+	};
 };

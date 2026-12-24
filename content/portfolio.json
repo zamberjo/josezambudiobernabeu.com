@@ -195,6 +195,38 @@
 			"inThisPost": {
 				"es": "En este artículo",
 				"en": "In this post"
+			},
+			"sections": {
+				"es": "secciones",
+				"en": "sections"
+			},
+			"menu": {
+				"es": "Menú",
+				"en": "Menu"
+			},
+			"keepReading": {
+				"es": "Seguir leyendo",
+				"en": "Keep reading"
+			},
+			"previousPost": {
+				"es": "Anterior",
+				"en": "Previous"
+			},
+			"nextPost": {
+				"es": "Siguiente",
+				"en": "Next"
+			},
+			"firstPost": {
+				"es": "Es el primer artículo del blog",
+				"en": "This is the first post on the blog"
+			},
+			"firstPostNote": {
+				"es": "Cuando salga el siguiente, aparecerá aquí y en el RSS.",
+				"en": "When the next one is out, it will show up here and in the RSS feed."
+			},
+			"followRss": {
+				"es": "Seguir por RSS",
+				"en": "Follow by RSS"
 			}
 		}
 	},

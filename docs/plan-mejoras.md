@@ -153,11 +153,15 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
 
 ## Fase 7 — Blog: diseño y figuras (mejoras futuras)
 
-- [ ] **7.1** Rediseñar la página de artículo para aprovechar el ancho. Hoy, en el post de orjson,
+- [x] **7.1** Rediseñar la página de artículo para aprovechar el ancho. Hoy, en el post de orjson,
       quedan 453 px vacíos entre el índice y el texto a 1440 px (696 px a 1920), y el texto empieza
       240 px por debajo de la primera pantalla. Sin portada sale un recuadro gris. Las capturas y
       el encargo para Claude Design están en
-      [este artifact](https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh) (privado).
+      [este artifact](https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh) (privado). **Hecho** en
+      `feat/blog-article-redesign` con la propuesta A del
+      [diseño](https://claude.ai/artifact/TeWWgWYUp7f8arqECRWuUc) (privado): índice a la izquierda,
+      código, tablas e imágenes más anchos que el texto, post anterior y siguiente al final, la
+      sección Blog en filas y un botón de menú en móvil.
 - [ ] **7.2** Bloques `mermaid` y `chart` en los posts, convertidos en build a SVG estático con
       los colores y la fuente del sitio: beautiful-mermaid para los diagramas y ECharts para los
       gráficos. La prueba dio SVG de 6,4 y 1,6 KB, sin JavaScript en el navegador. Hay que
@@ -166,6 +170,11 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
 - [ ] **7.3** Skill del proyecto para escribir esos bloques: qué tipo de figura elegir, pasos
       agrupados por fase y una aclaración corta en cada caja.
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
+- [ ] **7.5** Notas al margen, que el diseño ya contempla. Falta decidir cómo se escriben: el editor
+      del backoffice descartaría las etiquetas que necesitan.
+- [ ] **7.6** Rediseñar la portada en móvil, empezando por el menú. En la web publicada se ven 163 px
+      de los 519 que ocupa la fila de secciones; el botón de menú de 7.1 lo resuelve de momento. El
+      encargo está en el mismo artifact que las capturas de 7.1, e incluye 4.2, 4.4 y 4.5.
 
 Archify queda descartado como base: no usa los colores ni la fuente del sitio, no hace gráficos de
 datos y su SVG de prueba pesó 253 KB. Puede servir para un diagrama suelto exportado como imagen.

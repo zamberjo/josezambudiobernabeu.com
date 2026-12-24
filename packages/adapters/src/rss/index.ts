@@ -76,7 +76,7 @@ export const rssFeed = (view: PortfolioView, { lang, origin, self }: FeedOptions
 			`      <pubDate>${rfc822(post.date!)}</pubDate>`,
 			`      <description>${escape(post.excerpt[lang])}</description>`,
 			...post.tags.map((tag) => `      <category>${escape(tag)}</category>`),
-			`      <content:encoded>${cdata(cover + absolutize(post.article[lang].html, origin))}</content:encoded>`,
+			`      <content:encoded>${cdata(cover + absolutize(post.article[lang].lead + post.article[lang].html, origin))}</content:encoded>`,
 			'    </item>'
 		].join('\n');
 	});

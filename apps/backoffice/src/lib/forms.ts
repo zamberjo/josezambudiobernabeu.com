@@ -101,7 +101,15 @@ const uiLabels: Record<(typeof UI_KEYS)[number], string> = {
 	latestPostImage: 'Hueco de imagen del destacado',
 	coverImage: 'Hueco de portada en el lector',
 	backToBlog: 'Botón «volver al blog»',
-	inThisPost: 'Índice «en este artículo»'
+	inThisPost: 'Índice «en este artículo»',
+	sections: '«secciones» (índice en móvil)',
+	menu: 'Botón del menú en móvil',
+	keepReading: 'Título «seguir leyendo»',
+	previousPost: '«Anterior»',
+	nextPost: '«Siguiente»',
+	firstPost: 'Final del único artículo: título',
+	firstPostNote: 'Final del único artículo: texto',
+	followRss: 'Botón «seguir por RSS»'
 };
 
 export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {

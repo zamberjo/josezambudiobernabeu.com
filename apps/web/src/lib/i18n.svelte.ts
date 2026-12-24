@@ -49,3 +49,10 @@ export function rememberedLang(): Lang | null {
 export function t(value: T): string {
 	return translate(value, lang.current);
 }
+
+/** An ISO date written out in the page's language: "24 de diciembre de 2026". */
+export function longDate(date: string): string {
+	return new Intl.DateTimeFormat(lang.current, { dateStyle: 'long', timeZone: 'UTC' }).format(
+		Date.parse(date)
+	);
+}
