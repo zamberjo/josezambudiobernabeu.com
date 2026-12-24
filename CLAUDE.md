@@ -48,7 +48,9 @@ snapshot otherwise. It also needs `FIREBASE_SERVICE_ACCOUNT_JOSEZAMBUDIOBERNABEU
 (`firebase-hosting-pull-request.yml`) always build from the snapshot. `renovate.yaml` runs
 self-hosted Renovate on Thursdays at 17:07 Europe/Madrid with `renovate.json`, as a GitHub App
 (`RENOVATE_APP_CLIENT_ID` variable, `RENOVATE_APP_PRIVATE_KEY` secret). The cron is its only
-schedule: `renovate.json` has none, since a late start would fall outside a Renovate window.
+schedule: `renovate.json` sets no window, since a late start would fall outside it. Its
+`at any time` for lock file maintenance is needed, because Renovate gives that task a window by
+default.
 
 ## Architecture
 
@@ -57,7 +59,8 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
 
 - `packages/domain` holds no infrastructure. Valibot schemas are the single declaration of the
   model, and every type is `InferOutput` of one. The business rules sit on the schemas: a
-  published post needs a date, a reading time and a body, and natural keys are unique. It also
+  published post needs a date and a body in every language, and natural keys are unique. The
+  reading time is derived from the word count at build time. It also
   has the `Result` type and the pure read-model selectors (`toPortfolioView`, `isReadable`, section
   order). `toPortfolioView` takes an injected `ArticleRenderer`, so it stays pure.
 - `packages/application` holds the ports and the use cases. **Ports are function types**, not
@@ -65,7 +68,8 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
   `PublishTrigger` and `SnapshotSink`. **Use cases are curried**, dependencies first
   (`saveEntry(commands)(collection, input)`), and validate untrusted input with the domain before
   any port sees it. Errors are `Result` values, never thrown.
-- `packages/adapters` provides `json`, `supabase`, `github`, `memory`, `html` and `og`. `html` is
+- `packages/adapters` provides `json`, `supabase`, `github`, `memory`, `html`, `og`, `rss` and
+  `images`. `html` is
   the build-time `ArticleRenderer` (sanitize-html allow-list, `<h2>` ids and outline). `og` is the build-time `ShareCardRenderer`: each post's 1200×630 card, laid out
   with satori and rasterised with resvg (native, so `vite.config.ts` keeps it and sharp out of
   the SSR bundle). The card route is `[[lang=lang]]/blog/[slug]/og.png/+server.ts`. In
@@ -174,7 +178,7 @@ others.
   and Playwright read it, and it is the fallback content source.
 - Post bodies are HTML per language (`{ es, en }`), edited with Tiptap in
   `apps/backoffice/src/lib/components/RichTextEditor.svelte`, which has an HTML source mode.
-  They are sanitised at build time and injected by `BlogReader.svelte` with `{@html}`. The view
+  They are sanitised at build time and injected by `Article.svelte` with `{@html}`. The view
   model (`PostView`) carries only the rendered article, never the raw `body`, so unsanitised
   markup never reaches the page data. The renderer returns the opening
   paragraph or quote apart (`lead`), so anything that needs the whole article joins `lead + html`,
@@ -196,7 +200,7 @@ others.
 - Images in rows are grey and ease into colour while their row is hovered or focused. Inside a post
   they are always in colour. The About portrait is always grey.
 - Small text uses `accent-700`/`neutral-700`, and white text sits on `accent-600`: the base
-  `accent` red and `neutral-600` are below AA contrast at body sizes. The base red stays for large
+  `accent` red is below AA contrast at body sizes. The base red stays for large
   display type and rules.
 
 ### Motion
