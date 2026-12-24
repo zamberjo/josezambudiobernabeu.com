@@ -38,7 +38,7 @@ Deploy by hand: `CONTENT_SOURCE=supabase SUPABASE_URL=… SUPABASE_PUBLISHABLE_K
 `npx -y firebase-tools deploy --only hosting` (`firebase.json` points at `apps/web/build`).
 
 CI: `lint.yaml` runs on pull requests: lint, check and unit tests; the Playwright suite (its HTML
-report is uploaded when it fails); and Lighthouse. `deploy.yaml` runs on push to `master`,
+report is uploaded when it fails); and Lighthouse. `deploy.yaml` runs on push to `main`,
 `workflow_dispatch` and `repository_dispatch: content-published` (the backoffice's Publish
 button). It checks, runs the unit tests and the Playwright suite as a gate, builds, and deploys to
 Firebase Hosting. Playwright always builds from the snapshot (`webServer.env` in
