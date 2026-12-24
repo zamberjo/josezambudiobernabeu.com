@@ -124,7 +124,7 @@
 
 		/* A focused element never stops under the bar. */
 		& > :not(.bar) :is(a, button, summary, pre) {
-			scroll-margin-block: calc(var(--bar) + 2rem) 2rem;
+			scroll-margin-block: calc(var(--bar) + 3rem) 2rem;
 		}
 
 		& :is(h1, h2, h3, .title) {
