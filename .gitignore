@@ -16,3 +16,7 @@ playwright-report/
 # Índice local de CodeGraph, no es código del proyecto
 .codegraph/
 .lighthouseci/
+
+# Skills de terceros: solo se versiona skills-lock.json
+.agents/
+.claude/skills/
