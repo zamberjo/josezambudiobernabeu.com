@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { collectionLabels } from '$lib/forms';
+	import { collectionLabels } from '#lib/forms.ts';
 
 	let { data, form } = $props();
 </script>

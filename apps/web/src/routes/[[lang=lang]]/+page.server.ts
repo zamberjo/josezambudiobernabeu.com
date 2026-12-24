@@ -1,5 +1,5 @@
 import { PREFIXED_LOCALES } from '@jzb/domain';
-import { loadView } from '$lib/server/portfolio';
+import { loadView } from '#lib/server/portfolio.ts';
 
 // One home page per language: `/` in Spanish, `/en` in English.
 export const entries = () => [{}, ...PREFIXED_LOCALES.map((lang) => ({ lang }))];

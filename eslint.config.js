@@ -39,11 +39,7 @@ export default [
 		languageOptions: {
 			parserOptions: {
 				projectService: {
-					allowDefaultProject: [
-						'vitest.config.ts',
-						'apps/*/playwright.config.ts',
-						'apps/web/scripts/*.ts'
-					]
+					allowDefaultProject: ['vitest.config.ts']
 				},
 				tsconfigRootDir: import.meta.dirname,
 				extraFileExtensions: ['.svelte']

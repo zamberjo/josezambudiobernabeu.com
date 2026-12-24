@@ -197,7 +197,7 @@ variable and its private key from the `RENOVATE_APP_PRIVATE_KEY` secret.
 
 The Content Security Policy is enforced twice, and a page must satisfy both:
 
-- **Per page, in a `<meta>`** (`kit.csp` in `apps/web/svelte.config.js`). SvelteKit hashes the
+- **Per page, in a `<meta>`** (`csp` in `apps/web/vite.config.ts`). SvelteKit hashes the
   one inline script it writes, the hydration bootstrap, into `script-src`, so that script runs
   and no other inline script can.
 - **As a header** (`firebase.json`), which adds what a `<meta>` cannot carry:

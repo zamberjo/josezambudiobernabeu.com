@@ -1,4 +1,4 @@
-import { feedResponse } from '$lib/server/feed';
+import { feedResponse } from '#lib/server/feed.ts';
 
 export const prerender = true;
 

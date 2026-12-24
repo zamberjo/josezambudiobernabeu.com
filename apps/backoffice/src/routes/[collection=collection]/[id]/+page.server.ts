@@ -1,7 +1,7 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { CollectionName, ValidationIssue } from '@jzb/domain';
-import { blankEntity } from '$lib/forms';
-import { describeStoreError, failWith, readPayload } from '$lib/server/forms';
+import { blankEntity } from '#lib/forms.ts';
+import { describeStoreError, failWith, readPayload } from '#lib/server/forms.ts';
 
 export const load = async ({ params, locals }) => {
 	const collection = params.collection as CollectionName;

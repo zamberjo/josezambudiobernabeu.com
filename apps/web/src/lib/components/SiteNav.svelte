@@ -66,7 +66,7 @@
 			href={localePath(code, here)}
 			hreflang={code}
 			lang={code}
-			data-sveltekit-noscroll
+			data-sveltekit-reset="false"
 			onclick={() => rememberLang(code)}>{LANGUAGE_NAMES[code]}</a
 		>
 	{/each}

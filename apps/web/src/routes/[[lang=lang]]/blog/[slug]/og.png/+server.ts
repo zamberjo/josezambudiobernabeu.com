@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
 import { DEFAULT_LANG, isLang, translate } from '@jzb/domain';
-import { findPost, postEntries } from '$lib/server/posts';
-import { renderShareCard } from '$lib/server/portfolio';
+import { findPost, postEntries } from '#lib/server/posts.ts';
+import { renderShareCard } from '#lib/server/portfolio.ts';
 
 // The post's share card, prerendered next to its page in each language:
 // /blog/<slug>/og.png and /en/blog/<slug>/og.png.

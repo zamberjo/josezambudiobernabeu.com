@@ -6,11 +6,11 @@
 		neighboursOf,
 		shareCardPath
 	} from '@jzb/domain';
-	import { lang, t } from '$lib/i18n.svelte';
-	import Article from '$lib/components/Article.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SiteNav from '$lib/components/SiteNav.svelte';
+	import { lang, t } from '#lib/i18n.svelte.ts';
+	import Article from '#lib/components/Article.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import SiteNav from '#lib/components/SiteNav.svelte';
 
 	let { data } = $props();
 

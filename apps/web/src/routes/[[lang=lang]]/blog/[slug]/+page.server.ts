@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { findPost, postEntries } from '$lib/server/posts';
+import { findPost, postEntries } from '#lib/server/posts.ts';
 
 // One prerendered page per readable post and language. The home page links to
 // each of them too, so the crawler would find them anyway; listing them here

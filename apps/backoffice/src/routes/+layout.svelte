@@ -2,7 +2,7 @@
 	import '../app.css';
 	import { COLLECTIONS, SITE_SECTIONS } from '@jzb/domain';
 	import { page } from '$app/state';
-	import { collectionLabels, sectionLabels } from '$lib/forms';
+	import { collectionLabels, sectionLabels } from '#lib/forms.ts';
 
 	let { data, children } = $props();
 

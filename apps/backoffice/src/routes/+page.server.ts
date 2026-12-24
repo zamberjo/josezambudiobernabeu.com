@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { COLLECTIONS, describeValidation } from '@jzb/domain';
-import { env } from '$lib/server/env';
+import { env } from '#lib/server/env.ts';
 
 export const load = async ({ locals }) => {
 	const { queries, reader } = locals.services;

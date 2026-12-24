@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { localePath, translate, type Localized } from '@jzb/domain';
-	import CodeBand from '$lib/components/CodeBand.svelte';
-	import Hero from '$lib/components/Hero.svelte';
-	import Row from '$lib/components/Row.svelte';
-	import Section from '$lib/components/Section.svelte';
+	import CodeBand from '#lib/components/CodeBand.svelte';
+	import Hero from '#lib/components/Hero.svelte';
+	import Row from '#lib/components/Row.svelte';
+	import Section from '#lib/components/Section.svelte';
 
 	// Firebase serves this page (404.html) for any unknown path: it has no
 	// content data and no language in its route, so its few strings live here

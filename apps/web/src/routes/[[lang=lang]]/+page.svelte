@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { alternatePaths, localePath } from '@jzb/domain';
-	import { lang, t } from '$lib/i18n.svelte';
-	import About from '$lib/components/About.svelte';
-	import Blog from '$lib/components/Blog.svelte';
-	import CodeBand from '$lib/components/CodeBand.svelte';
-	import Hero from '$lib/components/Hero.svelte';
-	import Quote from '$lib/components/Quote.svelte';
-	import Row from '$lib/components/Row.svelte';
-	import Section from '$lib/components/Section.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SiteNav from '$lib/components/SiteNav.svelte';
-	import SocialLinks from '$lib/components/SocialLinks.svelte';
+	import { lang, t } from '#lib/i18n.svelte.ts';
+	import About from '#lib/components/About.svelte';
+	import Blog from '#lib/components/Blog.svelte';
+	import CodeBand from '#lib/components/CodeBand.svelte';
+	import Hero from '#lib/components/Hero.svelte';
+	import Quote from '#lib/components/Quote.svelte';
+	import Row from '#lib/components/Row.svelte';
+	import Section from '#lib/components/Section.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
+	import SiteNav from '#lib/components/SiteNav.svelte';
+	import SocialLinks from '#lib/components/SocialLinks.svelte';
 
 	let { data } = $props();
 

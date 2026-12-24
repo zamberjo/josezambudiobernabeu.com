@@ -1,6 +1,6 @@
 <script lang="ts">
-	import EntityForm from '$lib/components/EntityForm.svelte';
-	import { blankLocalized, sectionFields, sectionLabels, type Field } from '$lib/forms';
+	import EntityForm from '#lib/components/EntityForm.svelte';
+	import { blankLocalized, sectionFields, sectionLabels, type Field } from '#lib/forms.ts';
 
 	let { data, form } = $props();
 

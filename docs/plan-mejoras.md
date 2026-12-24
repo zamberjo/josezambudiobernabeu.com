@@ -195,7 +195,7 @@ se leen a 390 px de ancho y la CSP no cambia.
 - **CMS externo para el blog**: el backoffice local con Tiptap cubre la edición, y el contenido
   ya vive en Supabase ([ADR 0005](adr/0005-supabase-leido-en-build-con-puertos-y-adaptadores.md)).
 - **Analítica**: opcional y con coste de privacidad; decidir aparte. Si se añade, hay que abrirle
-  la CSP en `svelte.config.js` y en `firebase.json`.
+  la CSP en `apps/web/vite.config.ts` y en `firebase.json`.
 
 La primera versión de esta sección descartaba los puertos y adaptadores por ceremonia. Dejó de
 valer cuando hubo dos fuentes de contenido. El

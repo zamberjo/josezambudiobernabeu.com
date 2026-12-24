@@ -90,7 +90,7 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
   key. Pages hand each section component its slice of the view by props, and components import
   types and pure helpers from `@jzb/domain`, never data modules.
 - On the home page, a post card is a real link to `/blog/<slug>`. A plain click opens the reader
-  `<dialog>` instead and moves the URL there with SvelteKit shallow routing (`pushState`,
+  `<dialog>` instead and moves the URL there with SvelteKit shallow routing (`goto` with `shallow`,
   `page.state.reader`); Esc, the back button and browser Back all close it and restore `/` (or
   `/en`). `Article.svelte` is the one article view, shared by the dialog and the post page.
   In the dialog, its index scrolls without a history entry and a neighbouring post replaces the
@@ -230,6 +230,8 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
   in `packageManager`, and workflow actions by commit SHA with the version in a comment.
   `savePrefix: ""` in `pnpm-workspace.yaml` makes `pnpm add` pin too; Renovate proposes the
   updates.
+- SvelteKit 3: its options live in each app's `vite.config.ts` (there is no `svelte.config.js`), param
+  matchers in `src/params.ts`, and `src/lib` is imported as `#lib/…` with the file extension.
 - Svelte 5 runes throughout (`$state`, `$props`, `$derived`, `$effect`). No stores, no
   `export let`.
 - `*.svelte.ts` rune modules need the TS parser, which `eslint.config.js` sets explicitly; the
@@ -245,12 +247,12 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
   the scripts in `packages/adapters/scripts` directly.
 - Keep the domain pure and the use cases curried; prefer `Result` over exceptions, and immutable
   updates over mutation. A throw belongs only in a composition root (`unwrap`).
-- Security headers live in `firebase.json`. The CSP is enforced twice, as `kit.csp` (a per-page
+- Security headers live in `firebase.json`. The CSP is enforced twice, as `csp` in `vite.config.ts` (a per-page
   `<meta>` with the hydration script's hash) and as a header (`frame-ancestors`, plus a
   `'unsafe-inline'` script-src that the meta policy still narrows). A new external resource means
   editing both, and Playwright fails on any violation.
 - `firebase.json` points at `apps/web/build/` and has **no rewrites**. Every route is a built file
   (`cleanUrls` maps `/blog/x` to `blog/x.html`), so an unknown path gets Firebase's `404.html`
   with a real 404 status, not the home page. `/en` is `en.html`, next to the `en/` folder of
-  English posts and feed. `svelte.config.js` tolerates `/[[lang=lang]]/blog/[slug]` and its
+  English posts and feed. `vite.config.ts` tolerates `/[[lang=lang]]/blog/[slug]` and its
   `og.png` having no pages while there are no posts (`handleUnseenRoutes`), and nothing else.

@@ -4,7 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { localePath, unlocalizedPath } from '@jzb/domain';
-	import { lang, rememberedLang } from '$lib/i18n.svelte';
+	import { lang, rememberedLang } from '#lib/i18n.svelte.ts';
 	// The two faces above the fold: body text and the display heading. Without
 	// a preload the browser only finds them after downloading and parsing the
 	// CSS, which puts two round trips in front of the first paint of text. Vite
@@ -27,7 +27,7 @@
 		const saved = rememberedLang();
 		if (page.status !== 200 || !saved || saved === lang.current) return;
 		const target = localePath(saved, unlocalizedPath(page.url.pathname)) + page.url.hash;
-		goto(target, { replaceState: true, noScroll: true });
+		goto(target, { replace: true, reset: false });
 	});
 </script>
 
