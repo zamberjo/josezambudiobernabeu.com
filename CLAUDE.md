@@ -117,6 +117,32 @@ into a section would reintroduce that gap.
 The design is the **Modernist** system from a Claude Design canvas: `--color-bg` off-white,
 `--color-accent` red, Archivo at weights 400–900, square corners, 2px rules between sections.
 
+The user's design rules apply to every new or changed screen, and win over the canvases:
+
+1. No colored left borders
+2. Delete extra text
+3. Never nest modals
+4. Write plain copy
+5. Critique it, then delete more
+6. Badges are for exceptions
+7. No layout shift
+8. Make the full row clickable
+9. Study real apps
+10. Use one skeleton
+11. No glows or gradients
+12. Emoji are not icons
+13. No fake live dots
+14. No eyebrow labels
+15. Fix your scrollbar
+16. Buttons name the action
+17. Use fewer font sizes
+18. Avoid unusual characters
+19. Don't invent numbers
+20. Reuse components
+
+The current site predates them and still breaks some (1, 8, 11, 14, 17, 18 and 19): fix those in what
+you touch, and do not copy them as precedent. Contact means social links only: no email, form or CV.
+
 The blog (article page, reader and Blog band) follows proposal A of a private Claude Design canvas:
 https://claude.ai/artifact/TeWWgWYUp7f8arqECRWuUc. The brief and the screenshots it started from are
 in https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh; update those artifacts instead of creating
