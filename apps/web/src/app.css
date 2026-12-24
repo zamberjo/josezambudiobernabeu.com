@@ -1,292 +1,607 @@
 @import 'tailwindcss';
 
-/* Archivo is the Modernist design system's single family: body at 400/500/600,
-   headings at 800, display headings at 900. */
+/* Archivo is the Modernist design system's single family. */
 @import '@fontsource/archivo/400.css';
 @import '@fontsource/archivo/500.css';
 @import '@fontsource/archivo/600.css';
-@import '@fontsource/archivo/800.css';
+@import '@fontsource/archivo/700.css';
 @import '@fontsource/archivo/900.css';
 
-/* ── Modernist design tokens ───────────────────────────────────────────────
-   Mirrors _ds/modernist/styles.css from the Claude Design project. The tonal
-   ramps are generated in OKLCH on one shared lightness scale, so the same step
-   of any role matches the others in visual value. */
+/* ── Colours and fonts ────────────────────────────────────────────────────
+   The base red is for large type and rules only: small text on the page uses
+   accent-700 or neutral-700, and white text sits on accent-600 (WCAG AA). */
 @theme {
 	--color-bg: #f3f2f2;
-	--color-surface: #eae9e9;
 	--color-ink: #201e1d;
 	--color-accent: #ec3013;
-
-	--color-neutral-100: #f8f4f4;
-	--color-neutral-200: #eae7e7;
-	--color-neutral-300: #d7d3d3;
-	--color-neutral-400: #bab6b6;
-	--color-neutral-500: #9b9797;
-	--color-neutral-600: #7d7979;
-	--color-neutral-700: #605d5d;
-	--color-neutral-800: #444141;
-	--color-neutral-900: #2d2b2b;
-
-	--color-accent-100: #fff2ef;
 	--color-accent-200: #ffe0d9;
-	--color-accent-300: #ffc4b8;
-	--color-accent-400: #ff9783;
-	--color-accent-500: #ff563c;
 	--color-accent-600: #dd2b0f;
 	--color-accent-700: #ae1800;
-	--color-accent-800: #7c1405;
-	--color-accent-900: #4d170e;
+
+	--color-neutral-200: #e6e4e3;
+	--color-neutral-400: #bab6b5;
+	--color-neutral-500: #9d9998;
+	--color-neutral-700: #605d5d;
+	--color-neutral-900: #2d2b2b;
 
 	--font-sans: 'Archivo', system-ui, sans-serif;
-	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-	/* Every section shares one fluid gutter and one fluid vertical rhythm, so
-	   the 2px rules between them line up at any viewport width. */
-	--spacing-gutter: clamp(16px, 4vw, 56px);
-	--spacing-band: clamp(56px, 8vw, 120px);
+	--font-mono:
+		ui-monospace, 'SF Mono', Menlo, Consolas, 'Noto Sans Mono', 'DejaVu Sans Mono', monospace;
 }
 
-@theme inline {
-	--color-divider: color-mix(in srgb, var(--color-ink) 40%, transparent);
-	--color-muted: color-mix(in srgb, var(--color-ink) 55%, transparent);
-}
-
-/* Element defaults belong in `base` so any `text-*` utility on an element still
-   wins: an unlayered rule would beat every layered utility Tailwind emits. */
 @layer base {
 	html {
-		scroll-behavior: smooth;
-		/* Fragment links must clear the sticky nav. */
-		scroll-padding-top: 5rem;
+		scrollbar-gutter: stable;
+		scrollbar-color: var(--color-ink) var(--color-neutral-200);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
 	}
 
 	body {
-		margin: 0;
 		background: var(--color-bg);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
-		font-size: 15px;
-		line-height: 1.55;
 		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-	}
-
-	a {
-		color: var(--color-accent-700);
-		text-decoration: none;
-	}
-
-	a:hover {
-		color: var(--color-accent);
 	}
 }
 
 ::selection {
 	background: var(--color-accent-200);
+	color: var(--color-ink);
 }
 
-:focus-visible {
-	outline: 2px solid var(--color-accent);
-	outline-offset: 2px;
-}
+/* ── The site ─────────────────────────────────────────────────────────────
+   Design: canvas "Blog de Zambu · página de artículo", pages "Web: …". One
+   stylesheet for the home page, the posts, the reader and the 404.
 
-/* ── Motion ───────────────────────────────────────────────────────────────
-   Reveals and the progress bar are decorative progressive enhancement: they
-   only exist where scroll-driven animations are supported, so browsers without
-   them (Firefox today) render the finished state. */
-@media (prefers-reduced-motion: no-preference) {
-	@supports ((animation-timeline: view()) and (animation-range: entry)) {
-		@keyframes rev-up {
-			from {
-				opacity: 0;
-				transform: translateY(52px);
-			}
-		}
-		@keyframes rev-left {
-			from {
-				opacity: 0;
-				transform: translateX(-56px);
-			}
-		}
-		@keyframes rev-right {
-			from {
-				opacity: 0;
-				transform: translateX(56px);
-			}
-		}
-		@keyframes grow-x {
-			from {
-				transform: scaleX(0);
-			}
-		}
-		@keyframes grow-y {
-			from {
-				transform: scaleY(0);
-			}
-		}
+   `.site` is the container every size and breakpoint is measured against, so
+   the reader dialog lays a post out exactly like its own page. There is one
+   breakpoint for the whole site (60rem) and a second one for posts (110rem).
+   They are in rem: with the text at 200 % the page falls back to one column.
+   Everything else adapts by itself, wrapping when it stops fitting.
 
-		.reveal-up,
-		.reveal-left,
-		.reveal-right {
-			animation-duration: 0.9s;
-			animation-timing-function: linear;
-			animation-fill-mode: both;
-			animation-timeline: view();
-			animation-range: entry 0% entry 90%;
-		}
-		.reveal-up {
-			animation-name: rev-up;
-		}
-		.reveal-left {
-			animation-name: rev-left;
-		}
-		.reveal-right {
-			animation-name: rev-right;
-		}
-
-		/* Bars that fill as their section scrolls into view. The range is set
-		   per element with --bar-end so the skill meters read as different
-		   levels rather than one synchronised sweep. */
-		.bar-grow {
-			transform-origin: 0 50%;
-			animation: grow-x linear both;
-			animation-timeline: view();
-			animation-range: entry 10% cover var(--bar-end, 50%);
-		}
-
-		.rule-grow {
-			transform-origin: 50% 0;
-			animation: grow-y linear both;
-			animation-timeline: view();
-			animation-range: entry 60% cover 70%;
-		}
-
-		.scroll-progress {
-			transform-origin: 0 50%;
-			animation: grow-x linear both;
-			animation-timeline: scroll(root block);
-		}
-
-		.scroll-progress-nearest {
-			transform-origin: 0 50%;
-			animation: grow-x linear both;
-			animation-timeline: scroll(nearest block);
-		}
-	}
-}
-
-/* The motion actions only write custom properties; these classes decide how an
-   element spends them, so one node can take magnetism, parallax and the
-   velocity skew in a single transform. */
-.magnet {
-	transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
-	transition:
-		transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-		background 0.2s,
-		color 0.2s;
-}
-
-.magnet-skew {
-	transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) skewY(var(--skew, 0deg));
-	transition:
-		transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-		background 0.2s,
-		color 0.2s;
-}
-
-.parallax-y {
-	transform: translate3d(0, var(--py, 0px), 0);
-}
-
-.magnet-parallax {
-	transform: translate3d(var(--mx, 0px), calc(var(--my, 0px) + var(--py, 0px)), 0)
-		skewY(var(--skew, 0deg));
-	transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-@keyframes caret-blink {
-	50% {
-		opacity: 0;
-	}
-}
-
-.caret {
-	animation: caret-blink 1.1s steps(1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.caret {
-		animation: none;
-	}
-}
-
-.grayscale-print {
-	filter: grayscale(1) contrast(1.08);
-}
-
-/* Blog cards: the print-like grey of the design until the card is hovered or
-   focused, when the image eases into its real colours. Inside a post the
-   image is always in colour (no class). Keyboard focus on the card has the
-   same effect as hovering it. */
-.tint {
-	filter: grayscale(1) contrast(1.08);
-}
-
-.tint-group:hover .tint,
-.tint-group:focus-visible .tint,
-.tint-group:focus-within .tint {
-	filter: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.tint {
-		transition: filter 450ms ease-out;
-	}
-}
-
-/* ── Blog post ─────────────────────────────────────────────────────────────
-   Design: canvas "Blog de Zambu · página de artículo", proposal A. The same
-   article is a page and the reader dialog, so its breakpoints are container
-   queries. The body is HTML injected by the build-time renderer: each block
-   takes its width from its tag, and a post never needs a class. Layered as
-   components so a utility still wins.
-
-   From 1100px everything hangs from one axis: the rail with the post's details
-   and index on the left, the text column, and the wider code, tables and
-   figures growing to the right. From 1800px the h2s move out to the margin. */
+   Layered as components, so a utility still wins. */
 @layer components {
-	.post {
-		container: post / inline-size;
+	.site {
+		/* The whole type scale: small, text, row title, section title, huge. */
+		--text-1: 0.9375rem;
+		--text-2: clamp(1.0625rem, 1rem + 0.2cqi, 1.25rem);
+		--text-3: clamp(1.375rem, 1.25rem + 0.4cqi, 1.625rem);
+		--text-4: min(12cqi, clamp(2rem, 1rem + 2.1cqi, 3.25rem));
+		--text-5: min(38cqi, clamp(6rem, 10.4cqi, 10.5rem));
+
+		/* Content stops at 104rem and centres. */
+		--gutter: max(clamp(16px, 4cqi, 56px), calc((100cqi - 104rem) / 2));
+		--rail: clamp(14rem, 22cqi, 22rem);
+		--space: clamp(2.5rem, 5cqi, 5rem);
+		--bar: 4.25rem;
+
+		container: site / inline-size;
+		min-height: 100%;
+		background: var(--color-bg);
+		color: var(--color-ink);
+		overflow-wrap: break-word;
+
+		& > * {
+			font-size: var(--text-2);
+			line-height: 1.6;
+		}
+
+		& main {
+			counter-reset: section;
+		}
+
+		& :focus-visible {
+			outline: 3px solid var(--color-ink);
+			outline-offset: 3px;
+		}
+
+		& :is(h1, h2, h3, .title) {
+			font-weight: 900;
+			letter-spacing: -0.03em;
+			line-height: 1.05;
+			text-wrap: balance;
+			overflow-wrap: anywhere;
+		}
+
+		& :is(h1, .title) {
+			font-size: var(--text-4);
+		}
+
+		& h3 {
+			font-size: var(--text-3);
+			line-height: 1.12;
+		}
 	}
 
-	.post-grid {
-		padding: 28px var(--spacing-gutter) 72px;
-		font-size: 17px;
-		line-height: 1.6;
+	.small {
+		font-size: var(--text-1);
+		line-height: 1.45;
+	}
 
-		& h1 {
-			font-size: 36px;
+	.large {
+		font-size: var(--text-3);
+		line-height: 1.35;
+	}
+
+	.draft {
+		color: var(--color-ink);
+		font-weight: 700;
+	}
+
+	/* ── Skeleton: a rail and the content ── */
+	.frame {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+		padding: var(--space) var(--gutter);
+	}
+
+	.section {
+		border-top: 2px solid var(--color-ink);
+		scroll-margin-top: var(--bar);
+
+		& > h2 {
+			font-size: var(--text-4);
+		}
+
+		/* Numbered by what is on the page: with no posts there is no Blog
+		   section, and the rest renumber by themselves. */
+		&:not(:has(> .plain)) {
+			counter-increment: section;
+		}
+
+		& > h2:not(.plain)::before {
+			color: var(--color-accent);
+			content: counter(section, decimal-leading-zero) ' ';
+		}
+	}
+
+	@container site (min-width: 60rem) {
+		.frame {
+			grid-template-columns: var(--rail) minmax(0, 1fr);
+			column-gap: clamp(2.5rem, 4.5cqi, 4rem);
+		}
+
+		.section > h2 {
+			position: sticky;
+			top: calc(var(--bar) + var(--space));
+			align-self: start;
+
+			&:not(.plain)::before {
+				display: block;
+			}
+		}
+	}
+
+	/* ── Bar and menu ── */
+	.bar {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		display: flex;
+		align-items: center;
+		gap: min(0.75rem, 3cqi);
+		min-height: var(--bar);
+		padding: 4px var(--gutter) 0;
+		background: var(--color-bg);
+		box-shadow:
+			inset 0 4px var(--color-accent),
+			inset 0 -2px var(--color-ink);
+
+		& > :is(.button, .language) {
+			font-size: min(var(--text-1), 5.2cqi);
+		}
+
+		& > .button {
+			padding-inline: min(1rem, 4cqi);
+		}
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		margin-right: auto;
+		font-size: min(var(--text-3), 8cqi);
+		font-weight: 900;
+		letter-spacing: -0.02em;
+	}
+
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 2.75rem;
+		border: 2px solid var(--color-ink);
+		padding: 0.25rem 1rem;
+		font-size: var(--text-1);
+		font-weight: 700;
+		line-height: 1.2;
+		text-align: center;
+		cursor: pointer;
+
+		&:hover,
+		&:has(+ .menu:popover-open) {
+			background: var(--color-ink);
+			color: var(--color-bg);
+		}
+
+		&.primary {
+			border-color: var(--color-accent-600);
+			background: var(--color-accent-600);
+			color: white;
+
+			&:hover {
+				border-color: var(--color-ink);
+				background: var(--color-ink);
+			}
+		}
+	}
+
+	.link,
+	.language {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		text-decoration: underline 2px;
+		text-underline-offset: 0.3em;
+
+		&:hover {
+			background: var(--color-ink);
+			box-shadow: 0 0 0 0.3rem var(--color-ink);
+			color: var(--color-bg);
+			text-decoration: none;
+		}
+	}
+
+	.link {
+		font-weight: 700;
+	}
+
+	.language {
+		padding-inline: 0.25rem;
+		font-weight: 600;
+	}
+
+	/* One nav: a popover under the bar where the links do not fit in a row,
+	   and that row from the breakpoint on. */
+	.menu {
+		position: fixed;
+		inset: var(--bar) 0 auto;
+		width: auto;
+		max-width: none;
+		max-height: calc(100dvh - var(--bar));
+		margin: 0;
+		border: 0;
+		border-bottom: 2px solid var(--color-ink);
+		padding: 0 var(--gutter);
+		background: var(--color-bg);
+		color: var(--color-ink);
+		font-size: var(--text-2);
+		line-height: 1.3;
+		overflow-y: auto;
+
+		& a {
+			display: flex;
+			align-items: center;
+			min-height: 3.25rem;
+			border-top: 1px solid var(--color-neutral-500);
+			font-weight: 700;
+
+			&:first-child {
+				border-top: 0;
+			}
+
+			/* The line is always there, so marking a link moves nothing. */
+			& span {
+				border-block: 4px solid transparent;
+				padding-block: 0.2rem;
+			}
+
+			&:hover span {
+				border-bottom-color: var(--color-ink);
+			}
+
+			&[aria-current] span {
+				border-bottom-color: var(--color-accent);
+			}
+		}
+	}
+
+	@container site (min-width: 60rem) {
+		.bar > .button {
+			display: none;
+		}
+
+		.bar > .language {
+			margin-left: 0.75rem;
+		}
+
+		.menu {
+			position: static;
+			display: flex;
+			gap: 1.5rem;
+			border: 0;
+			padding: 0;
+			font-size: var(--text-1);
+			overflow: visible;
+
+			& a {
+				justify-content: center;
+				min-width: 2.75rem;
+				min-height: 2.75rem;
+				border: 0;
+				font-weight: 600;
+				white-space: nowrap;
+			}
+		}
+	}
+
+	/* ── First screen, also the 404 ── */
+	.monogram {
+		padding-top: 0.06em;
+		color: var(--color-accent);
+		font-size: var(--text-5);
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		line-height: 0.78;
+	}
+
+	.hero .content {
+		& > * + * {
+			margin-top: 1.5rem;
+		}
+
+		& .large {
+			max-width: 31em;
+		}
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.75rem;
+	}
+
+	/* ── Rows: blog, projects, experience, skills, education, keep reading and
+	   the 404 ── The title and the text sit side by side while they fit. */
+	.rows {
+		display: grid;
+		margin-top: -1rem;
+		clip-path: inset(2px -2rem -2rem);
+	}
+
+	.rows.double {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+		column-gap: 4rem;
+	}
+
+	.row {
+		position: relative;
+		margin-inline: -16px;
+		padding: 1.1rem 16px;
+
+		.rows > &::before {
+			position: absolute;
+			inset: 0 16px auto;
+			height: 1px;
+			background: var(--color-neutral-500);
+			content: '';
+		}
+
+		& > div {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+			gap: 0.4rem 2rem;
+		}
+
+		& p {
+			line-height: 1.45;
+		}
+
+		& p + p {
+			margin-top: 0.25rem;
+			color: var(--color-neutral-700);
+			font-size: var(--text-1);
+		}
+
+		& img {
+			width: 100%;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			outline: 1px solid var(--color-neutral-500);
+			outline-offset: -1px;
+			filter: grayscale(1);
+		}
+
+		/* The link covers the row, so all of it is the target. */
+		& h3 a {
+			text-decoration: underline 2px;
+			text-underline-offset: 0.16em;
+
+			&::after {
+				position: absolute;
+				inset: 0;
+				content: '';
+			}
+
+			&:focus-visible {
+				outline: 0;
+			}
+		}
+
+		&:has(a:focus-visible) {
+			outline: 3px solid var(--color-ink);
+			outline-offset: -3px;
+		}
+
+		&:has(a):hover {
+			background: var(--color-ink);
+			color: var(--color-bg);
+
+			& :is(p + p, .draft) {
+				color: inherit;
+			}
+		}
+
+		&:has(a):is(:hover, :focus-within) img {
+			filter: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.row img {
+			transition: filter 450ms ease-out;
+		}
+	}
+
+	.row .row-media {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) min(32%, 10rem);
+		align-items: start;
+		gap: 1rem;
+	}
+
+	/* The latest post: the same row, boxed. */
+	.row.featured {
+		margin: 0 0 1rem;
+		border: 2px solid var(--color-ink);
+		padding: 0;
+
+		& > div {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+			gap: 0;
+		}
+
+		& img {
+			height: 100%;
+			aspect-ratio: 3 / 2;
+		}
+
+		& h3 {
+			font-size: var(--text-4);
 			line-height: 1.02;
-			font-weight: 900;
-			letter-spacing: -0.04em;
-			text-wrap: balance;
-			overflow-wrap: break-word;
+		}
+
+		& .featured-text {
+			padding: clamp(1rem, 2.5cqi, 2rem);
+
+			& > * + * {
+				margin-top: 0.75rem;
+			}
+		}
+
+		& + .rows {
+			margin-top: 0;
+		}
+	}
+
+	/* ── About, quote and footer ── */
+	.about {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1.5rem 3rem;
+
+		& > * {
+			flex: 1 1 min(100%, 17rem);
+		}
+
+		& img {
+			width: 100%;
+			min-width: 0;
+			max-width: 30rem;
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+			object-position: 50% 100%;
+			filter: grayscale(1) contrast(1.08);
+		}
+
+		& p {
+			max-width: 31em;
+		}
+
+		& p + p {
+			margin-top: 1rem;
+		}
+	}
+
+	.quote {
+		align-items: end;
+		padding-block: clamp(2rem, 3.5cqi, 3.5rem);
+		background: var(--color-accent-600);
+		color: white;
+	}
+
+	@container site (min-width: 60rem) {
+		.quote > figcaption {
+			grid-column: 1;
+			grid-row: 1;
+		}
+	}
+
+	.dark {
+		background: var(--color-neutral-900);
+		color: #eae7e7;
+
+		& :focus-visible {
+			outline-color: white;
+		}
+
+		& .link {
+			font-size: var(--text-3);
+
+			&:hover {
+				background: #eae7e7;
+				box-shadow: 0 0 0 0.3rem #eae7e7;
+				color: var(--color-neutral-900);
+			}
+		}
+
+		& .small {
+			margin-top: 2rem;
+			color: var(--color-neutral-400);
+		}
+	}
+
+	/* ── Post ─────────────────────────────────────────────────────────────
+	   The body is HTML injected by the build-time renderer: each block takes
+	   its width from its tag, and a post never needs a class. From the first
+	   breakpoint the details and the index stay on the rail, and code, tables
+	   and figures grow to the right of the text column. */
+	.post {
+		row-gap: 0;
+		counter-reset: chapter;
+
+		& > * {
+			min-width: 0;
+		}
+
+		& strong {
+			font-weight: 700;
 		}
 	}
 
 	.post-facts {
-		margin: 16px 0 22px;
-	}
-
-	.post-byline {
-		margin-top: 12px;
-		font-size: 14px;
-		line-height: 1.5;
+		margin: 1rem 0 1.5rem;
 		color: var(--color-neutral-700);
+		font-size: var(--text-1);
+		line-height: 1.5;
 
-		& span + span::before {
-			content: ' · ';
+		& > span {
+			display: inline-block;
+			margin-right: 1.25rem;
 		}
 	}
 
@@ -294,111 +609,135 @@
 		display: none;
 	}
 
-	.post-index-toggle {
-		margin-top: 28px;
+	.index-list {
+		counter-reset: entry;
+
+		& li {
+			counter-increment: entry;
+		}
+
+		& a {
+			display: flex;
+			align-items: center;
+			min-height: 2.75rem;
+			padding-block: 0.35rem;
+			font-size: var(--text-1);
+			line-height: 1.35;
+
+			& span::before {
+				content: counter(entry, decimal-leading-zero) ' ';
+			}
+
+			&:is(:hover, [aria-current]) span {
+				text-decoration: underline 3px;
+				text-underline-offset: 0.35em;
+			}
+
+			&[aria-current] span {
+				text-decoration-color: var(--color-accent);
+			}
+		}
+	}
+
+	.index-toggle {
+		margin-top: 1.5rem;
 		border-block: 2px solid var(--color-ink);
 
 		& summary {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			min-height: 52px;
-			cursor: pointer;
+			min-height: 3.25rem;
+			font-weight: 700;
 			list-style: none;
+			cursor: pointer;
 
 			&::-webkit-details-marker {
 				display: none;
 			}
 
-			&::after {
-				content: '+' / '';
-				font-size: 22px;
-				font-weight: 800;
+			& span {
+				font-size: var(--text-1);
+				text-decoration: underline 2px;
+				text-underline-offset: 0.3em;
 			}
 		}
 
-		&[open] summary::after {
-			rotate: 45deg;
+		&[open] .when-closed,
+		&:not([open]) .when-open {
+			display: none;
 		}
 
-		& a {
-			display: flex;
-			align-items: center;
-			min-height: 48px;
+		& li {
 			border-top: 1px solid var(--color-neutral-500);
-			padding-block: 8px;
-			font-size: 16px;
-			line-height: 1.3;
-			color: var(--color-ink);
 		}
-	}
-
-	.post-label {
-		font-size: 12px;
-		line-height: 1.4;
-		font-weight: 800;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
 	}
 
 	.post-lead {
-		font-size: 20px;
-		line-height: 1.42;
+		font-weight: 500;
 
-		& strong {
-			font-weight: 800;
+		&:not(:has(> blockquote)) {
+			max-width: 31em;
 		}
 	}
 
 	.post-cover {
-		margin-top: 28px;
-		aspect-ratio: 16 / 9;
-		overflow: hidden;
-		border: 2px solid var(--color-ink);
+		margin-top: 1.75rem;
+
+		& img {
+			width: 100%;
+			aspect-ratio: 21 / 9;
+			object-fit: cover;
+			outline: 1px solid var(--color-neutral-500);
+			outline-offset: -1px;
+		}
 	}
 
 	.post-body {
-		padding-top: 28px;
+		padding-top: 1.75rem;
+
+		& > :is(p, ul, ol, blockquote, h3, h4) {
+			max-width: 31em;
+		}
 
 		& > * + * {
-			margin-top: 22px;
+			margin-top: 1.3em;
 		}
 
-		/* The renderer gives each h2 its id and its "01 —", matching the index;
-		   the stored text stays clean. */
 		& h2 {
-			margin-top: 52px;
+			margin-top: 2.5rem;
 			border-top: 2px solid var(--color-ink);
-			padding-top: 14px;
-			scroll-margin-top: 4px;
-			font-size: 27px;
-			line-height: 1.1;
-			font-weight: 900;
-			letter-spacing: -0.03em;
-			text-wrap: balance;
-			overflow-wrap: break-word;
-		}
+			padding-top: 0.9rem;
+			scroll-margin-top: calc(var(--bar) + 1rem);
+			font-size: var(--text-3);
+			line-height: 1.12;
+			counter-increment: chapter;
 
-		& > h2:first-child {
-			margin-top: 12px;
+			/* Matches the index; the stored text stays clean. */
+			&::before {
+				color: var(--color-accent);
+				content: counter(chapter, decimal-leading-zero) ' ';
+			}
 		}
 
 		& h2 + * {
-			margin-top: 18px;
+			margin-top: 1rem;
 		}
 
-		& h3,
-		& h4 {
-			margin-top: 36px;
-			font-size: 1.2em;
-			line-height: 1.2;
-			font-weight: 800;
+		& > h2:first-child {
+			margin-top: 0;
+		}
+
+		& :is(h3, h4) {
+			margin-top: 2rem;
+			font-size: inherit;
+			font-weight: 900;
+			line-height: 1.3;
 			letter-spacing: -0.01em;
 		}
 
-		& ul,
-		& ol {
-			padding-left: 1.35em;
+		& :is(ul, ol) {
+			padding-left: 1.3em;
 		}
 
 		& ul {
@@ -414,31 +753,7 @@
 		}
 
 		& li::marker {
-			font-weight: 800;
-		}
-
-		/* On a phone code runs edge to edge. */
-		& pre {
-			margin-inline: calc(-1 * var(--spacing-gutter));
-			overflow-x: auto;
-			background: var(--color-neutral-900);
-			padding: 20px var(--spacing-gutter);
-			font-family: var(--font-mono);
-			font-size: 14px;
-			line-height: 1.65;
-			color: var(--color-neutral-200);
-			tab-size: 4;
-			scrollbar-color: var(--color-neutral-600) var(--color-neutral-900);
-			scrollbar-width: thin;
-
-			&:focus-visible {
-				outline: 3px solid white;
-				outline-offset: -6px;
-			}
-		}
-
-		& .table-scroll {
-			overflow-x: auto;
+			font-weight: 700;
 		}
 
 		& table {
@@ -446,21 +761,23 @@
 			border-collapse: separate;
 			border-spacing: 0;
 			border-top: 2px solid var(--color-ink);
-			font-size: 16px;
 			line-height: 1.4;
 			font-variant-numeric: tabular-nums;
 		}
 
-		& th,
-		& td {
+		& :is(th, td) {
 			border-bottom: 1px solid var(--color-neutral-500);
-			padding: 11px 20px 11px 0;
+			padding: 0.7rem 1.5rem 0.7rem 0;
 			text-align: left;
 			vertical-align: top;
+
+			&:last-child {
+				padding-right: 0;
+			}
 		}
 
 		& th {
-			font-weight: 800;
+			font-weight: 700;
 		}
 
 		& thead th,
@@ -470,7 +787,8 @@
 
 		& img {
 			height: auto;
-			border: 2px solid var(--color-ink);
+			outline: 1px solid var(--color-neutral-500);
+			outline-offset: -1px;
 		}
 
 		& figure img {
@@ -478,11 +796,11 @@
 		}
 
 		& figcaption {
-			margin-top: 10px;
-			max-width: 62ch;
-			font-size: 14px;
-			line-height: 1.45;
+			max-width: 38em;
+			margin-top: 0.6rem;
 			color: var(--color-neutral-700);
+			font-size: var(--text-1);
+			line-height: 1.45;
 		}
 
 		& hr {
@@ -491,374 +809,210 @@
 		}
 	}
 
+	/* Tailwind's reset would give code its own size inside `pre`. */
+	.site pre {
+		overflow-x: auto;
+		padding: 1.25rem;
+		background: var(--color-neutral-900);
+		color: #eae7e7;
+		font-family: var(--font-mono);
+		font-size: var(--text-1);
+		line-height: 1.6;
+		tab-size: 4;
+		scrollbar-color: var(--color-neutral-400) var(--color-neutral-900);
+		scrollbar-width: thin;
+
+		&:focus-visible {
+			outline-color: white;
+			outline-offset: -6px;
+		}
+
+		& code {
+			font: inherit;
+		}
+	}
+
+	.table-scroll {
+		overflow-x: auto;
+		scrollbar-color: var(--color-neutral-700) var(--color-neutral-200);
+		scrollbar-width: thin;
+	}
+
 	:is(.post-lead, .post-body) {
 		& a {
 			color: var(--color-accent-700);
-			text-decoration: underline 1px;
-			text-underline-offset: 3px;
+			text-decoration: underline;
+			text-underline-offset: 0.18em;
 
 			&:hover {
-				text-decoration-thickness: 3px;
+				background: var(--color-accent-700);
+				color: white;
 			}
 		}
 
 		& :not(pre) > code {
-			background: var(--color-neutral-200);
 			padding: 0.12em 0.34em;
+			background: var(--color-neutral-200);
 			font-family: var(--font-mono);
 			font-size: 0.86em;
 			overflow-wrap: anywhere;
 		}
 
 		& blockquote {
-			border-left: 4px solid var(--color-accent);
-			padding-left: 20px;
-			font-size: 26px;
-			line-height: 1.12;
+			font-size: var(--text-3);
 			font-weight: 900;
-			letter-spacing: -0.03em;
+			letter-spacing: -0.02em;
+			line-height: 1.2;
 			text-wrap: balance;
 		}
 	}
 
-	.post-end {
-		margin-top: 64px;
-		border-top: 2px solid var(--color-ink);
-		padding-top: 18px;
-
-		& h2 {
-			font-size: 27px;
-			line-height: 1.1;
-			font-weight: 900;
-			letter-spacing: -0.03em;
-		}
+	.post-end .content > :is(.button, .actions) {
+		margin-top: 1.5rem;
 	}
 
-	.post-neighbours {
-		display: grid;
-		gap: 16px;
-		margin-block: 20px;
-	}
-
-	.post-neighbour {
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 20px;
-		border: 2px solid var(--color-ink);
-		padding: 20px;
-		color: var(--color-ink);
-
-		& strong {
-			display: block;
-			margin-block: 10px 12px;
-			font-size: 25px;
-			line-height: 1.08;
-			font-weight: 900;
-			letter-spacing: -0.03em;
-			text-wrap: balance;
-		}
-
-		& :is(.post-label, small) {
-			color: var(--color-neutral-700);
-		}
-
-		& small {
-			font-size: 14px;
-		}
-
-		&:hover,
-		&:hover :is(.post-label, small) {
-			color: var(--color-bg);
-		}
-
-		&:hover {
-			background: var(--color-ink);
-		}
-	}
-
-	.post-neighbour-image {
-		aspect-ratio: 16 / 9;
-		overflow: hidden;
-		border: 2px solid var(--color-ink);
-	}
-
-	/* Tablets and narrow windows: one column, blocks at full width. */
-	@container post (min-width: 720px) {
-		.post-grid {
-			padding-block: 36px 88px;
-			font-size: 19px;
-
-			& h1 {
-				font-size: 52px;
-			}
-		}
-
-		.post-lead,
-		.post-body > :is(p, ul, ol, blockquote, h3, h4) {
-			max-width: 620px;
-		}
-
-		.post-body pre {
-			margin-inline: 0;
-			padding-inline: 28px;
-		}
-
-		.post-neighbours {
-			grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		}
-	}
-
-	@container post (min-width: 1100px) {
-		.post-grid {
-			--rail: 224px;
-			--gap: 64px;
-			--text: 620px;
-			--medium: 860px;
-			display: grid;
+	@container site (min-width: 60rem) {
+		.post {
+			--column: 31em;
 			align-content: start;
 			grid-template-columns:
-				[rail] var(--rail) var(--gap)
-				[wide text] var(--text)
-				[text-end] minmax(0, calc(var(--medium) - var(--text)))
-				[medium-end] minmax(0, 1fr)
+				[rail] var(--rail)
+				[wide text] minmax(0, var(--column))
+				[text-end] minmax(0, 1fr)
 				[end];
-			padding-block: 44px 96px;
-			font-size: 20px;
+			column-gap: 0;
 
-			& h1 {
+			& > h1 {
 				grid-column: wide / end;
-				grid-row: 1;
-				margin-bottom: 26px;
-				font-size: 64px;
-				line-height: 1;
 			}
 		}
 
 		.post-rail {
-			grid-column: rail / span 1;
-			grid-row: 1 / 5;
-		}
+			grid-column: rail;
+			grid-row: 1 / 6;
+			padding-right: clamp(2.5rem, 4.5cqi, 4rem);
 
-		.post-rail-inner {
-			position: sticky;
-			top: 104px;
+			& > div {
+				position: sticky;
+				top: calc(var(--bar) + 2rem);
+			}
 		}
 
 		.post-facts {
-			margin: 6px 0 0;
-		}
+			margin-top: 0.4rem;
 
-		.post-byline {
-			margin-top: 16px;
-
-			& span {
+			& > span {
 				display: block;
-			}
-
-			& span + span::before {
-				content: none;
+				width: fit-content;
+				margin: 0 0 0.15rem;
 			}
 		}
 
 		.post-index {
 			display: block;
-			margin-top: 32px;
-
-			& a {
-				display: block;
-				border-left: 2px solid var(--color-neutral-500);
-				padding: 9px 0 9px 14px;
-				font-size: 15px;
-				line-height: 1.3;
-				color: var(--color-neutral-700);
-
-				&:hover {
-					border-color: var(--color-ink);
-					color: var(--color-ink);
-				}
-
-				&[aria-current='true'] {
-					border-left: 6px solid var(--color-accent);
-					padding-left: 10px;
-					font-weight: 800;
-					color: var(--color-ink);
-				}
-			}
 		}
 
-		.post-index-toggle {
+		.index-toggle {
 			display: none;
 		}
 
 		.post-lead {
 			grid-column: text / text-end;
-			grid-row: 2;
-			max-width: none;
-			font-size: 23px;
-
-			& blockquote {
-				font-size: 34px;
-			}
+			margin-top: 1.75rem;
 		}
 
 		.post-cover {
 			grid-column: wide / end;
-			grid-row: 3;
-			margin-top: 32px;
-			aspect-ratio: 21 / 9;
 		}
 
 		.post-body {
 			display: grid;
 			grid-column: wide / end;
-			grid-row: 4;
 			grid-template-columns: subgrid;
-			padding-top: 32px;
 
 			& > * {
 				grid-column: text / text-end;
 				min-width: 0;
 			}
 
-			& > * + * {
-				margin-top: 26px;
-			}
-
-			& > :is(p, ul, ol, blockquote, h3, h4) {
-				max-width: none;
-			}
-
-			& > h2 {
+			& > :is(h2, figure) {
 				grid-column: wide / end;
-				margin-top: 64px;
-				padding-top: 16px;
-				font-size: 34px;
 			}
 
-			& > h2:first-child {
-				margin-top: 8px;
+			& > :is(pre, .table-scroll, img) {
+				grid-column: text / end;
+				max-width: 53rem;
 			}
 
-			& > pre {
-				grid-column: text / medium-end;
-				padding-block: 26px;
-				font-size: 14.5px;
-			}
-
-			& > :is(figure, img) {
-				grid-column: wide / end;
+			& > :is(.table-scroll, img) {
+				justify-self: start;
 			}
 
 			& > .table-scroll {
-				grid-column: text / end;
-				justify-self: start;
-				min-width: var(--text);
-				max-width: 100%;
-			}
-
-			& table {
-				font-size: 17px;
-			}
-
-			& figcaption {
-				font-size: 15px;
-			}
-		}
-
-		.post-end {
-			grid-column: 1 / -1;
-			margin-top: 88px;
-
-			& h2 {
-				font-size: 34px;
-			}
-		}
-
-		.post-neighbour {
-			min-height: 220px;
-			padding: 28px;
-
-			&:only-child {
-				min-height: 0;
-			}
-
-			&:has(.post-neighbour-image) {
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) 220px;
-				align-items: start;
-				gap: 24px;
-			}
-
-			& strong {
-				font-size: 30px;
+				min-width: min(100%, 31em);
 			}
 		}
 	}
 
-	@container post (min-width: 1800px) {
-		.post-grid {
-			--rail: 288px;
-			--gap: 88px;
-			--text: 651px;
-			--medium: 960px;
+	/* Each h2 moves to the margin, on the row of its first paragraph. Its rule
+	   still crosses the whole article. */
+	@container site (min-width: 110rem) {
+		.post {
 			grid-template-columns:
-				[rail] var(--rail) var(--gap)
-				[wide] 280px [heading-end] 56px
-				[text] var(--text)
-				[text-end] minmax(0, calc(var(--medium) - var(--text)))
-				[medium-end] minmax(0, 1fr)
+				[rail] var(--rail)
+				[wide] 17rem [heading-end] 3rem
+				[text] minmax(0, var(--column))
+				[text-end] minmax(0, 1fr)
 				[end];
-			font-size: 21px;
-
-			& h1 {
-				font-size: 88px;
-			}
 		}
 
-		.post-index a {
-			font-size: 16px;
+		.post-body > h2 {
+			position: relative;
+			grid-column: wide / heading-end;
+			border-color: transparent;
+
+			&::after {
+				position: absolute;
+				top: -2px;
+				left: 0;
+				width: calc(104rem - var(--rail));
+				height: 2px;
+				background: var(--color-ink);
+				content: '';
+			}
+
+			& + * {
+				margin-top: calc(2.5rem + 0.9rem);
+			}
+
+			&:first-child + * {
+				margin-top: 0.9rem;
+			}
+		}
+	}
+
+	/* ── Reader: the same post in a full-screen dialog ── */
+	.reader {
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border: 0;
+		padding: 0;
+		background: var(--color-bg);
+
+		& > .site {
+			height: 100%;
+			overflow-y: auto;
+			overscroll-behavior: contain;
 		}
 
-		.post-lead {
-			font-size: 25px;
-		}
+		& .bar {
+			justify-content: flex-end;
 
-		/* Each h2 shares a row with the block after it. Its rule still crosses
-		   the whole article: the container less both gutters, the rail and its gap. */
-		.post-body {
-			& > h2 {
-				position: relative;
-				grid-column: wide / heading-end;
-				border-top-color: transparent;
-				font-size: 26px;
-				line-height: 1.08;
-
-				&::before {
-					position: absolute;
-					top: -2px;
-					left: 0;
-					width: calc(100cqi - 2 * var(--spacing-gutter) - var(--rail) - var(--gap));
-					height: 2px;
-					background: var(--color-ink);
-					content: '';
-				}
-			}
-
-			& > h2 + :not(figure, img) {
-				margin-top: 80px;
-			}
-
-			& > h2:first-child + :not(figure, img) {
-				margin-top: 24px;
-			}
-
-			& > pre {
-				font-size: 15.5px;
-			}
-
-			& > :is(figure, img) {
-				max-width: 1284px;
+			& > .button {
+				display: inline-flex;
 			}
 		}
 	}

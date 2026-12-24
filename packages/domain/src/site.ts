@@ -27,23 +27,21 @@ export const UI_KEYS = [
 	'skillsTitle',
 	'educationTitle',
 	'projectsTitle',
-	'portraitPlaceholder',
-	'latestPost',
-	'read',
+	'menu',
+	'readBlog',
+	'seeProjects',
 	'draft',
 	'minRead',
-	'postImage',
-	'latestPostImage',
-	'coverImage',
+	'closePost',
 	'backToBlog',
 	'inThisPost',
-	'sections',
-	'menu',
+	'contents',
+	'show',
+	'hide',
 	'keepReading',
 	'previousPost',
 	'nextPost',
 	'firstPost',
-	'firstPostNote',
 	'followRss'
 ] as const;
 
@@ -55,17 +53,21 @@ export type UiKey = (typeof UI_KEYS)[number];
  * build from the database; saving the section in the backoffice stores them.
  */
 const UI_DEFAULTS = {
-	sections: { es: 'secciones', en: 'sections' },
 	menu: { es: 'Menú', en: 'Menu' },
+	readBlog: { es: 'Leer el blog', en: 'Read the blog' },
+	seeProjects: { es: 'Ver proyectos', en: 'See projects' },
+	closePost: { es: 'Cerrar artículo', en: 'Close article' },
+	contents: { es: 'Índice', en: 'Contents' },
+	show: { es: 'Ver', en: 'Show' },
+	hide: { es: 'Ocultar', en: 'Hide' },
 	keepReading: { es: 'Seguir leyendo', en: 'Keep reading' },
-	previousPost: { es: 'Anterior', en: 'Previous' },
-	nextPost: { es: 'Siguiente', en: 'Next' },
-	firstPost: { es: 'Es el primer artículo del blog', en: 'This is the first post on the blog' },
-	firstPostNote: {
-		es: 'Cuando salga el siguiente, aparecerá aquí y en el RSS.',
-		en: 'When the next one is out, it will show up here and in the RSS feed.'
+	previousPost: { es: 'Artículo anterior', en: 'Previous article' },
+	nextPost: { es: 'Artículo siguiente', en: 'Next article' },
+	firstPost: {
+		es: 'Es el primer artículo. El siguiente saldrá aquí y en el RSS.',
+		en: 'This is the first article. The next one will show up here and in the RSS feed.'
 	},
-	followRss: { es: 'Seguir por RSS', en: 'Follow by RSS' }
+	followRss: { es: 'Suscribirse por RSS', en: 'Subscribe by RSS' }
 } satisfies Partial<Record<UiKey, Localized>>;
 
 const uiEntry = (key: UiKey) =>
@@ -73,36 +75,38 @@ const uiEntry = (key: UiKey) =>
 		? v.optional(LocalizedSchema, UI_DEFAULTS[key as keyof typeof UI_DEFAULTS])
 		: LocalizedSchema;
 
-const UiSchema = v.strictObject(
+const UiSchema = v.object(
 	Object.fromEntries(UI_KEYS.map((key) => [key, uiEntry(key)])) as Record<
 		UiKey,
 		typeof LocalizedSchema
 	>
 );
 
+/*
+ * `v.object` rather than `v.strictObject` marks the sections that lost fields:
+ * the stored rows still carry them, and they are dropped on reading instead of
+ * failing the build. The next save in the backoffice clears them.
+ */
 export const siteSectionSchemas = {
 	meta: v.strictObject({ description: LocalizedSchema }),
 	social: v.strictObject({ links: v.array(LinkSchema) }),
 	nav: v.strictObject({ links: v.array(NavLinkSchema) }),
-	hero: v.strictObject({
-		/** Cycled through in place by the display heading. */
-		names: v.pipe(v.array(Text), v.minLength(1)),
-		kicker: LocalizedSchema,
+	hero: v.object({
+		/** The page's heading: who this is and what they do. */
+		headline: v.optional(LocalizedSchema, {
+			es: 'Jose Zambudio, desarrollador senior de Odoo en Alcoi',
+			en: 'Jose Zambudio, senior Odoo developer in Alcoi, Spain'
+		}),
 		tagline: LocalizedSchema
 	}),
-	about: v.strictObject({
-		path: Text,
-		command: Text,
-		paragraphs: v.array(LocalizedSchema),
-		degree: LocalizedSchema
-	}),
+	about: v.object({ paragraphs: v.array(LocalizedSchema) }),
+	/** Describes the blog in its RSS feeds. */
 	blog: v.strictObject({ intro: LocalizedSchema }),
 	education: v.strictObject({ degree: LocalizedSchema, school: Text }),
 	quote: v.strictObject({ text: Text, author: Text }),
-	footer: v.strictObject({
+	footer: v.object({
 		brand: Text,
-		blurb: LocalizedSchema,
-		blogLink: LocalizedSchema,
+		/** The site's name on the share cards. */
 		site: Text,
 		siteUrl: v.pipe(v.string(), v.url())
 	}),

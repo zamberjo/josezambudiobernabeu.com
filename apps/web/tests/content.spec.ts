@@ -25,10 +25,9 @@ test('side projects link out to their repositories', async ({ page }) => {
 	await expect(card).toHaveAttribute('href', 'https://github.com/zamberjo/home-hosted');
 });
 
-// The Blog band is the only optional one: with no published post the section,
-// the nav entry and the footer column all go away, and the bands renumber around
-// the hole. These cover both states, so they hold with or without posts.
-test('the blog band appears only when a post is published', async ({ page }) => {
+// Blog is the only optional section: with no published post it goes, its nav
+// entry goes and the other sections renumber around the hole. These cover both states, so they hold with or without posts.
+test('the blog appears only when a post is published', async ({ page }) => {
 	await page.goto('/');
 
 	const section = page.locator('#blog');
@@ -43,30 +42,39 @@ test('the blog band appears only when a post is published', async ({ page }) => 
 	}
 });
 
-test('the bands are numbered without gaps', async ({ page }) => {
+test('the sections are numbered without gaps, in the order of the nav', async ({ page }) => {
 	await page.goto('/');
 
-	const ids = ['sobre-mi', 'blog', 'experiencia', 'skills', 'estudios', 'projects'].filter(
+	const ids = ['sobre-mi', 'blog', 'projects', 'experiencia', 'skills', 'estudios'].filter(
 		(id) => id !== 'blog' || published.length > 0
 	);
+	expect(
+		await page
+			.locator('#site-menu a')
+			.evaluateAll((links) => links.map((a) => a.getAttribute('href')))
+	).toEqual(ids.map((id) => `#${id}`));
 
-	for (const [i, id] of ids.entries()) {
-		const number = page.locator(`#${id} h2`).locator('xpath=preceding-sibling::span[1]');
-		await expect(number).toHaveText(String(i + 1).padStart(2, '0'));
-	}
+	// The number is a CSS counter: every numbered section adds one, in that order.
+	const numbered = await page
+		.locator('main > .section')
+		.evaluateAll((sections) =>
+			sections
+				.filter((section) => getComputedStyle(section).counterIncrement === 'section 1')
+				.map((section) => section.id)
+		);
+	expect(numbered).toEqual(ids);
 });
 
 test('the reader renders the post body and index from the content', async ({ page }) => {
 	test.skip(readable.length === 0, 'no post with a body written yet');
 
 	await page.goto('/en');
-	await page.getByRole('link', { name: /^Read: / }).click();
+	await page.locator('#blog .featured').getByRole('link').click();
 
 	const reader = page.getByRole('dialog');
 	await expect(reader).toBeVisible();
 	await expect(reader.getByRole('navigation', { name: 'In this post' })).toBeVisible();
-	// The build-time renderer numbers the headings, so the first one always leads with 01.
-	await expect(reader.getByRole('heading', { name: /^01 — / })).toBeVisible();
+	await expect(reader.locator('.post-body h2').first()).toBeVisible();
 
 	// The index scrolls the reader without a history entry of its own, so
 	// closing still leads home.
@@ -78,13 +86,13 @@ test('the reader renders the post body and index from the content', async ({ pag
 	await expect(page).toHaveURL(/\/en$/);
 });
 
-test('skills come from the content, featured projects lead the grid', async ({ page }) => {
+test('skills come from the content, featured projects lead the list', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('#skills li')).toHaveCount(6);
 	await expect(page.locator('#skills li').first()).toContainText('Python');
 
 	// Cotos - IA is not featured, so it drops behind josezambudiobernabeu.com.
-	const names = await page.locator('#projects a div:nth-child(2)').allTextContents();
+	const names = await page.locator('#projects h3').allInnerTexts();
 	expect(names.indexOf('josezambudiobernabeu.com')).toBeLessThan(names.indexOf('Cotos - IA'));
 });
 
@@ -125,11 +133,11 @@ test('every published post has its own prerendered page, found by search engines
 		}
 	}
 
-	// And in the browser, the toggle moves between the two pages of the post.
+	// And in the browser, the language link moves between the two pages of the post.
 	const post = readable[0]!;
 	await page.goto(`/en/blog/${post.slug}`);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(post.title.en);
-	await page.getByRole('link', { name: 'ES', exact: true }).click();
+	await page.getByRole('link', { name: 'Español', exact: true }).click();
 	await expect(page).toHaveURL(new RegExp(`:\\d+/blog/${post.slug}$`));
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(post.title.es);
 });

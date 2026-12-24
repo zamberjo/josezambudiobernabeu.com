@@ -16,15 +16,15 @@ describe('article renderer', () => {
 		expect(lead + html).toBe('<p>a</p><a>b</a>');
 	});
 
-	it('numbers the h2s, as anchors and as text, and indexes them', () => {
+	it('gives the h2s their anchors and indexes them, leaving the text alone', () => {
 		const { html, outline } = render(
 			'<h1>Intro</h1><p>x</p><h2>El <em>problema</em></h2><h3>detalle</h3>'
 		);
-		expect(html).toContain('<h2 id="post-01">01 — Intro</h2>');
-		expect(html).toContain('<h2 id="post-02">02 — El <em>problema</em></h2>');
+		expect(html).toContain('<h2 id="post-01">Intro</h2>');
+		expect(html).toContain('<h2 id="post-02">El <em>problema</em></h2>');
 		expect(outline).toEqual([
-			{ id: 'post-01', number: '01', text: 'Intro' },
-			{ id: 'post-02', number: '02', text: 'El problema' }
+			{ id: 'post-01', text: 'Intro' },
+			{ id: 'post-02', text: 'El problema' }
 		]);
 	});
 

@@ -39,6 +39,13 @@
 					}
 				},
 				{
+					"href": "#projects",
+					"label": {
+						"es": "Side Projects",
+						"en": "Side Projects"
+					}
+				},
+				{
 					"href": "#experiencia",
 					"label": {
 						"es": "Experiencia",
@@ -58,48 +65,30 @@
 						"es": "Estudios",
 						"en": "Education"
 					}
-				},
-				{
-					"href": "#projects",
-					"label": {
-						"es": "Side Projects",
-						"en": "Side Projects"
-					}
 				}
 			]
 		},
 		"hero": {
-			"names": ["JZB", "ZamBerJo", "Zambu"],
-			"kicker": {
-				"es": "Desarrollador · Alcoi",
-				"en": "Developer · Alcoi, Spain"
+			"headline": {
+				"es": "Jose Zambudio, desarrollador senior de Odoo en Alcoi",
+				"en": "Jose Zambudio, senior Odoo developer in Alcoi, Spain"
 			},
 			"tagline": {
-				"es": "Informático en busca de una idea que os revolucione la vida (y me cubra de oro)",
-				"en": "A computer guy looking for an idea that will revolutionise your life (and cover me in gold)"
+				"es": "Informático en busca de una idea que os revolucione la vida (y me cubra de oro).",
+				"en": "A computer guy looking for an idea that will revolutionise your life (and cover me in gold)."
 			}
 		},
 		"about": {
-			"path": "/Users/zambu/Documents/helloWorld/",
-			"command": "$ cat myPresentation.txt",
 			"paragraphs": [
 				{
-					"es": "Odoo senior developer con experiencia en multitud de sectores, pequeñas como grandes empresas, abarcando campos como Ventas, Compras, CRM, MRP, Almacén...",
-					"en": "Senior Odoo developer with experience across many sectors, in both small and large companies, covering areas such as Sales, Purchasing, CRM, MRP, Inventory..."
+					"es": "Trabajo en Heligrafics. Desarrollo, optimizo y mantengo Nexe sobre Odoo 17, con módulos propios para gestionar datos aéreos en tiempo real.",
+					"en": "I work at Heligrafics. I develop, optimise and maintain Nexe on Odoo 17, with custom modules for managing aerial data in real time."
 				},
 				{
-					"es": "Experiencia en Python, PostgreSQL, Linux, Docker, Javascript (ES6). Siempre dispuesto a afrontar nuevos retos y a aprender nuevas tecnologías que me hagan crecer profesionalmente.",
-					"en": "Experience in Python, PostgreSQL, Linux, Docker, Javascript (ES6). Always ready to take on new challenges and learn new technologies that help me grow professionally."
-				},
-				{
-					"es": "A lo largo de mi vida laboral me he dedicado tanto a frontend, como backend, habiéndome centrado los últimos años en backend pero sin perder nunca la mirada al resto de frameworks.",
-					"en": "Throughout my working life I have worked on both frontend and backend, focusing on backend in recent years but never losing sight of the rest of the frameworks."
+					"es": "También llevo la observabilidad de los servicios de la empresa y un proyecto de IA.",
+					"en": "I also look after the observability of the company's services, and I run an AI project."
 				}
-			],
-			"degree": {
-				"es": "Ingeniero Técnico en Sistemas (plan 2001) en la Universidad de Alicante.",
-				"en": "Technical Engineer in Computer Systems (2001 curriculum), University of Alicante."
-			}
+			]
 		},
 		"blog": {
 			"intro": {
@@ -115,19 +104,11 @@
 			"school": "Universidad de Alicante"
 		},
 		"quote": {
-			"text": "“Talk is cheap. Show me the code.”",
+			"text": "Talk is cheap. Show me the code.",
 			"author": "Linus Torvalds"
 		},
 		"footer": {
 			"brand": "Zambu",
-			"blurb": {
-				"es": "Odoo senior developer. Alcoi, Alicante.",
-				"en": "Senior Odoo developer. Alcoi, Alicante, Spain."
-			},
-			"blogLink": {
-				"es": "Últimos artículos",
-				"en": "Latest posts"
-			},
 			"site": "JoseZambudioBernabeu.com",
 			"siteUrl": "https://josezambudiobernabeu.com/"
 		},
@@ -156,17 +137,17 @@
 				"es": "Side Projects",
 				"en": "Side Projects"
 			},
-			"portraitPlaceholder": {
-				"es": "Arrastra aquí tu foto de perfil",
-				"en": "Drop your portrait here"
+			"menu": {
+				"es": "Menú",
+				"en": "Menu"
 			},
-			"latestPost": {
-				"es": "Último artículo",
-				"en": "Latest post"
+			"readBlog": {
+				"es": "Leer el blog",
+				"en": "Read the blog"
 			},
-			"read": {
-				"es": "Leer",
-				"en": "Read"
+			"seeProjects": {
+				"es": "Ver proyectos",
+				"en": "See projects"
 			},
 			"draft": {
 				"es": "Borrador",
@@ -176,17 +157,9 @@
 				"es": "min de lectura",
 				"en": "min read"
 			},
-			"postImage": {
-				"es": "Imagen del artículo",
-				"en": "Image for the post"
-			},
-			"latestPostImage": {
-				"es": "Imagen del último artículo",
-				"en": "Image for the latest post"
-			},
-			"coverImage": {
-				"es": "Imagen de portada del artículo",
-				"en": "Cover image for the article"
+			"closePost": {
+				"es": "Cerrar artículo",
+				"en": "Close article"
 			},
 			"backToBlog": {
 				"es": "Volver al blog",
@@ -196,37 +169,37 @@
 				"es": "En este artículo",
 				"en": "In this post"
 			},
-			"sections": {
-				"es": "secciones",
-				"en": "sections"
+			"contents": {
+				"es": "Índice",
+				"en": "Contents"
 			},
-			"menu": {
-				"es": "Menú",
-				"en": "Menu"
+			"show": {
+				"es": "Ver",
+				"en": "Show"
+			},
+			"hide": {
+				"es": "Ocultar",
+				"en": "Hide"
 			},
 			"keepReading": {
 				"es": "Seguir leyendo",
 				"en": "Keep reading"
 			},
 			"previousPost": {
-				"es": "Anterior",
-				"en": "Previous"
+				"es": "Artículo anterior",
+				"en": "Previous article"
 			},
 			"nextPost": {
-				"es": "Siguiente",
-				"en": "Next"
+				"es": "Artículo siguiente",
+				"en": "Next article"
 			},
 			"firstPost": {
-				"es": "Es el primer artículo del blog",
-				"en": "This is the first post on the blog"
-			},
-			"firstPostNote": {
-				"es": "Cuando salga el siguiente, aparecerá aquí y en el RSS.",
-				"en": "When the next one is out, it will show up here and in the RSS feed."
+				"es": "Es el primer artículo. El siguiente saldrá aquí y en el RSS.",
+				"en": "This is the first article. The next one will show up here and in the RSS feed."
 			},
 			"followRss": {
-				"es": "Seguir por RSS",
-				"en": "Follow by RSS"
+				"es": "Suscribirse por RSS",
+				"en": "Subscribe by RSS"
 			}
 		}
 	},
@@ -238,8 +211,8 @@
 				"en": "Present"
 			},
 			"summary": {
-				"es": "Experiencia en multitud de sectores, pequeñas como grandes empresas, abarcando campos como Ventas, Compras, CRM, MRP, Almacén...",
-				"en": "Experience across many sectors, in small and large companies, covering Sales, Purchasing, CRM, MRP, Inventory..."
+				"es": "Ventas, compras, CRM, MRP y almacén, en empresas pequeñas y grandes.",
+				"en": "Sales, purchasing, CRM, MRP and inventory, in small and large companies."
 			}
 		},
 		{
@@ -249,8 +222,8 @@
 				"en": "Recent years"
 			},
 			"summary": {
-				"es": "Centrado en backend pero sin perder nunca la mirada al resto de frameworks. Python, PostgreSQL, Linux, Docker.",
-				"en": "Focused on backend but never losing sight of the rest of the frameworks. Python, PostgreSQL, Linux, Docker."
+				"es": "Python, PostgreSQL, Linux y Docker.",
+				"en": "Python, PostgreSQL, Linux and Docker."
 			}
 		},
 		{
@@ -260,8 +233,8 @@
 				"en": "Career"
 			},
 			"summary": {
-				"es": "A lo largo de mi vida laboral me he dedicado tanto a frontend como a backend. Javascript (ES6).",
-				"en": "Throughout my working life I have worked on both frontend and backend. Javascript (ES6)."
+				"es": "He trabajado en los dos lados. JavaScript (ES6).",
+				"en": "I have worked on both sides. JavaScript (ES6)."
 			}
 		}
 	],
@@ -272,8 +245,8 @@
 			"level": 45,
 			"accent": true,
 			"detail": {
-				"es": "Odoo · ORM · Scripting",
-				"en": "Odoo · ORM · Scripting"
+				"es": "Odoo, ORM y scripting. Lo uso en Nexe.",
+				"en": "Odoo, ORM and scripting. I use it in Nexe."
 			}
 		},
 		{
@@ -281,8 +254,8 @@
 			"level": 50,
 			"accent": true,
 			"detail": {
-				"es": "SQL · Modelado de datos",
-				"en": "SQL · Data modelling"
+				"es": "SQL y modelado de datos.",
+				"en": "SQL and data modelling."
 			}
 		},
 		{
@@ -290,8 +263,8 @@
 			"level": 55,
 			"accent": true,
 			"detail": {
-				"es": "Ventas · Compras · CRM · MRP",
-				"en": "Sales · Purchasing · CRM · MRP"
+				"es": "Ventas, compras, CRM y MRP. Lo uso en Nexe.",
+				"en": "Sales, purchasing, CRM and MRP. I use it in Nexe."
 			}
 		},
 		{
@@ -299,8 +272,8 @@
 			"level": 60,
 			"accent": false,
 			"detail": {
-				"es": "Self-hosting · Despliegue",
-				"en": "Self-hosting · Deployment"
+				"es": "Self-hosting y despliegue.",
+				"en": "Self-hosting and deployment."
 			}
 		},
 		{
@@ -308,17 +281,17 @@
 			"level": 52,
 			"accent": false,
 			"detail": {
-				"es": "Servidores · Shell",
-				"en": "Servers · Shell"
+				"es": "Servidores y shell.",
+				"en": "Servers and shell."
 			}
 		},
 		{
-			"name": "Javascript",
+			"name": "JavaScript",
 			"level": 58,
 			"accent": false,
 			"detail": {
-				"es": "ES6 · Frontend",
-				"en": "ES6 · Frontend"
+				"es": "ES6 y frontend.",
+				"en": "ES6 and frontend."
 			}
 		}
 	],

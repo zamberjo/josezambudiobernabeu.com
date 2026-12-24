@@ -61,7 +61,7 @@ const OPTIONS: sanitizeHtml.IOptions = {
 	allowProtocolRelative: false
 };
 
-const IMAGE_SIZES = '(min-width: 1800px) 1284px, (min-width: 1100px) 1040px, 100vw';
+const IMAGE_SIZES = '(min-width: 1760px) 1312px, (min-width: 960px) 72vw, 100vw';
 
 /**
  * Where the lede ends: the article's first element, when it is a paragraph or
@@ -90,10 +90,9 @@ const withScrollers = (html: string): string =>
 		.replaceAll('<pre>', '<pre tabindex="0">');
 
 /**
- * Sanitises an article and numbers its `<h2>`s: each gets `id="post-NN"`, the
- * anchor the reader's side index links to, and an "01 — " prefix, added here
- * rather than stored, so the saved text stays clean. An `<h1>`
- * is demoted, since the post title is the page's heading.
+ * Sanitises an article and indexes its `<h2>`s: each gets `id="post-NN"`, the
+ * anchor the index links to. The number beside each one is a CSS counter. An
+ * `<h1>` is demoted, since the post title is the page's heading.
  */
 export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 	const clean = sanitizeHtml(source, {
@@ -121,42 +120,17 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 		}
 	});
 
-	// The index comes from the clean markup, before any numbering is added.
 	const outline: OutlineEntry[] = getElementsByTagName('h2', parseDocument(clean).children).map(
 		(heading, i) => ({
 			id: `post-${pad2(i + 1)}`,
-			number: pad2(i + 1),
 			text: textContent(heading).trim()
 		})
 	);
 
-	// Second pass, with the same allow-list plus the id it adds: the only change
-	// is on each h2, in order, an anchor id and its "01 — " prefix as real text,
-	// so the number is part of the heading's accessible name exactly as the side
-	// index shows it. Re-applying the list leaves the clean markup as it is.
+	// Sanitised h2s carry no attributes, so each opening tag is exactly this
+	// one; literal text has its `<` escaped.
 	let headings = 0;
-	let prefix: string | null = null;
-	const html = sanitizeHtml(clean, {
-		...OPTIONS,
-		allowedAttributes: { ...OPTIONS.allowedAttributes, h2: ['id'] },
-		transformTags: {
-			'*': (tagName, attribs) => {
-				if (tagName !== 'h2') {
-					prefix = null;
-					return { tagName, attribs };
-				}
-				const number = pad2(++headings);
-				prefix = `${number} — `;
-				return { tagName, attribs: { ...attribs, id: `post-${number}` } };
-			}
-		},
-		textFilter: (text) => {
-			if (prefix === null) return text;
-			const withPrefix = prefix + text;
-			prefix = null;
-			return withPrefix;
-		}
-	});
+	const html = clean.replaceAll('<h2>', () => `<h2 id="${outline[headings++]!.id}">`);
 
 	// Counted on the clean markup with every tag as a space, so adjacent blocks
 	// ("…fin</h2><p>Otro…") never fuse into one word.

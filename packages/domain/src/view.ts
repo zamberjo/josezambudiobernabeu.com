@@ -5,22 +5,25 @@ import type { NavLink, Site } from './site.ts';
 
 /*
  * Pure selectors from the stored aggregate to what the page renders. They
- * decide ordering, what is featured and which bands exist; the components only
+ * decide ordering, what is featured and whether there is a blog; the components only
  * lay the result out.
  */
 
-/** Section ids in page order. Blog is the only optional band. */
-export const BANDS = ['sobre-mi', 'blog', 'experiencia', 'skills', 'estudios', 'projects'] as const;
-export type Band = (typeof BANDS)[number];
+/** Section ids in page order, which the nav follows. Blog is the only optional one. */
+export const SECTIONS = [
+	'sobre-mi',
+	'blog',
+	'projects',
+	'experiencia',
+	'skills',
+	'estudios'
+] as const;
 
-export const pad2 = (n: number): string => String(n).padStart(2, '0');
-
-/**
- * Numbers the bands by what actually renders, so dropping one never leaves a
- * gap like 01, 03, 04. A band that does not render has no number.
- */
-export const bandNumbers = (rendered: readonly Band[]): Partial<Record<Band, string>> =>
-	Object.fromEntries(rendered.map((band, i) => [band, pad2(i + 1)]));
+/** Where a link's section falls on the page; links to anything else go last. */
+const pagePosition = ({ href }: NavLink): number => {
+	const at = (SECTIONS as readonly string[]).indexOf(href.slice(1));
+	return at === -1 ? SECTIONS.length : at;
+};
 
 /** Featured projects first, each group keeping its stored order. */
 export const orderProjects = (projects: readonly Project[]): Project[] => [
@@ -46,7 +49,7 @@ export const newestFirst = <P extends Pick<Post, 'date'>>(posts: readonly P[]): 
 /** A post only opens the reader once it actually has a body written. */
 export const isReadable = (post: Post): boolean => LOCALES.some((lang) => hasText(post.body[lang]));
 
-export type OutlineEntry = { id: string; number: string; text: string };
+export type OutlineEntry = { id: string; text: string };
 
 /**
  * An article body made safe to inject, with its headings indexed for the side
@@ -106,10 +109,9 @@ export type BlogView = { featured: PostView | undefined; others: PostView[] };
 
 export type PortfolioView = {
 	site: Site;
-	/** Only the links to bands that render: no visible posts, no Blog entry. */
+	/** Links to the sections that render, in page order: no visible posts, no Blog entry. */
 	nav: NavLink[];
-	bands: Partial<Record<Band, string>>;
-	/** `null` when no post is visible: the whole band, nav entry and footer column go. */
+	/** `null` when no post is visible: the whole section, its nav entry and the RSS link go. */
 	blog: BlogView | null;
 	experience: Portfolio['experience'];
 	skills: Portfolio['skills'];
@@ -134,14 +136,14 @@ export const toPortfolioView = (
 ): PortfolioView => {
 	const visible = portfolio.posts.filter((post) => drafts || post.status === 'published');
 	const hasPosts = visible.length > 0;
-	const rendered = BANDS.filter((band) => band !== 'blog' || hasPosts);
 	const posts = visible.map(renderPost(render));
 	const featured = featuredPost(posts);
 
 	return {
 		site: portfolio.site,
-		nav: portfolio.site.nav.links.filter((link) => link.href !== '#blog' || hasPosts),
-		bands: bandNumbers(rendered),
+		nav: portfolio.site.nav.links
+			.filter((link) => link.href !== '#blog' || hasPosts)
+			.toSorted((a, b) => pagePosition(a) - pagePosition(b)),
 		blog: hasPosts
 			? { featured, others: newestFirst(posts.filter((post) => post !== featured)) }
 			: null,
