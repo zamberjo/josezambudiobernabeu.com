@@ -13,6 +13,7 @@
 	import Image from './Image.svelte';
 	import Row from './Row.svelte';
 	import Section from './Section.svelte';
+	import ShareButton from './ShareButton.svelte';
 
 	interface Props {
 		post: PostView;
@@ -169,16 +170,18 @@
 			{#if neighbours.previous}{@render neighbour(neighbours.previous, ui.previousPost)}{/if}
 			{#if neighbours.next}{@render neighbour(neighbours.next, ui.nextPost)}{/if}
 		</ul>
-		{@render back()}
 	{:else}
 		<p>{t(ui.firstPost)}</p>
-		<p class="actions">
+	{/if}
+	<div class="actions">
+		{#if !neighbours.previous && !neighbours.next}
 			<a
 				class="button primary"
 				href={localePath(lang.current, '/rss.xml')}
 				type="application/rss+xml">{t(ui.followRss)}</a
 			>
-			{@render back()}
-		</p>
-	{/if}
+		{/if}
+		<ShareButton title={t(post.title)} path={localePath(lang.current, `/blog/${post.slug}`)} {ui} />
+		{@render back()}
+	</div>
 </Section>

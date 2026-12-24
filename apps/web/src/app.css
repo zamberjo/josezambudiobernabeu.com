@@ -255,6 +255,18 @@
 		}
 	}
 
+	.share {
+		display: inline-grid;
+
+		& > * {
+			grid-area: 1 / 1;
+		}
+
+		& > .off {
+			visibility: hidden;
+		}
+	}
+
 	.link,
 	.language {
 		display: inline-flex;

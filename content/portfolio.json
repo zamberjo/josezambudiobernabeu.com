@@ -201,6 +201,14 @@
 			"followRss": {
 				"es": "Suscribirse por RSS",
 				"en": "Subscribe by RSS"
+			},
+			"share": {
+				"es": "Compartir",
+				"en": "Share"
+			},
+			"linkCopied": {
+				"es": "Enlace copiado",
+				"en": "Link copied"
 			}
 		}
 	},
