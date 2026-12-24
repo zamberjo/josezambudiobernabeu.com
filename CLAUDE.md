@@ -115,6 +115,10 @@ into a section would reintroduce that gap.
 The design is the **Modernist** system from a Claude Design canvas: `--color-bg` off-white,
 `--color-accent` red, Archivo at weights 400–900, square corners, 2px rules between sections.
 
+The blog redesign (phase 7 of `docs/plan-mejoras.md`) starts from a private artifact with
+screenshots of the site and the brief for Claude Design:
+https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh. Update that artifact instead of creating another.
+
 ### Where things live
 
 - `apps/web/src/app.css` is the single source of design truth. Tailwind v4 `@theme` blocks define
