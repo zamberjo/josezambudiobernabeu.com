@@ -17,6 +17,5 @@ playwright-report/
 .codegraph/
 .lighthouseci/
 
-# Skills de terceros: solo se versiona skills-lock.json
 .agents/
 .claude/skills/
