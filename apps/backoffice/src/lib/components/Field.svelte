@@ -33,7 +33,7 @@
 	};
 </script>
 
-<div class="field" class:invalid={errors.length > 0}>
+<div class={['field', { invalid: errors.length > 0 }]}>
 	<label class="field-label" for={id}>{field.label}</label>
 
 	{#if field.kind === 'text'}
@@ -130,7 +130,7 @@
 					type="button"
 					role="tab"
 					aria-selected={tab === lang}
-					class:on={tab === lang}
+					class={{ on: tab === lang }}
 					onclick={() => (tab = lang)}>{lang.toUpperCase()}</button
 				>
 			{/each}
