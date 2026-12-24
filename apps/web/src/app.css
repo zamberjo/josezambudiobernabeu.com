@@ -78,6 +78,7 @@
 		/* Content stops at 104rem and centres. */
 		--gutter: max(clamp(16px, 4cqi, 56px), calc((100cqi - 104rem) / 2));
 		--rail: clamp(14rem, 22cqi, 22rem);
+		--gap: clamp(2.5rem, 4.5cqi, 4rem);
 		--space: clamp(2.5rem, 5cqi, 5rem);
 		--bar: 4.25rem;
 
@@ -165,7 +166,7 @@
 	@container site (min-width: 60rem) {
 		.frame {
 			grid-template-columns: var(--rail) minmax(0, 1fr);
-			column-gap: clamp(2.5rem, 4.5cqi, 4rem);
+			column-gap: var(--gap);
 		}
 
 		.section > h2 {
@@ -947,7 +948,7 @@
 		}
 	}
 
-	.post-end .content > :is(.button, .actions) {
+	.post-end .content > .actions {
 		margin-top: 1.5rem;
 	}
 
@@ -956,7 +957,7 @@
 			--column: 31em;
 			align-content: start;
 			grid-template-columns:
-				[rail] var(--rail)
+				[rail] calc(var(--rail) + var(--gap))
 				[wide text] minmax(0, var(--column))
 				[text-end] minmax(0, 1fr)
 				[end];
@@ -970,7 +971,7 @@
 		.post-rail {
 			grid-column: rail;
 			grid-row: 1 / 6;
-			padding-right: clamp(2.5rem, 4.5cqi, 4rem);
+			padding-right: var(--gap);
 
 			& > div {
 				position: sticky;
@@ -1039,7 +1040,7 @@
 	@container site (min-width: 110rem) {
 		.post {
 			grid-template-columns:
-				[rail] var(--rail)
+				[rail] calc(var(--rail) + var(--gap))
 				[wide] 17rem [heading-end] 3rem
 				[text] minmax(0, var(--column))
 				[text-end] minmax(0, 1fr)
@@ -1055,7 +1056,7 @@
 				position: absolute;
 				top: -2px;
 				left: 0;
-				width: calc(104rem - var(--rail));
+				width: calc(104rem - var(--rail) - var(--gap));
 				height: 2px;
 				background: var(--color-ink);
 				content: '';
