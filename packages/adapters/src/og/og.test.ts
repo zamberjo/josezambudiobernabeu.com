@@ -30,4 +30,10 @@ describe('share card renderer', () => {
 		const png = await render({ ...card, title: 'Un título muy largo '.repeat(10), cover });
 		expect(await size(png)).toEqual({ format: 'png', ...SHARE_CARD_SIZE });
 	});
+
+	it('draws arrows, which would all look the same if the font lacked them', async () => {
+		const right = await render({ ...card, title: 'Odoo → Kubernetes' });
+		const left = await render({ ...card, title: 'Odoo ← Kubernetes' });
+		expect(Buffer.compare(right, left)).not.toBe(0);
+	});
 });

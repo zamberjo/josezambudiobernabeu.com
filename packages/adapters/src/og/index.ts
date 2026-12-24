@@ -14,13 +14,13 @@ import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
 
-/** Archivo at one weight, from @fontsource. */
-const archivo = async (weight: 400 | 700 | 900) => ({
-	name: 'Archivo',
+/** One file of Archivo: `extra` has the arrows and other symbols that `latin` lacks. */
+const archivo = async (subset: 'latin' | 'extra', weight: 400 | 700 | 900) => ({
+	name: `Archivo ${subset}`,
 	weight,
 	style: 'normal' as const,
 	data: await readFile(
-		require.resolve(`@fontsource/archivo/files/archivo-latin-${weight}-normal.woff2`)
+		require.resolve(`@fontsource/archivo/files/archivo-${subset}-${weight}-normal.woff2`)
 	)
 });
 
@@ -159,7 +159,7 @@ const layout = (card: ShareCard, cover: string | null): Node => {
 			height: '100%',
 			background: COLORS.bg,
 			color: COLORS.ink,
-			fontFamily: 'Archivo'
+			fontFamily: 'Archivo latin, Archivo extra'
 		},
 		[el('div', { height: RULE, background: COLORS.accent }), body]
 	);
@@ -168,7 +168,13 @@ const layout = (card: ShareCard, cover: string | null): Node => {
 /** Fonts are read once, on the first card, and shared by every card after it. */
 export const satoriShareCardRenderer = (): ShareCardRenderer => {
 	let fonts: ReturnType<typeof loadFonts> | undefined;
-	const loadFonts = () => Promise.all([archivo(400), archivo(700), archivo(900)]);
+	const loadFonts = () =>
+		Promise.all(
+			([400, 700, 900] as const).flatMap((weight) => [
+				archivo('latin', weight),
+				archivo('extra', weight)
+			])
+		);
 
 	return async (card) => {
 		fonts ??= loadFonts();
