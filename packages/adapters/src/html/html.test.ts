@@ -84,6 +84,43 @@ describe('article renderer', () => {
 	});
 });
 
+describe('charts', () => {
+	const chart = (source: string) =>
+		render(`<p>Uno dos</p><pre><code class="language-chart">${source}</code></pre>`);
+
+	it('draws every group on one scale and marks the bar that matters', () => {
+		const { html, words } = chart(
+			'Serializar 89 kB\njson: 2,16 ms\n* orjson: 0,165 ms\n\nConsulta &lt; 5\ncon caché: 4.32 ms\ncaption: Medianas'
+		);
+		expect(html).toBe(
+			'<figure><div class="chart" style="--value:9ch">' +
+				'<p><strong>Serializar 89 kB</strong></p><dl>' +
+				'<dt>json</dt><dd class="other" style="--v:0.5">2,16 ms</dd>' +
+				'<dt>orjson</dt><dd style="--v:0.0382">0,165 ms</dd></dl>' +
+				'<p><strong>Consulta &lt; 5</strong></p><dl>' +
+				'<dt>con caché</dt><dd class="other" style="--v:1">4.32 ms</dd></dl>' +
+				'</div><figcaption>Medianas</figcaption></figure>'
+		);
+		expect(words).toBe(2);
+	});
+
+	it('reads thousands and decimals in both notations', () => {
+		const { html } = chart('a: 1.234.567\nb: 1.234,5\nc: 1,234.5\nd: 0');
+		expect(html).toContain('--v:1"');
+		expect(html.match(/--v:0\.001"/g)).toHaveLength(2);
+		expect(html).toContain('--v:0"');
+	});
+
+	it.each([
+		['json: 1.006 ms', /ambiguous/],
+		['json: rápido', /not "label: number unit"/],
+		['a: 2 ms\nb: 3 kB', /one unit/],
+		['Solo un título', /no bars/]
+	])('refuses %j', (source, message) => {
+		expect(() => chart(source)).toThrow(message);
+	});
+});
+
 describe('diagrams', () => {
 	const block = (source: string) =>
 		`<p>Uno dos</p><pre><code class="language-mermaid">${source}</code></pre>`;
