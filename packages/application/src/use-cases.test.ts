@@ -66,7 +66,7 @@ describe('use cases', () => {
 
 	it('saveEntry never reaches the store with invalid data', async () => {
 		const store = commands();
-		const result = await saveEntry(store)('skills', { data: { name: 'Go', level: 140 } });
+		const result = await saveEntry(store)('skills', { data: { name: 'Go', since: 140 } });
 		expect(result.ok).toBe(false);
 		expect(store.save).not.toHaveBeenCalled();
 	});

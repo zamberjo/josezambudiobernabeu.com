@@ -71,15 +71,16 @@ export const codecs: { [K in CollectionName]: Codec<K> } = {
 	skills: {
 		toRow: (skill) => ({
 			name: skill.name,
-			level: skill.level,
-			accent: skill.accent,
-			detail: json(skill.detail)
+			detail: json(skill.detail),
+			since: skill.since,
+			project: skill.project
 		}),
 		fromRow: (row) => ({
 			name: row.name,
-			level: row.level,
-			accent: row.accent,
-			detail: row.detail
+			detail: row.detail,
+			// `undefined` until the remote database has the migration.
+			since: row.since ?? null,
+			project: row.project ?? null
 		})
 	},
 	experience: {

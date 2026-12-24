@@ -44,7 +44,8 @@ export const UI_KEYS = [
 	'firstPost',
 	'followRss',
 	'share',
-	'linkCopied'
+	'linkCopied',
+	'since'
 ] as const;
 
 export type UiKey = (typeof UI_KEYS)[number];
@@ -71,7 +72,8 @@ const UI_DEFAULTS = {
 	},
 	followRss: { es: 'Suscribirse por RSS', en: 'Subscribe by RSS' },
 	share: { es: 'Compartir', en: 'Share' },
-	linkCopied: { es: 'Enlace copiado', en: 'Link copied' }
+	linkCopied: { es: 'Enlace copiado', en: 'Link copied' },
+	since: { es: 'desde {from}', en: 'since {from}' }
 } satisfies Partial<Record<UiKey, Localized>>;
 
 const uiEntry = (key: UiKey) =>

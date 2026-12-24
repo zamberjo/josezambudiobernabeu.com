@@ -26,9 +26,9 @@ export function contentStoreContract(make: () => Promise<Store>) {
 		const { reader, commands } = await make();
 		const skill = {
 			name: 'Rust',
-			level: 10,
-			accent: false,
-			detail: { es: 'Aprendiendo', en: 'Learning' }
+			detail: { es: 'Aprendiendo', en: 'Learning' },
+			since: 2026,
+			project: null
 		};
 		const saved = await commands.save('skills', { data: skill });
 		expect(saved.ok).toBe(true);
@@ -41,9 +41,9 @@ export function contentStoreContract(make: () => Promise<Store>) {
 		const listed = await queries.list('skills');
 		if (!listed.ok) throw new Error('list failed');
 		const first = listed.value[0]!;
-		await commands.save('skills', { id: first.id, data: { ...first.data, level: 99 } });
+		await commands.save('skills', { id: first.id, data: { ...first.data, since: 2015 } });
 		const portfolio = await reader();
-		expect(portfolio.ok && portfolio.value.skills[0]?.level).toBe(99);
+		expect(portfolio.ok && portfolio.value.skills[0]?.since).toBe(2015);
 	});
 
 	it('reorders and removes', async () => {

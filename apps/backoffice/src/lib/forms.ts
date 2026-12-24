@@ -74,7 +74,9 @@ export const collectionFields: { [K in CollectionName]: FieldsFor<Entities[K]> }
 	],
 	skills: [
 		{ kind: 'text', key: 'name', label: 'Nombre' },
-		{ kind: 'localized', key: 'detail', label: 'Detalle' }
+		{ kind: 'localized', key: 'detail', label: 'Detalle' },
+		{ kind: 'number', key: 'since', label: 'Desde (año)', min: 1980, max: 2100, nullable: true },
+		{ kind: 'text', key: 'project', label: 'Dónde se usó', nullable: true }
 	],
 	experience: [
 		{ kind: 'text', key: 'role', label: 'Puesto' },
@@ -107,7 +109,8 @@ const uiLabels: Record<(typeof UI_KEYS)[number], string> = {
 	firstPost: 'Final del único artículo',
 	followRss: 'Botón «suscribirse por RSS»',
 	share: 'Botón «compartir» de un artículo',
-	linkCopied: 'Aviso «enlace copiado» al compartir'
+	linkCopied: 'Aviso «enlace copiado» al compartir',
+	since: '«desde {from}», con el año'
 };
 
 export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
@@ -160,7 +163,7 @@ export const blankEntity: { [K in CollectionName]: () => Entities[K] } = {
 		technologies: [],
 		description: blankLocalized()
 	}),
-	skills: () => ({ name: '', level: 50, accent: false, detail: blankLocalized() }),
+	skills: () => ({ name: '', detail: blankLocalized(), since: null, project: null }),
 	experience: () => ({ role: '', period: blankLocalized(), summary: blankLocalized() })
 };
 

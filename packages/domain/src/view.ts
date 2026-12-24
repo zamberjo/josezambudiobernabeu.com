@@ -178,5 +178,11 @@ export const neighboursOf = (view: BlogView, slug: string): Neighbours => {
 		: { previous: posts[at + 1], next: posts[at - 1] };
 };
 
+/** "Heligrafics, desde 2018", without whichever part is not known; empty if neither is. */
+export const placeAndTime = (place: string | null, time: string | null): string => {
+	const text = [place, time].filter(Boolean).join(', ');
+	return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
 /** Only published posts are meant to be found. */
 export const isIndexable = (post: Pick<Post, 'status'>): boolean => post.status === 'published';

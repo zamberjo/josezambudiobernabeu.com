@@ -7,6 +7,7 @@ import {
 	featuredPost,
 	isReadable,
 	neighboursOf,
+	placeAndTime,
 	readingMinutes,
 	SECTIONS,
 	toPortfolioView,
@@ -219,5 +220,14 @@ describe('read model', () => {
 	it('floats featured projects to the front, keeping order', () => {
 		const names = toPortfolioView(valid(), render).projects.map((project) => project.featured);
 		expect(names).toEqual(names.toSorted((a, b) => Number(b) - Number(a)));
+	});
+});
+
+describe('placeAndTime', () => {
+	it('leaves out what is not known', () => {
+		expect(placeAndTime('Heligrafics', 'desde 2018')).toBe('Heligrafics, desde 2018');
+		expect(placeAndTime(null, 'desde 2018')).toBe('Desde 2018');
+		expect(placeAndTime('Heligrafics', null)).toBe('Heligrafics');
+		expect(placeAndTime(null, null)).toBe('');
 	});
 });
