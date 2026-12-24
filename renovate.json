@@ -19,7 +19,6 @@
 	},
 	"packageRules": [
 		{
-			"description": "Minor updates go in one PR; each major gets its own",
 			"matchPackageNames": ["*"],
 			"matchUpdateTypes": ["minor", "digest", "pinDigest"],
 			"groupName": "minor dependencies",
@@ -47,7 +46,6 @@
 			"groupName": "SvelteKit"
 		},
 		{
-			"description": "Supabase client and SSR helpers",
 			"matchPackageNames": ["@supabase/**"],
 			"matchUpdateTypes": ["major"],
 			"groupName": "Supabase"
