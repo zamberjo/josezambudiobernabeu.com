@@ -192,7 +192,7 @@ test('every Tab stop is marked and never under the bar', async ({ page }) => {
 					return {
 						name: focused.textContent,
 						marked: [focused, box].some((el) => parseFloat(getComputedStyle(el).outlineWidth) >= 3),
-						top: box.getBoundingClientRect().top - document.querySelector('.bar')!.clientHeight
+						top: focused.getBoundingClientRect().top - document.querySelector('.bar')!.clientHeight
 					};
 				});
 				expect(marked, `${name} has a focus ring`).toBe(true);
