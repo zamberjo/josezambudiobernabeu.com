@@ -172,10 +172,9 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
 - [ ] **7.5** Notas al margen, que el diseño ya contempla. Falta decidir cómo se escriben: el editor
       del backoffice descartaría las etiquetas que necesitan.
-- [ ] **7.6** Rediseñar la portada en móvil, empezando por el menú. Antes de 7.1 se veían
-      163 px de los 519 que ocupaba la fila de secciones; el botón de menú lo resuelve de momento. El
-      encargo está en el mismo artifact que las capturas de 7.1, incluye 4.2, 4.4 y 4.5 y las
-      reglas de diseño de `CLAUDE.md`.
+- [ ] **7.6** Rediseñar toda la web, portada y blog, responsive de 320 a 2560 px y con las reglas de
+      diseño de `CLAUDE.md`. El encargo y las capturas están en el mismo artifact que las de 7.1.
+      Incluye 4.2, 4.4 y 4.5. A 320 px la primera pantalla se sale hoy 11 px por la derecha.
 - [ ] **7.7** Aplicar esas reglas al blog: quitar las barras de color a la izquierda en citas e índice,
       las flechas y rayas de los enlaces, hacer pulsable la fila entera de la lista y reducir los tamaños de letra (hoy unos 40 en toda la web).
 
