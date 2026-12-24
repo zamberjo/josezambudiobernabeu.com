@@ -99,8 +99,8 @@ El trabajo técnico prepara la estructura; el texto lo escribe Jose.
 - [ ] **4.3** Ampliar el modelo de `experience`: empresa, periodo con fechas, escala (equipo,
       volumen, módulos) y **una decisión técnica o resultado medible** por entrada. Dejar los
       campos y marcar los huecos en el JSON/TS para que Jose los rellene.
-- [ ] **4.4** CTA: sección de contacto con email y CV en PDF (`static/assets/cv/`), enlazada
-      desde nav y footer.
+- [ ] **4.4** CTA: sección de contacto que lleve solo a las redes (GitHub, Twitter y LinkedIn), enlazada
+      desde nav y footer. Sin email, formulario ni CV: el sitio no publica datos personales de contacto.
 - [ ] **4.5** Sacar `project.description` del atributo `title` a la propia tarjeta: hoy ese texto
       no se ve en móvil ni con teclado.
 
