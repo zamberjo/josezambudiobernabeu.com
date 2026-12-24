@@ -80,8 +80,20 @@ export const collectionFields: { [K in CollectionName]: FieldsFor<Entities[K]> }
 	],
 	experience: [
 		{ kind: 'text', key: 'role', label: 'Puesto' },
-		{ kind: 'localized', key: 'period', label: 'Periodo' },
-		{ kind: 'localized', key: 'summary', label: 'Resumen', multiline: true }
+		{ kind: 'text', key: 'company', label: 'Empresa', nullable: true },
+		{ kind: 'number', key: 'from', label: 'Desde (año)', min: 1980, max: 2100, nullable: true },
+		{
+			kind: 'number',
+			key: 'to',
+			label: 'Hasta (año; vacío si sigues)',
+			min: 1980,
+			max: 2100,
+			nullable: true
+		},
+		{ kind: 'localized', key: 'period', label: 'Periodo (si no hay años)' },
+		{ kind: 'localized', key: 'summary', label: 'Resumen', multiline: true },
+		{ kind: 'localized', key: 'scale', label: 'Escala: equipo, volumen, módulos', multiline: true },
+		{ kind: 'localized', key: 'outcome', label: 'Decisión o resultado medible', multiline: true }
 	]
 };
 
@@ -110,7 +122,8 @@ const uiLabels: Record<(typeof UI_KEYS)[number], string> = {
 	followRss: 'Botón «suscribirse por RSS»',
 	share: 'Botón «compartir» de un artículo',
 	linkCopied: 'Aviso «enlace copiado» al compartir',
-	since: '«desde {from}», con el año'
+	since: '«desde {from}», con el año',
+	fromTo: '«de {from} a {to}», con los años'
 };
 
 export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
@@ -164,7 +177,16 @@ export const blankEntity: { [K in CollectionName]: () => Entities[K] } = {
 		description: blankLocalized()
 	}),
 	skills: () => ({ name: '', detail: blankLocalized(), since: null, project: null }),
-	experience: () => ({ role: '', period: blankLocalized(), summary: blankLocalized() })
+	experience: () => ({
+		role: '',
+		company: null,
+		from: null,
+		to: null,
+		period: blankLocalized(),
+		summary: blankLocalized(),
+		scale: blankLocalized(),
+		outcome: blankLocalized()
+	})
 };
 
 export function exhaustive(value: never): never {

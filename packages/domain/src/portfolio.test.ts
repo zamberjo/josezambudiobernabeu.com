@@ -231,3 +231,19 @@ describe('placeAndTime', () => {
 		expect(placeAndTime(null, null)).toBe('');
 	});
 });
+
+describe('experience', () => {
+	const job = {
+		...valid().experience[0]!,
+		from: 2018,
+		to: null as number | null
+	};
+	const parse = parseWith(entitySchemas.experience);
+
+	it('needs a first year, not after the last one', () => {
+		expect(parse(job).ok).toBe(true);
+		expect(parse({ ...job, to: 2018 }).ok).toBe(true);
+		expect(parse({ ...job, to: 2017 }).ok).toBe(false);
+		expect(parse({ ...job, from: null, to: 2020 }).ok).toBe(false);
+	});
+});

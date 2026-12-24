@@ -39,6 +39,20 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await expect(page.locator('.field.invalid .error')).toBeVisible();
 	await expect(page.getByLabel('Detalle (es)')).toHaveValue('Scripts y módulos');
 
+	// edit a job
+	await page.goto('/experience');
+	await page.locator('.entries li a').first().click();
+	await page.waitForLoadState('networkidle');
+	await page.getByLabel('Empresa').fill('Una empresa');
+	await page.getByLabel('Desde (año)').fill('2020');
+	await page.getByLabel('Hasta (año; vacío si sigues)').fill('2019');
+	await page.getByRole('button', { name: 'Guardar' }).click();
+	await expect(page.locator('.field.invalid .error')).toBeVisible();
+	await page.getByLabel('Hasta (año; vacío si sigues)').fill('');
+	await page.getByRole('button', { name: 'Guardar' }).click();
+	await expect(page.getByRole('status')).toContainText('Guardado');
+	await expect(page.getByLabel('Desde (año)')).toHaveValue('2020');
+
 	// reorder
 	await page.goto('/skills');
 	await page.waitForLoadState('networkidle');

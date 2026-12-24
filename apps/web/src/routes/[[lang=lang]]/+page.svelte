@@ -21,8 +21,12 @@
 	const site = $derived(view.site);
 	const ui = $derived(site.ui);
 	const origin = $derived(site.footer.siteUrl);
-	const since = (from: number | null) =>
-		from === null ? null : t(ui.since).replace('{from}', String(from));
+	const years = (from: number | null, to: number | null = null) =>
+		from === null
+			? null
+			: t(to === null ? ui.since : ui.fromTo)
+					.replace('{from}', String(from))
+					.replace('{to}', String(to));
 	const absolute = (path: string) => new URL(path, origin).href;
 </script>
 
@@ -74,8 +78,8 @@
 			<ul class="rows">
 				{#each view.experience as job (job.role)}
 					<Row title={job.role}>
-						<p>{t(job.summary)}</p>
-						<p>{t(job.period)}</p>
+						<p>{[job.summary, job.scale, job.outcome].map(t).filter(Boolean).join(' ')}</p>
+						<p>{placeAndTime(job.company, years(job.from, job.to) ?? t(job.period))}</p>
 					</Row>
 				{/each}
 			</ul>
@@ -86,7 +90,7 @@
 					<Row title={skill.name}>
 						<p>{t(skill.detail)}</p>
 						{#if skill.project || skill.since}
-							<p>{placeAndTime(skill.project, since(skill.since))}</p>
+							<p>{placeAndTime(skill.project, years(skill.since))}</p>
 						{/if}
 					</Row>
 				{/each}

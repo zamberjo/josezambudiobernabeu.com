@@ -14,21 +14,36 @@ export type Database = {
     Views: {
       experience: {
         Row: {
+          company: string | null
+          end_year: number | null
+          outcome: Json | null
           period: Json | null
           position: number | null
           role: string | null
+          scale: Json | null
+          start_year: number | null
           summary: Json | null
         }
         Insert: {
+          company?: string | null
+          end_year?: number | null
+          outcome?: Json | null
           period?: Json | null
           position?: number | null
           role?: string | null
+          scale?: Json | null
+          start_year?: number | null
           summary?: Json | null
         }
         Update: {
+          company?: string | null
+          end_year?: number | null
+          outcome?: Json | null
           period?: Json | null
           position?: number | null
           role?: string | null
+          scale?: Json | null
+          start_year?: number | null
           summary?: Json | null
         }
         Relationships: []
@@ -174,29 +189,44 @@ export type Database = {
       }
       experience: {
         Row: {
+          company: string | null
           created_at: string
+          end_year: number | null
           id: string
+          outcome: Json
           period: Json
           position: number
           role: string
+          scale: Json
+          start_year: number | null
           summary: Json
           updated_at: string
         }
         Insert: {
+          company?: string | null
           created_at?: string
+          end_year?: number | null
           id?: string
+          outcome?: Json
           period: Json
           position?: number
           role: string
+          scale?: Json
+          start_year?: number | null
           summary: Json
           updated_at?: string
         }
         Update: {
+          company?: string | null
           created_at?: string
+          end_year?: number | null
           id?: string
+          outcome?: Json
           period?: Json
           position?: number
           role?: string
+          scale?: Json
+          start_year?: number | null
           summary?: Json
           updated_at?: string
         }
