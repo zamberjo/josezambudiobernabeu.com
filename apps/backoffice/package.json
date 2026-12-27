@@ -18,10 +18,10 @@
 		"@jzb/domain": "workspace:*",
 		"@supabase/ssr": "0.12.7",
 		"@supabase/supabase-js": "2.121.0",
-		"@tiptap/core": "3.31.3",
-		"@tiptap/extension-image": "3.31.3",
-		"@tiptap/pm": "3.31.3",
-		"@tiptap/starter-kit": "3.31.3"
+		"@tiptap/core": "3.35.3",
+		"@tiptap/extension-image": "3.35.3",
+		"@tiptap/pm": "3.35.3",
+		"@tiptap/starter-kit": "3.35.3"
 	},
 	"devDependencies": {
 		"@playwright/test": "1.66.0",
