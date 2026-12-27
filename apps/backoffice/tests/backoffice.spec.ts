@@ -24,16 +24,16 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await page.getByRole('link', { name: 'Skills' }).first().click();
 	await page.getByRole('link', { name: 'Python' }).click();
 	await page.waitForLoadState('networkidle');
-	await page.getByLabel('Nivel (0–100)').fill('77');
+	await page.getByLabel('Detalle (es)').fill('Scripts y módulos');
 	await page.getByRole('button', { name: 'Guardar' }).click();
 	await expect(page.getByRole('status')).toContainText('Guardado');
-	await expect(page.getByLabel('Nivel (0–100)')).toHaveValue('77');
+	await expect(page.getByLabel('Detalle (es)')).toHaveValue('Scripts y módulos');
 
 	// Server-side validation keeps what was typed and marks the field.
 	await page.getByLabel('Nombre').fill('');
 	await page.getByRole('button', { name: 'Guardar' }).click();
 	await expect(page.locator('.field.invalid .error')).toBeVisible();
-	await expect(page.getByLabel('Nivel (0–100)')).toHaveValue('77');
+	await expect(page.getByLabel('Detalle (es)')).toHaveValue('Scripts y módulos');
 
 	// reorder
 	await page.goto('/skills');
