@@ -44,9 +44,9 @@ export const sectionLabels: Record<SiteSection, string> = {
 	meta: 'Meta (SEO)',
 	social: 'Redes sociales',
 	nav: 'Navegación',
-	hero: 'Hero',
+	hero: 'Primera pantalla',
 	about: 'Sobre mí',
-	blog: 'Blog (intro)',
+	blog: 'Blog (RSS)',
 	education: 'Estudios',
 	quote: 'Cita',
 	footer: 'Footer',
@@ -74,8 +74,6 @@ export const collectionFields: { [K in CollectionName]: FieldsFor<Entities[K]> }
 	],
 	skills: [
 		{ kind: 'text', key: 'name', label: 'Nombre' },
-		{ kind: 'number', key: 'level', label: 'Nivel (0–100)', min: 0, max: 100 },
-		{ kind: 'boolean', key: 'accent', label: 'Barra en rojo' },
 		{ kind: 'localized', key: 'detail', label: 'Detalle' }
 	],
 	experience: [
@@ -92,24 +90,22 @@ const uiLabels: Record<(typeof UI_KEYS)[number], string> = {
 	skillsTitle: 'Título: Skills',
 	educationTitle: 'Título: Estudios',
 	projectsTitle: 'Título: Side Projects',
-	portraitPlaceholder: 'Hueco de la foto de perfil',
-	latestPost: 'Etiqueta «último artículo»',
-	read: 'Botón «leer»',
-	draft: 'Etiqueta «borrador»',
-	minRead: '«min de lectura»',
-	postImage: 'Hueco de imagen de artículo',
-	latestPostImage: 'Hueco de imagen del destacado',
-	coverImage: 'Hueco de portada en el lector',
-	backToBlog: 'Botón «volver al blog»',
-	inThisPost: 'Índice «en este artículo»',
-	sections: '«secciones» (índice en móvil)',
 	menu: 'Botón del menú en móvil',
+	readBlog: 'Botón «leer el blog» de la portada',
+	seeProjects: 'Botón «ver proyectos» de la portada',
+	draft: 'Aviso «borrador»',
+	minRead: '«min de lectura»',
+	closePost: 'Botón «cerrar artículo» del lector',
+	backToBlog: 'Botón «volver al blog»',
+	inThisPost: 'Nombre del índice para lectores de pantalla',
+	contents: 'Título del índice plegado (móvil)',
+	show: 'Índice plegado: «ver»',
+	hide: 'Índice plegado: «ocultar»',
 	keepReading: 'Título «seguir leyendo»',
-	previousPost: '«Anterior»',
-	nextPost: '«Siguiente»',
-	firstPost: 'Final del único artículo: título',
-	firstPostNote: 'Final del único artículo: texto',
-	followRss: 'Botón «seguir por RSS»'
+	previousPost: '«Artículo anterior»',
+	nextPost: '«Artículo siguiente»',
+	firstPost: 'Final del único artículo',
+	followRss: 'Botón «suscribirse por RSS»'
 };
 
 export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
@@ -117,17 +113,12 @@ export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
 	social: [{ kind: 'links', key: 'links', label: 'Enlaces', localized: false }],
 	nav: [{ kind: 'links', key: 'links', label: 'Enlaces (#sección)', localized: true }],
 	hero: [
-		{ kind: 'strings', key: 'names', label: 'Nombres que rotan', hint: 'Uno por línea' },
-		{ kind: 'localized', key: 'kicker', label: 'Antetítulo' },
+		{ kind: 'strings', key: 'names', label: 'Nombres que rotan', hint: 'Uno por línea, tres' },
+		{ kind: 'localized', key: 'headline', label: 'Titular' },
 		{ kind: 'localized', key: 'tagline', label: 'Lema', multiline: true }
 	],
-	about: [
-		{ kind: 'text', key: 'path', label: 'Ruta del terminal' },
-		{ kind: 'text', key: 'command', label: 'Comando' },
-		{ kind: 'localizedList', key: 'paragraphs', label: 'Párrafos' },
-		{ kind: 'localized', key: 'degree', label: 'Titulación' }
-	],
-	blog: [{ kind: 'localized', key: 'intro', label: 'Entradilla', multiline: true }],
+	about: [{ kind: 'localizedList', key: 'paragraphs', label: 'Párrafos' }],
+	blog: [{ kind: 'localized', key: 'intro', label: 'Descripción del RSS', multiline: true }],
 	education: [
 		{ kind: 'localized', key: 'degree', label: 'Titulación' },
 		{ kind: 'text', key: 'school', label: 'Centro' }
@@ -138,9 +129,7 @@ export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
 	],
 	footer: [
 		{ kind: 'text', key: 'brand', label: 'Marca' },
-		{ kind: 'localized', key: 'blurb', label: 'Descripción' },
-		{ kind: 'localized', key: 'blogLink', label: 'Enlace al blog' },
-		{ kind: 'text', key: 'site', label: 'Nombre del sitio' },
+		{ kind: 'text', key: 'site', label: 'Nombre del sitio (tarjeta al compartir)' },
 		{ kind: 'text', key: 'siteUrl', label: 'URL del sitio' }
 	],
 	ui: UI_KEYS.map((key) => ({ kind: 'localized', key, label: uiLabels[key] }))

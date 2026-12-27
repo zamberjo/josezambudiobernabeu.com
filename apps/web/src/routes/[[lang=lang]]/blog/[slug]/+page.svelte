@@ -7,7 +7,6 @@
 		shareCardPath
 	} from '@jzb/domain';
 	import { lang, t } from '$lib/i18n.svelte';
-	import { motionRoot } from '$lib/motion.svelte';
 	import Article from '$lib/components/Article.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
@@ -65,24 +64,13 @@
 />
 
 {#snippet back()}
-	<a
-		href="{localePath(lang.current, '/#blog')}"
-		class="self-start border-2 border-ink px-[18px] py-3 text-[13px] font-bold tracking-[0.1em] uppercase text-ink transition-colors hover:bg-ink hover:text-bg"
-	>
-		← {t(site.ui.backToBlog)}
-	</a>
+	<a class="button" href={localePath(lang.current, '/#blog')}>{t(site.ui.backToBlog)}</a>
 {/snippet}
 
-<div use:motionRoot class="overflow-x-clip bg-bg">
-	<SiteNav links={view.nav} menu={site.ui.menu} base={home} />
+<div class="site">
+	<SiteNav links={view.nav} menu={site.ui.menu} base={home} current="#blog" />
 	<main>
 		<Article {post} ui={site.ui} {neighbours} {back} priority />
 	</main>
-	<SiteFooter
-		footer={site.footer}
-		social={site.social.links}
-		projects={view.projects}
-		hasPosts={view.blog !== null}
-		base={home}
-	/>
+	<SiteFooter footer={site.footer} social={site.social.links} hasPosts={view.blog !== null} />
 </div>

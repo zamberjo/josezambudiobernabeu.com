@@ -91,9 +91,9 @@ export type Project = v.InferOutput<typeof ProjectSchema>;
 
 export const SkillSchema = v.strictObject({
 	name: v.pipe(v.string(), v.nonEmpty()),
-	/** 0–100. Drives how far the meter fills as the section scrolls past. */
+	/** 0–100. No longer shown: a percentage says nothing. Goes with task 4.2 of docs/plan-mejoras.md. */
 	level: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
-	/** Accent-coloured meter instead of ink; use it for the headline skills. */
+	/** The colour of the meter that showed `level`; goes with it. */
 	accent: v.boolean(),
 	detail: LocalizedSchema
 });

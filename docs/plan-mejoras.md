@@ -94,14 +94,14 @@ El trabajo técnico prepara la estructura; el texto lo escribe Jose.
       (banda, entrada de nav y columna del footer) desaparece hasta que haya artículo real.
       Las bandas se renumeran solas. **Hecho.**
 - [ ] **4.2** Rediseñar el modelo de `Skill`: fuera `level` 0–100 y su barra. Sustituir por
-      evidencia: años, contexto y proyecto donde se usó. Implica tocar `skills.json`,
-      `skills.ts`, `SkillsGrid.svelte` y el CSS de `.bar-grow` en `app.css`.
+      evidencia: años, contexto y proyecto donde se usó. La barra ya no se muestra; falta quitar
+      `level` y `accent` del modelo y de la tabla `skills`, y añadir los campos nuevos.
 - [ ] **4.3** Ampliar el modelo de `experience`: empresa, periodo con fechas, escala (equipo,
       volumen, módulos) y **una decisión técnica o resultado medible** por entrada. Dejar los
       campos y marcar los huecos en el JSON/TS para que Jose los rellene.
-- [ ] **4.4** CTA: sección de contacto con email y CV en PDF (`static/assets/cv/`), enlazada
-      desde nav y footer.
-- [ ] **4.5** Sacar `project.description` del atributo `title` a la propia tarjeta: hoy ese texto
+- [x] **4.4** CTA: las redes (GitHub, Twitter y LinkedIn) en la primera pantalla y en el pie.
+      Sin email, formulario ni CV: el sitio no publica datos personales de contacto.
+- [x] **4.5** Sacar `project.description` del atributo `title` a la propia tarjeta: hoy ese texto
       no se ve en móvil ni con teclado.
 
 _Aceptación_: ninguna cadena visible contiene texto de plantilla; `rg -i "sustituye|lorem|tu primer"`
@@ -172,9 +172,15 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
 - [ ] **7.5** Notas al margen, que el diseño ya contempla. Falta decidir cómo se escriben: el editor
       del backoffice descartaría las etiquetas que necesitan.
-- [ ] **7.6** Rediseñar la portada en móvil, empezando por el menú. En la web publicada se ven 163 px
-      de los 519 que ocupa la fila de secciones; el botón de menú de 7.1 lo resuelve de momento. El
-      encargo está en el mismo artifact que las capturas de 7.1, e incluye 4.2, 4.4 y 4.5.
+- [x] **7.6** Rediseñar toda la web, portada y blog, responsive de 320 a 2560 px y con las reglas de
+      diseño de `CLAUDE.md`. El encargo y las capturas están en el mismo artifact que las de 7.1.
+      Incluye 4.4 y 4.5. **Hecho** en `feat/web-redesign`.
+      Faltan los datos que el diseño deja como huecos: años y proyecto de cada skill (4.2), y empresa
+      y años de cada puesto (4.3).
+- [x] **7.7** Aplicar esas reglas al blog: quitar las barras de color a la izquierda en citas e índice,
+      las flechas y rayas de los enlaces, hacer pulsable la fila entera de la lista y pasar de unos 40 tamaños de letra a cinco.
+- [x] **7.8** Devolver a la web la portada con los nombres, la banda de código y el movimiento, según
+      la revisión del diseño. **Hecho** en `feat/web-redesign`.
 
 Archify queda descartado como base: no usa los colores ni la fuente del sitio, no hace gráficos de
 datos y su SVG de prueba pesó 253 KB. Puede servir para un diagrama suelto exportado como imagen.

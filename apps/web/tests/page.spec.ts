@@ -7,9 +7,9 @@ import content from '../../../content/portfolio.json' with { type: 'json' };
  * What the sections *say* is covered by content.spec.ts.
  */
 
-test('hero shows the name and the social links', async ({ page }) => {
+test('the first screen says who this is and links to the networks', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('JZB');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(content.site.hero.headline.es);
 	await expect(page.getByRole('link', { name: 'GitHub' }).first()).toHaveAttribute(
 		'href',
 		'https://github.com/zamberjo?tab=contributions&period=monthly'
@@ -26,22 +26,18 @@ test('every permanent section is on the page', async ({ page }) => {
 });
 
 // Each language is its own URL: Spanish at the root, English under /en.
-test('the language toggle links to the page in the other language', async ({ page }) => {
+test('the language link leads to the page in the other language', async ({ page }) => {
 	await page.goto('/');
 	const heading = page.locator('#sobre-mi').getByRole('heading', { level: 2 });
 	await expect(heading).toHaveText('Sobre mí');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-	await expect(page.getByRole('link', { name: 'ES', exact: true })).toHaveAttribute(
-		'aria-current',
-		'page'
-	);
 
-	await page.getByRole('link', { name: 'EN', exact: true }).click();
+	await page.getByRole('link', { name: 'English', exact: true }).click();
 	await expect(page).toHaveURL(/\/en$/);
 	await expect(heading).toHaveText('About me');
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
-	await page.getByRole('link', { name: 'ES', exact: true }).click();
+	await page.getByRole('link', { name: 'Español', exact: true }).click();
 	await expect(page).toHaveURL(/:\d+\/$/);
 	await expect(heading).toHaveText('Sobre mí');
 });
@@ -68,7 +64,7 @@ test('each language is prerendered, so a crawler reads it without running script
 
 test('the language chosen with the toggle is kept on the next visit', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('link', { name: 'EN', exact: true }).click();
+	await page.getByRole('link', { name: 'English', exact: true }).click();
 	await expect(page).toHaveURL(/\/en$/);
 
 	await page.goto('/');
@@ -88,7 +84,7 @@ test('the blog reader opens at the post URL and closes with Escape or Back', asy
 	await expect(reader).toBeHidden();
 
 	// Opening moves the address bar to the post's own page, without leaving home.
-	await page.getByRole('link', { name: /^Read: / }).click();
+	await page.locator('#blog .featured').getByRole('link').click();
 	await expect(reader).toBeVisible();
 	await expect(page).toHaveURL(/\/en\/blog\/[a-z0-9-]+$/);
 
@@ -97,7 +93,7 @@ test('the blog reader opens at the post URL and closes with Escape or Back', asy
 	await expect(page).toHaveURL(/\/en$/);
 
 	// The browser's Back button closes it too.
-	await page.getByRole('link', { name: /^Read: / }).click();
+	await page.locator('#blog .featured').getByRole('link').click();
 	await expect(reader).toBeVisible();
 	await page.goBack();
 	await expect(reader).toBeHidden();
@@ -115,6 +111,50 @@ test('on a phone the sections open from the menu button', async ({ page }) => {
 	await expect(link).toBeHidden();
 	await expect(page).toHaveURL(/#experiencia$/);
 	await expect(page.locator('#experiencia')).toBeInViewport();
+
+	// The menu marks where the page is.
+	await page.getByRole('button', { name: 'Menú' }).click();
+	await expect(link).toHaveAttribute('aria-current', 'true');
+});
+
+test('with reduced motion the page is complete and still', async ({ page }) => {
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+	await expect(page.locator('.names > :first-child')).toHaveCSS('opacity', '1');
+	await expect(page.locator('#estudios .content')).toHaveCSS('opacity', '1');
+});
+
+test('every section has arrived once it is read', async ({ page }) => {
+	await page.goto('/');
+	for (const id of ['sobre-mi', 'projects', 'experiencia', 'skills', 'estudios']) {
+		// The end of the page is the tight case: the last section cannot scroll any higher.
+		await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+		await expect(page.locator(`#${id} > .content`)).toHaveCSS('opacity', '1');
+	}
+});
+
+test('nothing overflows sideways, at any width', async ({ page }) => {
+	// In their final place: on their way in, sections start off to one side.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('/');
+	for (const width of [320, 390, 768, 959, 960, 1440, 1920, 2560]) {
+		await page.setViewportSize({ width, height: 800 });
+		const cut = await page.evaluate(() =>
+			[...document.querySelectorAll('.site *')]
+				.filter((el) => el.checkVisibility() && !el.closest('[aria-hidden=true]'))
+				.filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
+				.map((el) => el.outerHTML.slice(0, 80))
+		);
+		expect(cut, `at ${width}px`).toEqual([]);
+	}
+});
+
+test('an unknown address gets a page that leads somewhere', async ({ page }) => {
+	await page.goto('/404.html');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Esta página no existe');
+	await page.getByRole('link', { name: 'Side Projects' }).click();
+	await expect(page.locator('#projects')).toBeInViewport();
 });
 
 test('the home page carries its canonical URL and social card', async ({ page }) => {
@@ -171,7 +211,7 @@ test('the content security policy blocks nothing the site needs', async ({ page 
 	expect(await violations()).toEqual([]);
 
 	// A client-side navigation fetches page data and fonts under the same policy.
-	await page.getByRole('link', { name: 'EN', exact: true }).click();
+	await page.getByRole('link', { name: 'English', exact: true }).click();
 	await expect(page).toHaveURL(/\/en$/);
 	await page.waitForLoadState('networkidle');
 	expect(await violations()).toEqual([]);

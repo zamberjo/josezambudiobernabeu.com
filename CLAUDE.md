@@ -58,16 +58,15 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
 - `packages/domain` holds no infrastructure. Valibot schemas are the single declaration of the
   model, and every type is `InferOutput` of one. The business rules sit on the schemas: a
   published post needs a date, a reading time and a body, and natural keys are unique. It also
-  has the `Result` type and the pure read-model selectors (`toPortfolioView`, `isReadable`, band
-  numbering). `toPortfolioView` takes an injected `ArticleRenderer`, so it stays pure.
+  has the `Result` type and the pure read-model selectors (`toPortfolioView`, `isReadable`, section
+  order). `toPortfolioView` takes an injected `ArticleRenderer`, so it stays pure.
 - `packages/application` holds the ports and the use cases. **Ports are function types**, not
   classes: `PortfolioReader`, `ContentQueries`/`ContentCommands` (reads and writes split),
   `PublishTrigger` and `SnapshotSink`. **Use cases are curried**, dependencies first
   (`saveEntry(commands)(collection, input)`), and validate untrusted input with the domain before
   any port sees it. Errors are `Result` values, never thrown.
 - `packages/adapters` provides `json`, `supabase`, `github`, `memory`, `html` and `og`. `html` is
-  the build-time `ArticleRenderer` (sanitize-html allow-list, `<h2>` ids and "01 — " numbering,
-  outline). `og` is the build-time `ShareCardRenderer`: each post's 1200×630 card, laid out
+  the build-time `ArticleRenderer` (sanitize-html allow-list, `<h2>` ids and outline). `og` is the build-time `ShareCardRenderer`: each post's 1200×630 card, laid out
   with satori and rasterised with resvg (native, so `vite.config.ts` keeps it and sharp out of
   the SSR bundle). The card route is `[[lang=lang]]/blog/[slug]/og.png/+server.ts`. In
   `supabase/codecs.ts`, the codecs are the anti-corruption layer (snake_case rows ↔
@@ -97,7 +96,7 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
   (`Person` on home, `BlogPosting` on posts). Drafts never reach a build: `toPortfolioView` drops
   them unless called with `{ drafts: true }`, which the composition root passes only in dev, so
   `preview:content` shows them (their page with `noindex`). With no published post there is no
-  Blog band, nav entry or footer column.
+  Blog section, nav entry or RSS link.
 - `apps/backoffice` is SvelteKit + adapter-node, local only. `hooks.server.ts` creates a
   cookie-backed Supabase client per request, so every write carries the editor's session and RLS
   decides. It never uses the secret key. `lib/server/services.ts` is its composition root. Forms
@@ -110,33 +109,64 @@ Hexagonal, in a monorepo; see `docs/adr/0005-…`. Dependencies point inward onl
   bodies are localized HTML too; `html_has_text()` backs the published-post rule. `reorder()`
   rewrites positions atomically.
 
-The band numbers come from the read model: `toPortfolioView` numbers only the bands that render,
-so an optional section (today only Blog) never leaves a gap like 01, 03, 04. Hardcoding the digits
-into a section would reintroduce that gap.
+The section numbers are a CSS counter (`.section` in `app.css`), so an optional section (today only
+Blog) never leaves a gap like 01, 03, 04. A `Section` with `plain` is left out of the count. The nav
+follows `SECTIONS` in `view.ts`, whatever order its links are stored in.
 
 The design is the **Modernist** system from a Claude Design canvas: `--color-bg` off-white,
 `--color-accent` red, Archivo at weights 400–900, square corners, 2px rules between sections.
 
-The blog (article page, reader and Blog band) follows proposal A of a private Claude Design canvas:
+The user's design rules apply to every new or changed screen, and win over the canvases:
+
+1. No colored left borders
+2. Delete extra text
+3. Never nest modals
+4. Write plain copy
+5. Critique it, then delete more
+6. Badges are for exceptions
+7. No layout shift
+8. Make the full row clickable
+9. Study real apps
+10. Use one skeleton
+11. No glows or gradients
+12. Emoji are not icons
+13. No fake live dots
+14. No eyebrow labels
+15. Fix your scrollbar
+16. Buttons name the action
+17. Use fewer font sizes
+18. Avoid unusual characters
+19. Don't invent numbers
+20. Reuse components
+
+Contact means social links only: no email, form or CV.
+
+The whole site follows a private Claude Design canvas, pages "Web: …":
 https://claude.ai/artifact/TeWWgWYUp7f8arqECRWuUc. The brief and the screenshots it started from are
 in https://claude.ai/artifact/3cqqA3aCRczqJSfw76Ggoh; update those artifacts instead of creating
 others.
 
+- One layout, `.frame`: a rail with the section's title and, beside it, the content. One breakpoint
+  for the site (60rem) and one for posts (110rem), both container queries on `.site` and in rem, so
+  a large text size falls back to one column. Prefer something that wraps by itself to a new
+  breakpoint.
+- Five type sizes, `--text-1` to `--text-5`. Do not add others. The word behind the first screen is
+  artwork and has its own.
+- `Row.svelte` is every list on the site: title on the left, text on the right, and the link covers
+  the whole row. `Section.svelte` is every section.
+
 ### Where things live
 
-- `apps/web/src/app.css` is the single source of design truth. Tailwind v4 `@theme` blocks define
-  the colour ramps, `--font-*`, and two shared spacing tokens (`--spacing-gutter`,
-  `--spacing-band`). They give every section the same fluid gutter and rhythm, so the section
-  rules line up at any width. Element defaults (`html`, `body`, `a`) **must** stay inside
-  `@layer base`: an unlayered rule beats every layered Tailwind utility, so a bare `a { color }`
-  silently overrides `text-ink` everywhere.
+- `apps/web/src/app.css` is the single source of design truth: the colours and fonts in a Tailwind v4
+  `@theme`, element defaults in `@layer base` and the site's classes in `@layer components`, so a
+  utility always wins. An unlayered rule would beat every utility.
 - The language is in the URL. `apps/web/src/lib/i18n.svelte.ts` reads it from the route
   (`page.params.lang`), on the server while prerendering and in the browser alike. Every string
   is a `Localized` pair and `t()` picks one; the page does not duplicate markup per language.
   Build site paths with `localePath(lang, path)` from `@jzb/domain` (with `langOfPath`,
   `unlocalizedPath` and `alternatePaths`), never by hand. `hooks.server.ts` fills
-  `<html lang="%lang%">` in `app.html`. The ES/EN toggle in `SiteNav` is a pair of links to the
-  same page in each language. An explicit choice is remembered in localStorage and restores that
+  `<html lang="%lang%">` in `app.html`. `SiteNav` links to the same page in the
+  other language. An explicit choice is remembered in localStorage and restores that
   language on the next visit (`+layout.svelte`); `navigator.language` is deliberately ignored,
   as crawlers announce English. Tests reach English by going to `/en`.
 - `content/portfolio.json` is the whole aggregate: `site` sections (including `ui`, the interface
@@ -148,45 +178,43 @@ others.
   model (`PostView`) carries only the rendered article, never the raw `body`, so unsanitised
   markup never reaches the page data. The renderer returns the opening
   paragraph or quote apart (`lead`), so anything that needs the whole article joins `lead + html`,
-  as the RSS feed does. The article's layout and typography are the `.post*` classes in `app.css`:
-  container queries, as the page and the dialog share them, with each block's width set by its
-  tag. A new allowed tag means editing the renderer's allow-list and that stylesheet. Adding a site section or
+  as the RSS feed does. The article's layout and typography are the `.post*` classes in `app.css`,
+  shared by the page and the dialog, with each block's width set by its tag. A new allowed tag means editing the renderer's allow-list and that stylesheet. Adding a site section or
   UI string means editing `site.ts` (domain), the `site_section` enum (migration) if it is a new
   section, the descriptors in `forms.ts`, and the snapshot. A new UI string also needs a value in
-  `UI_DEFAULTS`: the database does not have it yet, and without one the next deploy would fail.
-- `apps/web/src/lib/components/` has one component per section plus `SectionHeading`, `Tag` and
-  `ImageSlot`.
+  `UI_DEFAULTS`: the database does not have it yet, and without one the next deploy would fail. The
+  sections declared with `v.object` ignore stored fields the page no longer uses.
+- `apps/web/src/lib/components/` has the pieces the pages are made of. The sections that are
+  only a list of rows are written in `+page.svelte`. `+error.svelte` has no content data, so its
+  strings live in it.
 - Images follow a naming convention instead of a manifest: an optimised image is
   `<stem>-{640,960,1280,1920}w.webp`, and the stored URL is the widest (`IMAGE_WIDTHS`,
-  `srcsetFor` in `packages/domain/src/images.ts`). `ImageSlot` and the article renderer derive
+  `srcsetFor` in `packages/domain/src/images.ts`). `Image.svelte` and the article renderer derive
   `srcset` from it. Only the LCP image may pass `priority`. The `ImageOptimizer` port (sharp) and
   the `MediaStore` port (Supabase Storage or the filesystem) meet in the `uploadImage` use case,
   shared by the backoffice's Media page and `pnpm images:optimize`.
-- Blog card images are grey (`.tint`) and ease into colour while their card (`.tint-group`) is
-  hovered or focused. Inside a post, the cover and article images are always in colour. The
-  About portrait keeps the permanent `.grayscale-print`.
+- Images in rows are grey and ease into colour while their row is hovered or focused. Inside a post
+  they are always in colour. The About portrait is always grey.
 - Small text uses `accent-700`/`neutral-700`, and white text sits on `accent-600`: the base
   `accent` red and `neutral-600` are below AA contrast at body sizes. The base red stays for large
   display type and rules.
 
 ### Motion
 
-Motion is split deliberately between CSS and JS:
+Every effect starts from the finished state and changes only `translate`, `scale` and `opacity`, so
+nothing moves the layout. With `prefers-reduced-motion` or on paper the page is
+complete and still; without scroll-driven animations it is complete, and only the names, the caret,
+the squash and the buttons move. The list of effects is the "Movimiento" page of the canvas.
 
-- **Scroll position** effects (section reveals, the skill meters, the timeline spine, the progress
-  bars) are CSS scroll-driven animations in `app.css`, wrapped in
-  `@media (prefers-reduced-motion: no-preference)` and
-  `@supports ((animation-timeline: view()) and (animation-range: entry))`. They are decorative
-  progressive enhancement with no JS fallback: where unsupported (Firefox today) the finished state
-  renders. Never move a reveal out of that `@supports` block: it would leave content at
-  `opacity: 0`.
-- **Pointer position and scroll velocity** effects live in `apps/web/src/lib/motion.svelte.ts`:
-  one shared rAF loop feeding the `motionRoot`, `parallax` and `magnetic` actions. The loop only
-  writes custom properties (`--mx`, `--my`, `--py`, `--skew`, `--squash`); the helper classes in
-  `app.css` (`.magnet`, `.magnet-skew`, `.parallax-y`, `.magnet-parallax`) decide how an element
-  spends them.
-  That split is what lets one node take magnetism, parallax and a CSS reveal without fighting over
-  `transform`, so add a new combination as a class there, not as an inline `transform`.
+- What depends on the **scroll position or on time** is CSS, in the Motion block of `app.css`: the
+  names, the caret, the parallax, the entrances and the red progress line of the bar. Scroll-driven
+  effects sit inside its `@supports`; never move an entrance out of it, as it would leave the content
+  at `opacity: 0` in browsers without them.
+- What depends on the **scroll speed or the pointer** is `apps/web/src/lib/motion.ts`: `squash`
+  flattens the names, `magnetism` pulls the buttons towards a mouse. They set the one property the
+  CSS animations leave free on that element (`scale`, `translate`).
+
+`Hero.svelte` (the names over "ZAMBUDIO") and `CodeBand.svelte` are shared by the home page and the 404. The names alternate only when there are three.
 
 The blog reader is a native `<dialog>` opened with `showModal()`, so Esc, focus trapping and
 inerting the page come from the platform; do not reintroduce manual scroll locking.
@@ -204,8 +232,6 @@ inerting the page come from the platform; do not reintroduce manual scroll locki
 - `@typescript-eslint/no-deprecated` is an error, so a dependency update that deprecates something
   we call fails the lint. It needs type information: a new `.ts` file outside every `tsconfig.json`
   goes in `allowDefaultProject` in `eslint.config.js`.
-- Tailwind utilities with arbitrary `clamp()` values carry the fluid type scale. Prefer the theme
-  tokens (`px-gutter`, `py-band`, `text-ink`, `bg-accent`) over re-deriving values.
 - Playwright specs live in `apps/web/tests/` and run against a production build, not the dev
   server. `page.spec.ts` covers structure and behaviour (sections, language toggle, the reader
   dialog); `content.spec.ts` asserts `content/portfolio.json` really drives the page.

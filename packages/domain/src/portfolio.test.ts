@@ -4,11 +4,11 @@ import { parsePortfolio, type Portfolio } from './portfolio.ts';
 import { entitySchemas, type Post } from './entities.ts';
 import { parseWith } from './portfolio.ts';
 import {
-	bandNumbers,
 	featuredPost,
 	isReadable,
 	neighboursOf,
 	readingMinutes,
+	SECTIONS,
 	toPortfolioView,
 	type ArticleRenderer
 } from './view.ts';
@@ -63,7 +63,7 @@ describe('the content snapshot', () => {
 		const result = parsePortfolio(older);
 		expect(result.ok && result.value.site.ui.keepReading.es).toBe('Seguir leyendo');
 
-		delete older.site.ui.read;
+		delete older.site.ui.draft;
 		expect(parsePortfolio(older).ok).toBe(false);
 	});
 
@@ -169,20 +169,29 @@ describe('read model', () => {
 			expect(neighboursOf(blog, slug)).toEqual({ previous: undefined, next: undefined });
 	});
 
-	it('drops the blog band, its nav link and renumbers when there are no posts', () => {
+	it('reads sections stored with fields the page no longer uses, and drops them', () => {
+		const stored = structuredClone(snapshot) as { site: { hero: Record<string, unknown> } };
+		stored.site.hero.kicker = L('Developer');
+		const result = parsePortfolio(stored);
+		expect(result.ok && 'kicker' in result.value.site.hero).toBe(false);
+	});
+
+	it('orders the nav like the page, whatever order the links are stored in', () => {
+		const portfolio = valid();
+		portfolio.site.nav.links.reverse();
+		const view = toPortfolioView({ ...portfolio, posts: [post()] }, render);
+		expect(view.nav.map((link) => link.href)).toEqual(SECTIONS.map((id) => `#${id}`));
+	});
+
+	it('drops the blog and its nav link when there are no posts', () => {
 		const view = toPortfolioView({ ...valid(), posts: [] }, render);
 		expect(view.blog).toBeNull();
 		expect(view.nav.some((link) => link.href === '#blog')).toBe(false);
-		expect(view.bands).toEqual(
-			bandNumbers(['sobre-mi', 'experiencia', 'skills', 'estudios', 'projects'])
-		);
-		expect(view.bands.experiencia).toBe('02');
 	});
 
-	it('keeps the blog band when there are posts', () => {
+	it('keeps the blog when there are posts', () => {
 		const view = toPortfolioView({ ...valid(), posts: [post()] }, render);
 		expect(view.blog?.featured?.slug).toBe('a-post');
-		expect(view.bands.blog).toBe('02');
 	});
 
 	it('leaves drafts out of the published site', () => {
@@ -193,12 +202,11 @@ describe('read model', () => {
 		]);
 	});
 
-	it('drops the blog band and its nav link when every post is a draft', () => {
+	it('drops the blog and its nav link when every post is a draft', () => {
 		const posts = [post({ slug: 'draft', status: 'draft' })];
 		const view = toPortfolioView({ ...valid(), posts }, render);
 		expect(view.blog).toBeNull();
 		expect(view.nav.some((link) => link.href === '#blog')).toBe(false);
-		expect(view.bands.blog).toBeUndefined();
 	});
 
 	it('shows drafts when previewing', () => {
