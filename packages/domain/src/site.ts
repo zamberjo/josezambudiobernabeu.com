@@ -42,7 +42,9 @@ export const UI_KEYS = [
 	'previousPost',
 	'nextPost',
 	'firstPost',
-	'followRss'
+	'followRss',
+	'share',
+	'linkCopied'
 ] as const;
 
 export type UiKey = (typeof UI_KEYS)[number];
@@ -67,7 +69,9 @@ const UI_DEFAULTS = {
 		es: 'Es el primer artículo. El siguiente saldrá aquí y en el RSS.',
 		en: 'This is the first article. The next one will show up here and in the RSS feed.'
 	},
-	followRss: { es: 'Suscribirse por RSS', en: 'Subscribe by RSS' }
+	followRss: { es: 'Suscribirse por RSS', en: 'Subscribe by RSS' },
+	share: { es: 'Compartir', en: 'Share' },
+	linkCopied: { es: 'Enlace copiado', en: 'Link copied' }
 } satisfies Partial<Record<UiKey, Localized>>;
 
 const uiEntry = (key: UiKey) =>

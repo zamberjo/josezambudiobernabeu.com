@@ -33,6 +33,6 @@ inclinación al hacer scroll rápido.
 ## Revisión (2026-12-24)
 
 La división sigue, con dos cambios. El parallax pasa a CSS, porque solo depende de la posición del
-scroll. El JS queda en `apps/web/src/lib/motion.ts`, con el aplastado de los nombres y el imán de los
-botones, y escribe `scale` o `translate` directamente: al ser propiedades separadas de `transform`,
-ya no hacen falta variables intermedias.
+scroll. El magnetismo desaparece: nada sigue ya al puntero. En `apps/web/src/lib/motion.ts` queda el
+aplastado de los nombres, que escribe `scale` directamente. Al ser una propiedad separada de
+`transform`, ya no hacen falta variables intermedias.

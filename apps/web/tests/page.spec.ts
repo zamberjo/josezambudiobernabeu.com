@@ -99,6 +99,40 @@ test('the blog reader opens at the post URL and closes with Escape or Back', asy
 	await expect(reader).toBeHidden();
 });
 
+test('an article is shared with the system menu, or by copying its link', async ({ page }) => {
+	const post = (content.posts as { slug: string; status: string }[]).find(
+		(candidate) => candidate.status === 'published'
+	);
+	test.skip(!post, 'no published post to share');
+
+	// What the browser offers varies by system, so both cases are staged.
+	await page.addInitScript(() => {
+		const sent: string[] = [];
+		Object.assign(window, { sent });
+		const canShare = () => !location.search.includes('copy');
+		const share = async ({ url }: ShareData) => void sent.push(`menu ${url}`);
+		const writeText = async (text: string) => void sent.push(`copy ${text}`);
+		Object.defineProperties(navigator, {
+			canShare: { value: canShare },
+			share: { value: share },
+			clipboard: { value: { writeText } }
+		});
+	});
+	const sent = () => page.evaluate(() => (window as unknown as { sent: string[] }).sent);
+	const path = `/en/blog/${post!.slug}`;
+
+	await page.goto(path);
+	await page.getByRole('button', { name: 'Share' }).click();
+	await expect.poll(sent).toEqual([expect.stringMatching(new RegExp(`^menu http.*${path}$`))]);
+
+	await page.goto(`${path}?copy`);
+	const width = (await page.locator('.share').boundingBox())!.width;
+	await page.getByRole('button', { name: 'Share' }).click();
+	await expect(page.getByRole('button', { name: 'Link copied' })).toBeVisible();
+	expect(await sent()).toEqual([expect.stringMatching(new RegExp(`^copy http.*${path}$`))]);
+	expect((await page.locator('.share').boundingBox())!.width).toBe(width);
+});
+
 test('on a phone the sections open from the menu button', async ({ page }) => {
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/');

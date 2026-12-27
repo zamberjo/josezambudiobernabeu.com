@@ -105,7 +105,9 @@ const uiLabels: Record<(typeof UI_KEYS)[number], string> = {
 	previousPost: '«Artículo anterior»',
 	nextPost: '«Artículo siguiente»',
 	firstPost: 'Final del único artículo',
-	followRss: 'Botón «suscribirse por RSS»'
+	followRss: 'Botón «suscribirse por RSS»',
+	share: 'Botón «compartir» de un artículo',
+	linkCopied: 'Aviso «enlace copiado» al compartir'
 };
 
 export const sectionFields: { [S in SiteSection]: FieldsFor<Site[S]> } = {
