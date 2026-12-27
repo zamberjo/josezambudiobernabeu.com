@@ -18,19 +18,19 @@
 		"@jzb/domain": "workspace:*",
 		"@supabase/ssr": "0.12.7",
 		"@supabase/supabase-js": "2.121.0",
-		"@tiptap/core": "3.31.3",
-		"@tiptap/extension-image": "3.31.3",
-		"@tiptap/pm": "3.31.3",
-		"@tiptap/starter-kit": "3.31.3"
+		"@tiptap/core": "3.35.3",
+		"@tiptap/extension-image": "3.35.3",
+		"@tiptap/pm": "3.35.3",
+		"@tiptap/starter-kit": "3.35.3"
 	},
 	"devDependencies": {
-		"@playwright/test": "1.66.0",
+		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-node": "5.5.8",
 		"@sveltejs/kit": "2.70.4",
-		"@sveltejs/vite-plugin-svelte": "7.3.3",
-		"svelte": "5.61.0",
-		"svelte-check": "4.8.0",
+		"@sveltejs/vite-plugin-svelte": "7.4.0",
+		"svelte": "5.63.0",
+		"svelte-check": "4.8.2",
 		"typescript": "6.0.3",
-		"vite": "8.4.3"
+		"vite": "8.4.6"
 	}
 }
