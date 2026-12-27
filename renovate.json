@@ -7,6 +7,7 @@
 		":dependencyDashboard"
 	],
 	"labels": ["dependencies"],
+	"prHourlyLimit": 0,
 	"prConcurrentLimit": 5,
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
