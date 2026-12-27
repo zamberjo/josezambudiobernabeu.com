@@ -210,7 +210,7 @@ script, means editing both policies. The Playwright suite fails on any CSP viola
 
 ## Deploy
 
-Pushing to `master`, running the workflow by hand, or pressing **Publish** in the backoffice
+Pushing to `main`, running the workflow by hand, or pressing **Publish** in the backoffice
 (`repository_dispatch: content-published`) runs `.github/workflows/deploy.yaml`. The workflow needs
 these repository secrets:
 

@@ -206,17 +206,17 @@ el 0005 por qué cambió.
 
 ## Stack de PRs y orden de merge
 
-Ya fusionados en `master`: el plan del backend (#45, con 6.2 y 6.5), Renovate con versiones
+Ya fusionados en `main`: el plan del backend (#45, con 6.2 y 6.5), Renovate con versiones
 fijadas (#46), borradores fuera del sitio publicado (#47), `robots.txt` sin crawlers de
 entrenamiento (#48), el aviso de sanitize-html en el renderer (#49), Playwright en CI (#50, 1.1–1.3),
 una URL por idioma (#51, 5.5), cabeceras de seguridad con imagen OG (#52, 6.1 y 5.1) y los ADRs
 (#53, fase 3).
 
-Queda #54 (`docs/estilo-humano`, base `master`): el repaso de comentarios y documentación con la
+Queda #54 (`docs/estilo-humano`, base `main`): el repaso de comentarios y documentación con la
 guía de estilo. Con él se cierra el stack.
 
 Con «Create a merge commit», al borrar la rama fusionada GitHub cambia solo la base del PR
-siguiente a `master` y no hay que tocar nada. «Squash and merge» (#45) y «Rebase and merge»
-(#50, #51) reescriben los commits en `master`, así que la rama siguiente sigue arrastrando los
+siguiente a `main` y no hay que tocar nada. «Squash and merge» (#45) y «Rebase and merge»
+(#50, #51) reescriben los commits en `main`, así que la rama siguiente sigue arrastrando los
 originales y hay que rebasarla antes de fusionarla:
-`git rebase --onto master <rama-anterior> <rama-siguiente>`.
+`git rebase --onto main <rama-anterior> <rama-siguiente>`.
