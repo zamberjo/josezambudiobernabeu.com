@@ -309,7 +309,7 @@
 			"name": "Cotos - backend",
 			"featured": true,
 			"projectUrl": "https://github.com/zamberjo/cotos_backend",
-			"productionUrl": "https://cotosgame.es",
+			"productionUrl": null,
 			"technologies": [
 				"nodejs",
 				"docker",
@@ -327,7 +327,7 @@
 			"name": "Cotos - web",
 			"featured": true,
 			"projectUrl": "https://github.com/zamberjo/cotos_web",
-			"productionUrl": "https://cotosgame.es",
+			"productionUrl": null,
 			"technologies": [
 				"reactjs",
 				"bootstrap",
@@ -348,7 +348,7 @@
 			"name": "Cotos - IA",
 			"featured": false,
 			"projectUrl": "https://github.com/zamberjo/cotos_ia",
-			"productionUrl": "https://cotosgame.es",
+			"productionUrl": null,
 			"technologies": ["rlcard", "github"],
 			"description": {
 				"es": "Una red que aprende a jugar a Cotos, con RLCard. En fase inicial.",
@@ -359,7 +359,7 @@
 			"name": "josezambudiobernabeu.com",
 			"featured": true,
 			"projectUrl": "https://github.com/zamberjo/josezambudiobernabeu.com",
-			"productionUrl": "https://josezambudiobernabeu.es",
+			"productionUrl": "https://josezambudiobernabeu.com",
 			"technologies": ["sveltekit", "tailwindcss", "Firebase", "github", "github-actions"],
 			"description": {
 				"es": "Esta web, hecha con SvelteKit y Tailwind.",

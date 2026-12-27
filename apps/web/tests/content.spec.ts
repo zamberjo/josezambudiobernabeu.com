@@ -91,9 +91,11 @@ test('skills come from the content, featured projects lead the list', async ({ p
 	await expect(page.locator('#skills li')).toHaveCount(6);
 	await expect(page.locator('#skills li').first()).toContainText('Python');
 
-	// Cotos - IA is not featured, so it drops behind josezambudiobernabeu.com.
-	const names = await page.locator('#projects h3').allInnerTexts();
-	expect(names.indexOf('josezambudiobernabeu.com')).toBeLessThan(names.indexOf('Cotos - IA'));
+	const names = (featured: boolean) =>
+		content.projects
+			.filter((project) => project.featured === featured)
+			.map((project) => project.name);
+	await expect(page.locator('#projects h3')).toHaveText([...names(true), ...names(false)]);
 });
 
 test('every published post has its own prerendered page, found by search engines', async ({
