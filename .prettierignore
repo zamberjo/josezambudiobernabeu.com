@@ -7,3 +7,4 @@ playwright-report/
 pnpm-lock.yaml
 packages/adapters/src/supabase/database.types.ts
 supabase/seeds/10_content.sql
+skills-lock.json

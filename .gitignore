@@ -16,3 +16,6 @@ playwright-report/
 # Índice local de CodeGraph, no es código del proyecto
 .codegraph/
 .lighthouseci/
+
+.agents/
+.claude/skills/
