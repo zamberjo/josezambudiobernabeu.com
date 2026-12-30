@@ -1,8 +1,9 @@
-import { redirect, type Handle } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { createServerClient } from '@supabase/ssr';
 import type { ContentClient, Database } from '@jzb/adapters/supabase';
-import { env } from '$lib/server/env';
-import { services } from '$lib/server/services';
+import { env } from '#lib/server/env.ts';
+import { services } from '#lib/server/services.ts';
 
 const PUBLIC_PATHS = ['/login'];
 

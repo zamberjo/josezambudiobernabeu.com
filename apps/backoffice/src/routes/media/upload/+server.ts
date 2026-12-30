@@ -1,5 +1,5 @@
-import { error, json } from '@sveltejs/kit';
-import { stemFor } from '$lib/server/media';
+import { error } from '@sveltejs/kit';
+import { stemFor } from '#lib/server/media.ts';
 
 /**
  * The image field's upload: same optimisation as the Media page, answered as
@@ -15,5 +15,5 @@ export const POST = async ({ request, locals }) => {
 		new Uint8Array(await file.arrayBuffer())
 	);
 	if (!result.ok) error(result.error.kind === 'invalid-image' ? 400 : 502, result.error.message);
-	return json(result.value);
+	return Response.json(result.value);
 };

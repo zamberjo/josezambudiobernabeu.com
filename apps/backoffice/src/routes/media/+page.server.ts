@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { IMAGE_WIDTHS, isOptimized, variantName } from '@jzb/domain';
-import { BUCKET, stemFor } from '$lib/server/media';
+import { BUCKET, stemFor } from '#lib/server/media.ts';
 
 const WIDEST = Math.max(...IMAGE_WIDTHS);
 

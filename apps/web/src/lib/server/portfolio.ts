@@ -1,4 +1,4 @@
-import { building, dev } from '$app/environment';
+import { building, dev } from '$app/env';
 import { loadPortfolioView, type PortfolioReader, type ReadError } from '@jzb/application';
 import { jsonPortfolioReader } from '@jzb/adapters/json';
 import { sanitizingArticleRenderer } from '@jzb/adapters/html';
@@ -16,7 +16,12 @@ type Source = 'json' | 'supabase';
 
 /** Strategy table: one reader factory per content source. */
 const readers: Record<Source, () => PortfolioReader> = {
-	json: () => jsonPortfolioReader(async () => (await import('$content/portfolio.json')).default),
+	// The snapshot lives at the repo root, shared with the seed script, the unit
+	// tests and the backoffice.
+	json: () =>
+		jsonPortfolioReader(
+			async () => (await import('../../../../../content/portfolio.json')).default
+		),
 	// The publishable key only reads the `api` views; row level security keeps
 	// everything else out of reach even if it leaked.
 	supabase: () =>

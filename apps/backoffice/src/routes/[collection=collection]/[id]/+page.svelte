@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { Entities } from '@jzb/domain';
 	import { page } from '$app/state';
-	import EntityForm from '$lib/components/EntityForm.svelte';
-	import { collectionFields, collectionLabels } from '$lib/forms';
+	import EntityForm from '#lib/components/EntityForm.svelte';
+	import { collectionFields, collectionLabels } from '#lib/forms.ts';
 
 	let { data, form } = $props();
 

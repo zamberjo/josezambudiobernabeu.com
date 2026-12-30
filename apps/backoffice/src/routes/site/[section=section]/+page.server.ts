@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { SiteSection, ValidationIssue } from '@jzb/domain';
-import { describeStoreError, failWith, readPayload } from '$lib/server/forms';
+import { describeStoreError, failWith, readPayload } from '#lib/server/forms.ts';
 
 export const load = async ({ params, locals }) => {
 	const section = params.section as SiteSection;

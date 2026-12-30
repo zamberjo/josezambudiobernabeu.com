@@ -1,5 +1,5 @@
 import { alternatePaths, isIndexable, postPages, type Lang } from '@jzb/domain';
-import { loadView } from '$lib/server/portfolio';
+import { loadView } from '#lib/server/portfolio.ts';
 
 export const prerender = true;
 

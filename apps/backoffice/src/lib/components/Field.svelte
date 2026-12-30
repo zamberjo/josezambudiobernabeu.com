@@ -2,7 +2,7 @@
 	/* eslint-disable @typescript-eslint/no-explicit-any --
 	   `value` is whatever the descriptor's key holds; each branch below knows
 	   its kind's shape, and the domain schema re-validates it on submit. */
-	import { exhaustive, blankLocalized, type Field } from '$lib/forms';
+	import { exhaustive, blankLocalized, type Field } from '#lib/forms.ts';
 	import { LOCALES, type Lang } from '@jzb/domain';
 	import ImageField from './ImageField.svelte';
 	import RichTextEditor from './RichTextEditor.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts" generics="V extends Record<string, unknown>">
 	import type { ValidationIssue } from '@jzb/domain';
-	import type { Field as FieldDescriptor } from '$lib/forms';
+	import type { Field as FieldDescriptor } from '#lib/forms.ts';
 	import Field from './Field.svelte';
 
 	interface Props {

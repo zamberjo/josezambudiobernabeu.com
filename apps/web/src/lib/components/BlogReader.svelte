@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { pushState, replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { localePath, neighboursOf, type BlogView, type PostView, type Ui } from '@jzb/domain';
 	import { lang, t } from '../i18n.svelte';
@@ -22,8 +22,11 @@
 	 */
 	export function open(next: PostView) {
 		post = next;
-		const go = dialog.open ? replaceState : pushState;
-		go(localePath(lang.current, `/blog/${next.slug}`), { reader: next.slug });
+		goto(localePath(lang.current, `/blog/${next.slug}`), {
+			shallow: true,
+			replace: dialog.open,
+			state: { reader: next.slug }
+		});
 		if (!dialog.open) dialog.showModal();
 		scroller.scrollTop = 0;
 	}

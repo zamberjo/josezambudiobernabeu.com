@@ -1,6 +1,6 @@
 import { error, fail } from '@sveltejs/kit';
 import { naturalKey, type CollectionName } from '@jzb/domain';
-import { describeStoreError } from '$lib/server/forms';
+import { describeStoreError } from '#lib/server/forms.ts';
 
 export const load = async ({ params, locals }) => {
 	const collection = params.collection as CollectionName;
