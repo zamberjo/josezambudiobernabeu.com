@@ -50,7 +50,8 @@ self-hosted Renovate on Thursdays at 17:07 Europe/Madrid with `renovate.json`, a
 (`RENOVATE_APP_CLIENT_ID` variable, `RENOVATE_APP_PRIVATE_KEY` secret). The cron is its only
 schedule: `renovate.json` sets no window, since a late start would fall outside it. Its
 `at any time` for lock file maintenance is needed, because Renovate gives that task a window by
-default.
+default. Patches come in a PR that merges itself, and so deploys, when CI passes; the other
+updates wait for a review.
 
 ## Architecture
 

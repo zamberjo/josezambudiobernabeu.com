@@ -170,9 +170,10 @@ changed.
 
 Renovate keeps the pins current. It runs as a GitHub Action (`.github/workflows/renovate.yaml`) on
 Thursdays at 17:07 Europe/Madrid, or by hand from the Actions tab, and opens PRs following
-`renovate.json`. Minor and patch updates of dev tooling arrive grouped in one PR. The SvelteKit
-toolchain, Supabase, Tiptap and the workflow actions each get their own group, and majors come one
-by one. It waits three days after a release, longer than pnpm's own `minimumReleaseAge`, so
+`renovate.json`. Minor updates arrive in one PR, and so do patches, which merge themselves when CI
+passes. Majors come one by one, except SvelteKit with its adapters, Supabase and Tiptap, whose
+packages move together. A minor of a 0.x version can break, so it also gets its own PR. CI does not
+run the backoffice's tests. It waits three days after a release, longer than pnpm's own `minimumReleaseAge`, so
 `pnpm install` never rejects what it proposes. Each run also refreshes the lockfile, and the
 Dependency Dashboard issue lists what is pending.
 
