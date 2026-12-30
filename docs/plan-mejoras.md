@@ -93,9 +93,9 @@ El trabajo técnico prepara la estructura; el texto lo escribe Jose.
 - [x] **4.1** Fuera el post de relleno: `blog.json` queda con `posts: []` y la sección entera
       (banda, entrada de nav y columna del footer) desaparece hasta que haya artículo real.
       Las bandas se renumeran solas. **Hecho.**
-- [ ] **4.2** Rediseñar el modelo de `Skill`: fuera `level` 0–100 y su barra. Sustituir por
-      evidencia: años, contexto y proyecto donde se usó. La barra ya no se muestra; falta quitar
-      `level` y `accent` del modelo y de la tabla `skills`, y añadir los campos nuevos.
+- [x] **4.2** Rediseñar el modelo de `Skill`: fuera `level` 0–100 y su barra. Sustituir por
+      evidencia: año de inicio, contexto y proyecto donde se usó. **Hecho**: `since` y `project`
+      son opcionales y la web los enseña cuando tienen valor. Falta rellenarlos.
 - [x] **4.3** Ampliar el modelo de `experience`: empresa, periodo con fechas, escala (equipo,
       volumen, módulos) y **una decisión técnica o resultado medible** por entrada. Dejar los
       campos y marcar los huecos en el JSON/TS para que Jose los rellene.

@@ -131,27 +131,21 @@ export type Database = {
       }
       skills: {
         Row: {
-          accent: boolean | null
           detail: Json | null
-          level: number | null
           name: string | null
           position: number | null
           project: string | null
           since: number | null
         }
         Insert: {
-          accent?: boolean | null
           detail?: Json | null
-          level?: number | null
           name?: string | null
           position?: number | null
           project?: string | null
           since?: number | null
         }
         Update: {
-          accent?: boolean | null
           detail?: Json | null
-          level?: number | null
           name?: string | null
           position?: number | null
           project?: string | null
@@ -336,11 +330,9 @@ export type Database = {
       }
       skills: {
         Row: {
-          accent: boolean
           created_at: string
           detail: Json
           id: string
-          level: number
           name: string
           position: number
           project: string | null
@@ -348,11 +340,9 @@ export type Database = {
           updated_at: string
         }
         Insert: {
-          accent?: boolean
           created_at?: string
           detail: Json
           id?: string
-          level?: number
           name: string
           position?: number
           project?: string | null
@@ -360,11 +350,9 @@ export type Database = {
           updated_at?: string
         }
         Update: {
-          accent?: boolean
           created_at?: string
           detail?: Json
           id?: string
-          level?: number
           name?: string
           position?: number
           project?: string | null
