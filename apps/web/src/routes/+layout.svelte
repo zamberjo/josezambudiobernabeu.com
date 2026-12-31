@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { localePath, unlocalizedPath } from '@jzb/domain';
+	import { langOfPath, localePath, unlocalizedPath } from '@jzb/domain';
 	import { lang, rememberedLang } from '#lib/i18n.svelte.ts';
 	// The two faces above the fold: body text and the display heading. Without
 	// a preload the browser only finds them after downloading and parsing the
@@ -13,6 +13,11 @@
 	import archivo900 from '@fontsource/archivo/files/archivo-latin-900-normal.woff2?url';
 
 	let { children } = $props();
+
+	// The 404 has no language in its route, so this reads it from the address.
+	const skip = $derived(
+		{ es: 'Saltar al contenido', en: 'Skip to content' }[langOfPath(page.url.pathname)]
+	);
 
 	// The prerendered HTML already has the right <html lang> (hooks.server.ts);
 	// this keeps it in step when the toggle navigates client-side.
@@ -36,4 +41,5 @@
 	<link rel="preload" as="font" type="font/woff2" href={archivo900} crossorigin="anonymous" />
 </svelte:head>
 
+<a class="skip" href="#main">{skip}</a>
 {@render children()}

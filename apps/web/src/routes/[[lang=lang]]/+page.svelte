@@ -42,7 +42,7 @@
 
 <div class="site">
 	<SiteNav links={view.nav} menu={ui.menu} />
-	<main>
+	<main id="main" tabindex="-1">
 		<Hero names={site.hero.names} title={t(site.hero.headline)}>
 			<p class="large">{t(site.hero.tagline)}</p>
 			<p class="actions">

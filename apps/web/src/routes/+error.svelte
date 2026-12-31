@@ -45,7 +45,7 @@
 
 <div class="site">
 	<header class="bar"><a class="brand" href={home}>Zambu</a></header>
-	<main>
+	<main id="main" tabindex="-1">
 		<Hero names={[String(page.status)]} title={t(title)} />
 		<CodeBand />
 		<Section title={t({ es: 'Puedes ir a', en: 'You can go to' })} plain>
