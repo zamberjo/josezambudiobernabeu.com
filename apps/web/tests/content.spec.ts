@@ -1,18 +1,12 @@
 import { expect, test } from '@playwright/test';
-import content from '../../../content/portfolio.json' with { type: 'json' };
+import content from './content.ts';
 
 /**
- * These check that the content snapshot (content/portfolio.json) drives the page. The markup
+ * These check that the content (content/portfolio.json plus the sample posts) drives the page. The markup
  * carries no hardcoded copy of the same content.
  */
 
-const posts = content.posts as {
-	slug: string;
-	status: string;
-	date: string | null;
-	title: { es: string; en: string };
-	body: { es: string; en: string };
-}[];
+const { posts } = content;
 // The built site shows published posts only; drafts are for the dev preview.
 const published = posts.filter((post) => post.status === 'published');
 const drafts = posts.filter((post) => post.status !== 'published');

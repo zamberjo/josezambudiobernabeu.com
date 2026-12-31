@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import content from '../../../content/portfolio.json' with { type: 'json' };
+import content from './content.ts';
 
 /**
  * The page's own structure and behaviour: that every section is there, that the
