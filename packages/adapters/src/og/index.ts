@@ -14,13 +14,13 @@ import sharp from 'sharp';
 
 const require = createRequire(import.meta.url);
 
-/** Archivo at one weight, from @fontsource. satori reads TTF, OTF and WOFF, not WOFF2. */
+/** Archivo at one weight, from @fontsource. */
 const archivo = async (weight: 400 | 700 | 900) => ({
 	name: 'Archivo',
 	weight,
 	style: 'normal' as const,
 	data: await readFile(
-		require.resolve(`@fontsource/archivo/files/archivo-latin-${weight}-normal.woff`)
+		require.resolve(`@fontsource/archivo/files/archivo-latin-${weight}-normal.woff2`)
 	)
 });
 
