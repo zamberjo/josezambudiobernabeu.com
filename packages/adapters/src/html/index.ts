@@ -2,6 +2,7 @@ import { srcsetFor, type ArticleRenderer, type OutlineEntry } from '@jzb/domain'
 import { getElementsByTagName, textContent } from 'domutils';
 import { parseDocument } from 'htmlparser2';
 import sanitizeHtml from 'sanitize-html';
+import { withFigures, withoutFigures } from './figures.ts';
 
 /*
  * The article renderer: runs at build time only, so the parser never ships to
@@ -134,7 +135,7 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 
 	// Counted on the clean markup with every tag as a space, so adjacent blocks
 	// ("…fin</h2><p>Otro…") never fuse into one word.
-	const words = clean
+	const words = withoutFigures(clean)
 		.replace(/<[^>]*>/g, ' ')
 		.split(/\s+/)
 		.filter(Boolean).length;
@@ -142,7 +143,7 @@ export const sanitizingArticleRenderer: ArticleRenderer = (source) => {
 	const split = leadLength(html);
 	return {
 		lead: html.slice(0, split),
-		html: withScrollers(html.slice(split)),
+		html: withScrollers(withFigures(html.slice(split))),
 		outline,
 		words
 	};

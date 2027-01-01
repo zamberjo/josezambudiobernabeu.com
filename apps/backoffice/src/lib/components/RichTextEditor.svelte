@@ -90,6 +90,13 @@
 		run((c) => c.setImage({ src: src.trim(), alt }));
 	}
 
+	const DIAGRAM = 'flowchart TD\n  A[Primer paso] --> B[Segundo paso]\n  caption: Pie del diagrama';
+
+	const addFigure = (language: string, text: string) =>
+		run((c) =>
+			c.insertContent({ type: 'codeBlock', attrs: { language }, content: [{ type: 'text', text }] })
+		);
+
 	/**
 	 * In HTML mode the textarea is the truth, so the editor's own content can be
 	 * overwritten freely: load the source, see what survived, and only adopt it
@@ -142,6 +149,7 @@
 			<span class="sep"></span>
 			<button type="button" class={{ on: is('link') }} onclick={setLink} title="Enlace">🔗</button>
 			<button type="button" onclick={addImage} title="Imagen">🖼</button>
+			<button type="button" onclick={() => addFigure('mermaid', DIAGRAM)} title="Diagrama (Mermaid)">Diagrama</button>
 			<button type="button" onclick={() => run((c) => c.setHorizontalRule())} title="Separador">―</button>
 			<span class="sep"></span>
 			<button type="button" onclick={() => run((c) => c.undo())} title="Deshacer">↶</button>

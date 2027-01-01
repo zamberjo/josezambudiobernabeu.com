@@ -76,6 +76,9 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await editor.click();
 	await page.keyboard.type('Hello world');
 
+	await toolbar.getByTitle('Diagrama (Mermaid)').click();
+	await expect(editor.locator('pre code.language-mermaid')).toContainText('flowchart TD');
+
 	// Raw HTML: the source view shows what the editor wrote and accepts more.
 	await page.getByRole('tab', { name: 'ES' }).click();
 	await toolbar.getByRole('button', { name: 'HTML' }).click();
@@ -93,7 +96,8 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	// Reopened, an article the visual editor cannot represent opens as HTML.
 	await expect(page.getByLabel('Cuerpo (es) (HTML)')).toHaveValue(/<table>/);
 	await page.getByRole('tab', { name: 'EN' }).click();
-	await expect(editor).toHaveText('Hello world');
+	await expect(editor.locator('p').first()).toHaveText('Hello world');
+	await expect(editor.locator('pre code.language-mermaid')).toContainText('flowchart TD');
 
 	// Publishing it without a date is refused by the domain, on that field.
 	await page.getByLabel('Estado').selectOption('published');
