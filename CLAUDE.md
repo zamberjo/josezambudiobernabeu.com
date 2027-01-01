@@ -183,9 +183,10 @@ others.
   model (`PostView`) carries only the rendered article, never the raw `body`, so unsanitised
   markup never reaches the page data. The renderer returns the opening
   paragraph or quote apart (`lead`), so anything that needs the whole article joins `lead + html`,
-  as the RSS feed does. A `mermaid` code block becomes a static SVG
-  there (`packages/adapters/src/html/figures.ts`), with its colours inside so feed readers show it too;
-  a `caption:` line is its caption, and one that cannot be drawn fails the build. The article's layout and typography are the `.post*` classes in `app.css`,
+  as the RSS feed does. Code blocks in two languages are drawn there
+  instead (`packages/adapters/src/html/figures.ts`): `mermaid` becomes a static SVG with its colours
+  inside, and `chart` (`label: value unit` lines) becomes HTML bars. Feed readers show both. A
+  `caption:` line is the caption, and a block that cannot be drawn fails the build. The article's layout and typography are the `.post*` classes in `app.css`,
   shared by the page and the dialog, with each block's width set by its tag. A new allowed tag means editing the renderer's allow-list and that stylesheet. Adding a site section or
   UI string means editing `site.ts` (domain), the `site_section` enum (migration) if it is a new
   section, the descriptors in `forms.ts`, and the snapshot. A new UI string also needs a value in

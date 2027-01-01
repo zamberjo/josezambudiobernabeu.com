@@ -92,6 +92,9 @@
 
 	const DIAGRAM = 'flowchart TD\n  A[Primer paso] --> B[Segundo paso]\n  caption: Pie del diagrama';
 
+	const CHART =
+		'Título del grupo\nOpción anterior: 2,16 ms\n* Opción nueva: 0,165 ms\ncaption: Pie del gráfico';
+
 	const addFigure = (language: string, text: string) =>
 		run((c) =>
 			c.insertContent({ type: 'codeBlock', attrs: { language }, content: [{ type: 'text', text }] })
@@ -150,6 +153,7 @@
 			<button type="button" class={{ on: is('link') }} onclick={setLink} title="Enlace">🔗</button>
 			<button type="button" onclick={addImage} title="Imagen">🖼</button>
 			<button type="button" onclick={() => addFigure('mermaid', DIAGRAM)} title="Diagrama (Mermaid)">Diagrama</button>
+			<button type="button" onclick={() => addFigure('chart', CHART)} title="Gráfico de barras">Gráfico</button>
 			<button type="button" onclick={() => run((c) => c.setHorizontalRule())} title="Separador">―</button>
 			<span class="sep"></span>
 			<button type="button" onclick={() => run((c) => c.undo())} title="Deshacer">↶</button>

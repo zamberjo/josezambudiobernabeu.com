@@ -123,7 +123,60 @@ const diagram: Figure = (source, index) => {
 	return `<div class="diagram" tabindex="0">${clean}</div>`;
 };
 
-const FIGURES: Record<string, Figure> = { mermaid: diagram };
+/**
+ * Reads "2,16" and "2.16" alike. "1.006" could be either a thousand or barely
+ * one, so it is refused rather than drawn a thousand times off.
+ */
+const toNumber = (text: string): number => {
+	const [whole, ...rest] = text.split(/[.,]/);
+	const last = rest.at(-1);
+	if (last === undefined) return Number(text);
+	const separators = new Set(text.replace(/\d/g, ''));
+	if (separators.size === 1 && rest.length > 1) return Number(text.replace(/[.,]/g, ''));
+	if (rest.length === 1 && last.length === 3 && Number(whole) > 0)
+		throw new Error(`"${text}" is ambiguous: write it without a thousands separator`);
+	return Number(`${text.slice(0, -last.length - 1).replace(/[.,]/g, '')}.${last}`);
+};
+
+const BAR = /^(\*\s*)?(.+):\s*(\d[\d.,]*(?<=\d))\s*(\D.*)?$/;
+
+/**
+ * Horizontal bars on one scale: `label: value unit` lines, a blank line between
+ * groups, an optional first line as the group's title, and `*` on the bar that
+ * matters. It is a list of real text, so it still reads without the stylesheet.
+ */
+const chart: Figure = (source) => {
+	const groups = source.split(/\n\s*\n/).map((block) => {
+		const lines = block.split('\n').map((line) => line.trim());
+		const title = lines[0]!.includes(':') ? undefined : lines.shift();
+		const bars = lines.map((line) => {
+			const [, main, label, value, unit = ''] = BAR.exec(line) ?? [];
+			if (!label || !value) throw new Error(`"${line}" is not "label: number unit"`);
+			return { main: !!main, label, value: toNumber(value), unit, text: `${value} ${unit}`.trim() };
+		});
+		if (!bars.length) throw new Error(`"${title}" has no bars`);
+		return { title, bars };
+	});
+
+	const bars = groups.flatMap((group) => group.bars);
+	const units = [...new Set(bars.map(({ unit }) => unit))];
+	if (units.length > 1)
+		throw new Error(`one scale needs one unit, and there are several: ${units.join(', ')}`);
+
+	const max = Math.max(...bars.map(({ value }) => value)) || 1;
+	const highlights = bars.some(({ main }) => main);
+	const list = groups.map(({ title, bars }) => {
+		const items = bars.map(
+			({ main, label, value, text }) =>
+				`<dt>${escapeText(label)}</dt><dd${highlights && !main ? ' class="other"' : ''} style="--v:${Number((value / max).toFixed(4))}">${escapeText(text)}</dd>`
+		);
+		return `${title ? `<p><strong>${escapeText(title)}</strong></p>` : ''}<dl>${items.join('')}</dl>`;
+	});
+	const widest = Math.max(...bars.map(({ text }) => text.length));
+	return `<div class="chart" style="--value:${widest + 1}ch">${list.join('')}</div>`;
+};
+
+const FIGURES: Record<string, Figure> = { mermaid: diagram, chart };
 
 const BLOCK = new RegExp(
 	`<pre><code class="language-(${Object.keys(FIGURES).join('|')})">(.*?)</code></pre>`,
@@ -141,9 +194,9 @@ export const withFigures = (html: string): string => {
 	let index = 0;
 	return html.replace(BLOCK, (_, language: string, escaped: string) => {
 		const source = decodeHTML(escaped);
-		const caption = /^\s*caption:(.*)$/m.exec(source)?.[1]?.trim();
+		const caption = /^[ \t]*caption:(.*)$/m.exec(source)?.[1]?.trim();
 		try {
-			const drawn = FIGURES[language]!(source.replace(/^\s*caption:.*$/m, '').trim(), ++index);
+			const drawn = FIGURES[language]!(source.replace(/^[ \t]*caption:.*\n?/m, '').trim(), ++index);
 			return `<figure>${drawn}${caption ? `<figcaption>${escapeText(caption)}</figcaption>` : ''}</figure>`;
 		} catch (error) {
 			throw new Error(

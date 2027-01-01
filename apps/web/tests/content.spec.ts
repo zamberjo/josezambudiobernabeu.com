@@ -100,6 +100,24 @@ test('a diagram reads at phone width, scrolling in its own box', async ({ page }
 	expect(overflow).toBeLessThanOrEqual(0);
 });
 
+test('the bars of a chart keep their proportion at phone width', async ({ page }) => {
+	await page.setViewportSize({ width: 320, height: 844 });
+	await page.goto('/blog/sample-new');
+	const bars = await page.locator('.chart dd').evaluateAll((all) =>
+		all.map((dd) => ({
+			value: parseFloat(dd.textContent!.replace(',', '.')),
+			width: parseFloat(getComputedStyle(dd, '::before').width),
+			overflow: dd.scrollWidth - dd.clientWidth
+		}))
+	);
+	expect(bars).toHaveLength(4);
+	const longest = bars[2]!;
+	for (const { value, width, overflow } of bars) {
+		expect(width / longest.width).toBeCloseTo(value / longest.value, 1);
+		expect(overflow).toBeLessThanOrEqual(0);
+	}
+});
+
 test('skills come from the content, featured projects lead the list', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.locator('#skills li')).toHaveCount(6);

@@ -163,11 +163,10 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
       [diseño](https://claude.ai/artifact/TeWWgWYUp7f8arqECRWuUc) (privado): índice a la izquierda,
       código, tablas e imágenes más anchos que el texto, post anterior y siguiente al final, la
       sección Blog en filas y un botón de menú en móvil.
-- [ ] **7.2** Bloques `mermaid` y `chart` en los posts, convertidos en build a SVG estático con
-      los colores y la fuente del sitio: beautiful-mermaid para los diagramas y ECharts para los
-      gráficos. La prueba dio SVG de 6,4 y 1,6 KB, sin JavaScript en el navegador. Hay que
-      quitar el `@import` de Google Fonts que añade beautiful-mermaid. Incluye tests y
-      documentación. Los anchos de las figuras salen de 7.1.
+- [x] **7.2** Bloques `mermaid` y `chart` en los posts, dibujados en build con los colores y la
+      fuente del sitio y sin JavaScript en el navegador. **Hecho** en `feat/diagramas`
+      (beautiful-mermaid, a SVG) y `feat/graficos` (barras en HTML propio: ECharts no aportaba nada
+      para el único gráfico que pide el diseño, y así el texto se lee y se adapta al móvil).
 - [ ] **7.3** Skill del proyecto para escribir esos bloques: qué tipo de figura elegir, pasos
       agrupados por fase y una aclaración corta en cada caja.
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.

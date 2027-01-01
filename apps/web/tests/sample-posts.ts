@@ -21,6 +21,14 @@ const body = (text: string) => `
   B --&gt;|lee| C[Conexión 1]
   B --&gt;|lee| D[Conexión 100]
   caption: ${text}</code></pre>
+<pre><code class="language-chart">Serializar 89 kB
+json: 2,16 ms
+* orjson: 0,165 ms
+
+Consulta con 1.006 canales
+Sin caché: 4,33 ms
+* Con caché: 1,16 ms
+caption: ${text}</code></pre>
 ${`<p>${text}</p>\n`.repeat(12)}`;
 
 const post = (slug: string, status: Post['status'], date: string | null): Post => ({
