@@ -5,7 +5,8 @@ import type { Database, Json } from './database.types.ts';
  * The anti-corruption layer: the only place that knows both the database's
  * snake_case columns and the domain's shape. Everything leaving `fromRow` is
  * re-validated by the domain schema, so it may be loose; everything entering
- * `toRow` is already a valid domain value, so it can be exact.
+ * `toRow` is already a valid domain value, so it can be exact. The defaults in
+ * `fromRow` cover a remote database whose migrations have not run yet.
  */
 
 type Tables = Database['public']['Tables'];
@@ -78,7 +79,6 @@ export const codecs: { [K in CollectionName]: Codec<K> } = {
 		fromRow: (row) => ({
 			name: row.name,
 			detail: row.detail,
-			// `undefined` until the remote database has the migration.
 			since: row.since ?? null,
 			project: row.project ?? null
 		})
@@ -86,13 +86,23 @@ export const codecs: { [K in CollectionName]: Codec<K> } = {
 	experience: {
 		toRow: (role) => ({
 			role: role.role,
+			company: role.company,
+			start_year: role.from,
+			end_year: role.to,
 			period: json(role.period),
-			summary: json(role.summary)
+			summary: json(role.summary),
+			scale: json(role.scale),
+			outcome: json(role.outcome)
 		}),
 		fromRow: (row) => ({
 			role: row.role,
+			company: row.company ?? null,
+			from: row.start_year ?? null,
+			to: row.end_year ?? null,
 			period: row.period,
-			summary: row.summary
+			summary: row.summary,
+			scale: row.scale ?? { es: '', en: '' },
+			outcome: row.outcome ?? { es: '', en: '' }
 		})
 	}
 };

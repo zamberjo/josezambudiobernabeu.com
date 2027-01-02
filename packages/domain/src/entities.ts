@@ -101,11 +101,30 @@ export const SkillSchema = v.strictObject({
 
 export type Skill = v.InferOutput<typeof SkillSchema>;
 
-export const ExperienceSchema = v.strictObject({
-	role: v.pipe(v.string(), v.nonEmpty()),
-	period: LocalizedSchema,
-	summary: LocalizedSchema
-});
+export const ExperienceSchema = v.pipe(
+	v.strictObject({
+		role: v.pipe(v.string(), v.nonEmpty()),
+		company: v.nullable(v.pipe(v.string(), v.nonEmpty())),
+		from: v.nullable(Year),
+		/** `null` while the job lasts. */
+		to: v.nullable(Year),
+		/** Shown while `from` is not known. */
+		period: LocalizedSchema,
+		summary: LocalizedSchema,
+		/** Team, volume, modules. Empty when there is nothing to say; so is `outcome`. */
+		scale: LocalizedSchema,
+		/** One technical decision or measurable result. */
+		outcome: LocalizedSchema
+	}),
+	v.forward(
+		v.partialCheck(
+			[['from'], ['to']],
+			({ from, to }) => to === null || (from !== null && to >= from),
+			'The last year needs a first one, not after it'
+		),
+		['to']
+	)
+);
 
 export type Experience = v.InferOutput<typeof ExperienceSchema>;
 

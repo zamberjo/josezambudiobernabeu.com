@@ -96,9 +96,10 @@ El trabajo técnico prepara la estructura; el texto lo escribe Jose.
 - [ ] **4.2** Rediseñar el modelo de `Skill`: fuera `level` 0–100 y su barra. Sustituir por
       evidencia: años, contexto y proyecto donde se usó. La barra ya no se muestra; falta quitar
       `level` y `accent` del modelo y de la tabla `skills`, y añadir los campos nuevos.
-- [ ] **4.3** Ampliar el modelo de `experience`: empresa, periodo con fechas, escala (equipo,
+- [x] **4.3** Ampliar el modelo de `experience`: empresa, periodo con fechas, escala (equipo,
       volumen, módulos) y **una decisión técnica o resultado medible** por entrada. Dejar los
       campos y marcar los huecos en el JSON/TS para que Jose los rellene.
+      **Hecho**: los campos son opcionales y la web enseña los que tienen valor. Falta rellenarlos.
 - [x] **4.4** CTA: las redes (GitHub, Twitter y LinkedIn) en la primera pantalla y en el pie.
       Sin email, formulario ni CV: el sitio no publica datos personales de contacto.
 - [x] **4.5** Sacar `project.description` del atributo `title` a la propia tarjeta: hoy ese texto

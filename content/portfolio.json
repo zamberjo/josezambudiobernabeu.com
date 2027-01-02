@@ -213,12 +213,19 @@
 			"since": {
 				"es": "desde {from}",
 				"en": "since {from}"
+			},
+			"fromTo": {
+				"es": "de {from} a {to}",
+				"en": "{from} to {to}"
 			}
 		}
 	},
 	"experience": [
 		{
 			"role": "Odoo senior developer",
+			"company": null,
+			"from": null,
+			"to": null,
 			"period": {
 				"es": "Actualidad",
 				"en": "Present"
@@ -226,10 +233,21 @@
 			"summary": {
 				"es": "Ventas, compras, CRM, MRP y almacén, en empresas pequeñas y grandes.",
 				"en": "Sales, purchasing, CRM, MRP and inventory, in small and large companies."
+			},
+			"scale": {
+				"es": "",
+				"en": ""
+			},
+			"outcome": {
+				"es": "",
+				"en": ""
 			}
 		},
 		{
 			"role": "Backend",
+			"company": null,
+			"from": null,
+			"to": null,
 			"period": {
 				"es": "Últimos años",
 				"en": "Recent years"
@@ -237,10 +255,21 @@
 			"summary": {
 				"es": "Python, PostgreSQL, Linux y Docker.",
 				"en": "Python, PostgreSQL, Linux and Docker."
+			},
+			"scale": {
+				"es": "",
+				"en": ""
+			},
+			"outcome": {
+				"es": "",
+				"en": ""
 			}
 		},
 		{
 			"role": "Frontend & backend",
+			"company": null,
+			"from": null,
+			"to": null,
 			"period": {
 				"es": "Trayectoria",
 				"en": "Career"
@@ -248,6 +277,14 @@
 			"summary": {
 				"es": "He trabajado en los dos lados. JavaScript (ES6).",
 				"en": "I have worked on both sides. JavaScript (ES6)."
+			},
+			"scale": {
+				"es": "",
+				"en": ""
+			},
+			"outcome": {
+				"es": "",
+				"en": ""
 			}
 		}
 	],
