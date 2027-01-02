@@ -54,7 +54,7 @@ _Aceptación_: con `supabase start` y `CONTENT_SOURCE=supabase pnpm build`, la w
 
 _Aceptación_: editar una skill, publicar y ver el cambio tras el deploy. En local está cubierto por
 `pnpm --filter backoffice test` hasta el `repository_dispatch`; ver el deploy real requiere el
-proyecto remoto (ver «Pendiente»).
+proyecto remoto (ver «Puesta en marcha»).
 
 ## Fase 6 — CI y documentación
 
@@ -63,12 +63,12 @@ proyecto remoto (ver «Pendiente»).
 - [x] `pnpm content:export` para volcar la BD a la instantánea.
 - [x] README y CLAUDE.md al día.
 
-## Pendiente (requiere cuentas, no código)
+## Puesta en marcha (hecha)
 
-- [ ] Crear el proyecto remoto de Supabase, `supabase link` + `supabase db push`, y cargar
+- [x] Crear el proyecto remoto de Supabase, `supabase link` + `supabase db push`, y cargar
       `supabase/seeds/10_content.sql` una vez.
-- [ ] Crear el usuario editor en el dashboard y añadirlo a `public.admins`.
-- [ ] Secrets del repositorio: `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Hasta que existan,
-      `deploy.yaml` sigue construyendo desde la instantánea.
-- [ ] Token fine-grained con permiso _Contents: read and write_ en `apps/backoffice/.env`
+- [x] Crear el usuario editor en el dashboard y añadirlo a `public.admins`.
+- [x] Secrets del repositorio: `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`. Sin ellos,
+      `deploy.yaml` construye desde la instantánea.
+- [x] Token fine-grained con permiso _Contents: read and write_ en `apps/backoffice/.env`
       (`GITHUB_TOKEN`) para el botón Publicar.
