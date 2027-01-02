@@ -76,6 +76,10 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await editor.click();
 	await page.keyboard.type('Hello world');
 
+	await toolbar.getByTitle('Nota al margen de este párrafo').click();
+	await page.keyboard.type('Said twice');
+	await expect(editor.locator('p + aside')).toHaveText('Said twice');
+	await page.keyboard.press('Enter');
 	await toolbar.getByTitle('Diagrama (Mermaid)').click();
 	await expect(editor.locator('pre code.language-mermaid')).toContainText('flowchart TD');
 
@@ -97,6 +101,7 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await expect(page.getByLabel('Cuerpo (es) (HTML)')).toHaveValue(/<table>/);
 	await page.getByRole('tab', { name: 'EN' }).click();
 	await expect(editor.locator('p').first()).toHaveText('Hello world');
+	await expect(editor.locator('aside')).toHaveText('Said twice');
 	await expect(editor.locator('pre code.language-mermaid')).toContainText('flowchart TD');
 
 	// Publishing it without a date is refused by the domain, on that field.

@@ -5,7 +5,8 @@ const cover = '/assets/blog/hello-world-1920w.webp';
 const body = (text: string) => `
 <p>${text} <a href="https://example.com">example.com</a>.</p>
 <h2>Uno</h2>
-<p>${text} <code>orjson.dumps(value)</code></p>
+<p>${`${text} `.repeat(6)}<code>orjson.dumps(value)</code></p>
+<aside>${text} <a href="https://example.com">example.com</a>.</aside>
 <pre><code class="language-python">def dump(value):
     return orjson.dumps(value, option=orjson.OPT_NON_STR_KEYS | orjson.OPT_PASSTHROUGH_DATETIME).decode()
 </code></pre>

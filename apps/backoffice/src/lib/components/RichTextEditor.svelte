@@ -23,10 +23,11 @@
 		let cancelled = false;
 
 		(async () => {
-			const [{ Editor }, { default: StarterKit }, { default: Image }] = await Promise.all([
+			const [{ Editor }, { default: StarterKit }, { default: Image }, { Note }] = await Promise.all([
 				import('@tiptap/core'),
 				import('@tiptap/starter-kit'),
-				import('@tiptap/extension-image')
+				import('@tiptap/extension-image'),
+				import('./note')
 			]);
 			if (cancelled) return;
 
@@ -41,7 +42,8 @@
 						// Store plain links; the web's renderer decides rel/target.
 						link: { openOnClick: false, HTMLAttributes: { target: null, rel: null } }
 					}),
-					Image
+					Image,
+					Note
 				],
 				content: value,
 				onUpdate: ({ editor }) => {
@@ -100,6 +102,17 @@
 			c.insertContent({ type: 'codeBlock', attrs: { language }, content: [{ type: 'text', text }] })
 		);
 
+	const NOTE = 'Texto de la nota';
+
+	/** After the current block, with its text selected so typing replaces it. */
+	const addNote = () =>
+		run((c) => {
+			const at = editor!.state.selection.$from.after(1);
+			return c
+				.insertContentAt(at, { type: 'note', content: [{ type: 'text', text: NOTE }] })
+				.setTextSelection({ from: at + 1, to: at + 1 + NOTE.length });
+		});
+
 	/**
 	 * In HTML mode the textarea is the truth, so the editor's own content can be
 	 * overwritten freely: load the source, see what survived, and only adopt it
@@ -154,6 +167,7 @@
 			<button type="button" onclick={addImage} title="Imagen">🖼</button>
 			<button type="button" onclick={() => addFigure('mermaid', DIAGRAM)} title="Diagrama (Mermaid)">Diagrama</button>
 			<button type="button" onclick={() => addFigure('chart', CHART)} title="Gráfico de barras">Gráfico</button>
+			<button type="button" disabled={!is('paragraph')} onclick={addNote} title="Nota al margen de este párrafo">Nota</button>
 			<button type="button" onclick={() => run((c) => c.setHorizontalRule())} title="Separador">―</button>
 			<span class="sep"></span>
 			<button type="button" onclick={() => run((c) => c.undo())} title="Deshacer">↶</button>

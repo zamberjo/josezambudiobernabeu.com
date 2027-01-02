@@ -893,6 +893,42 @@
 			line-height: 1.45;
 		}
 
+		/* The notes go to the margin where they fit, and under the text where they do not. */
+		& .noted {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.9rem 3.5rem;
+
+			& > p {
+				flex: 0 1 31em;
+			}
+
+			& > .notes {
+				flex: 1 1 14rem;
+			}
+		}
+
+		& .notes {
+			display: grid;
+			align-content: start;
+			gap: 0.9rem;
+			max-width: 20rem;
+			color: var(--color-neutral-700);
+			font-size: var(--text-1);
+			line-height: 1.5;
+		}
+
+		& aside {
+			padding-top: 0.5rem;
+			border-top: 2px solid var(--color-neutral-400);
+			scroll-margin-top: calc(var(--bar) + 1rem);
+
+			& b {
+				margin-right: 0.35em;
+				color: var(--color-ink);
+			}
+		}
+
 		/* Bars leave room for the longest value, so they all share one scale. */
 		& .chart {
 			display: grid;
@@ -1020,6 +1056,10 @@
 	}
 
 	:is(.post-lead, .post-body) {
+		& sup a {
+			padding: 0.4em;
+		}
+
 		& a {
 			color: var(--color-accent-700);
 			text-decoration: underline;
@@ -1118,6 +1158,10 @@
 
 			& > :is(h2, figure) {
 				grid-column: wide / end;
+			}
+
+			& > .noted {
+				grid-column: text / end;
 			}
 
 			& > :is(pre, .table-scroll, img) {

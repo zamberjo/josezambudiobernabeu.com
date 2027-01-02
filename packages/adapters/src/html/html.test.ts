@@ -84,6 +84,35 @@ describe('article renderer', () => {
 	});
 });
 
+describe('margin notes', () => {
+	it('numbers each note, calls it from its paragraph and boxes them together', () => {
+		const { lead, html, words } = render(
+			'<p>Uno</p><aside>Primera</aside><p>Dos <em>tres</em></p><aside>Segunda</aside>\n<aside><p>Tercera</p></aside><p>Fin</p>'
+		);
+		const call = (n: number) => `<sup><a href="#note-${n}" role="doc-noteref">${n}</a></sup>`;
+		expect(lead).toBe(`<p>Uno${call(1)}</p>`);
+		expect(html).toBe(
+			'<div class="notes"><aside id="note-1" role="doc-footnote"><b>1</b> Primera</aside></div>' +
+				`<div class="noted"><p>Dos <em>tres</em>${call(2)}${call(3)}</p><div class="notes">` +
+				'<aside id="note-2" role="doc-footnote"><b>2</b> Segunda</aside>\n' +
+				'<aside id="note-3" role="doc-footnote"><p><b>3</b> Tercera</p></aside></div></div><p>Fin</p>'
+		);
+		expect(words).toBe(7);
+	});
+
+	it('calls a note after a list from its last item', () => {
+		const { html } = render(
+			'<h2>x</h2><ul><li><p>a</p></li><li><p>b</p></li></ul><aside>n</aside>'
+		);
+		expect(html).toMatch(/b<sup>.*<\/sup><\/p><\/li><\/ul><div class="notes">/);
+	});
+
+	it('refuses a note with no text to call it from', () => {
+		expect(() => render('<h2>x</h2><aside>suelta</aside>')).toThrow(/after a paragraph.*suelta/);
+		expect(() => render('<aside>primera</aside>')).toThrow(/after a paragraph/);
+	});
+});
+
 describe('charts', () => {
 	const chart = (source: string) =>
 		render(`<p>Uno dos</p><pre><code class="language-chart">${source}</code></pre>`);

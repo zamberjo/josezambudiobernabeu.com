@@ -171,8 +171,8 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
       agrupados por fase y una aclaración corta en cada caja. **Hecho** en `docs/skill-figuras`
       (`.claude/skills/figuras-blog`).
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
-- [ ] **7.5** Notas al margen, que el diseño ya contempla. Falta decidir cómo se escriben: el editor
-      del backoffice descartaría las etiquetas que necesitan.
+- [x] **7.5** Notas al margen, que el diseño ya contempla. Se escriben con el botón «Nota» del
+      editor, que pone un `<aside>` detrás del párrafo. **Hecho** en `feat/notas-margen`.
 - [x] **7.6** Rediseñar toda la web, portada y blog, responsive de 320 a 2560 px y con las reglas de
       diseño de `CLAUDE.md`. El encargo y las capturas están en el mismo artifact que las de 7.1.
       Incluye 4.4 y 4.5. **Hecho** en `feat/web-redesign`.

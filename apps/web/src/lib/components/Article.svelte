@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { on } from 'svelte/events';
 	import {
 		localePath,
 		type Localized,
@@ -48,19 +49,25 @@
 	const current = $derived(index[Math.max(0, passed - 1)]?.id);
 
 	/**
-	 * In the dialog an index link scrolls without a history entry: the reader
-	 * owns exactly one, the step back that closes it.
+	 * In the dialog a link within the post scrolls without a history entry: the
+	 * reader owns exactly one, the step back that closes it.
 	 */
-	function goToSection(event: MouseEvent, id: string) {
+	function goTo(event: MouseEvent, id: string) {
 		if (!onopen || !isPlainClick(event)) return;
-		const heading = body.querySelector<HTMLElement>(`#${id}`);
-		if (!heading) return;
+		const target = body.querySelector<HTMLElement>(`#${id}`);
+		if (!target) return;
 		event.preventDefault();
-		heading.scrollIntoView();
-		// What following the link would do: Tab goes on from the section.
-		heading.tabIndex = -1;
-		heading.focus({ preventScroll: true });
+		target.scrollIntoView();
+		// What following the link would do: Tab goes on from there.
+		target.tabIndex = -1;
+		target.focus({ preventScroll: true });
 	}
+
+	const followNotes = (node: HTMLElement) =>
+		on(node, 'click', (event) => {
+			const call = (event.target as Element).closest<HTMLAnchorElement>('[role="doc-noteref"]');
+			if (call) goTo(event, call.hash.slice(1));
+		});
 
 	function openNeighbour(event: MouseEvent, next: PostView) {
 		if (!onopen || !isPlainClick(event)) return;
@@ -84,7 +91,7 @@
 	<li>
 		<a
 			href="#{entry.id}"
-			onclick={(event) => goToSection(event, entry.id)}
+			onclick={(event) => goTo(event, entry.id)}
 			aria-current={marked && entry.id === current ? 'true' : undefined}
 		>
 			<span>{entry.text}</span>
@@ -130,7 +137,7 @@
 	     job (packages/adapters/src/html), and neither string ever came from a
 	     visitor. -->
 	{#if article.lead}
-		<div class="post-lead">
+		<div class="post-lead" {@attach followNotes}>
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html article.lead}
 		</div>
@@ -158,7 +165,7 @@
 		</details>
 	{/if}
 
-	<div class="post-body" bind:this={body}>
+	<div class="post-body" bind:this={body} {@attach followNotes}>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html article.html}
 	</div>
