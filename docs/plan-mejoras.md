@@ -167,8 +167,9 @@ _Aceptación_: axe sin violaciones críticas; Lighthouse ≥ 95 en las cuatro ca
       fuente del sitio y sin JavaScript en el navegador. **Hecho** en `feat/diagramas`
       (beautiful-mermaid, a SVG) y `feat/graficos` (barras en HTML propio: ECharts no aportaba nada
       para el único gráfico que pide el diseño, y así el texto se lee y se adapta al móvil).
-- [ ] **7.3** Skill del proyecto para escribir esos bloques: qué tipo de figura elegir, pasos
-      agrupados por fase y una aclaración corta en cada caja.
+- [x] **7.3** Skill del proyecto para escribir esos bloques: qué tipo de figura elegir, pasos
+      agrupados por fase y una aclaración corta en cada caja. **Hecho** en `docs/skill-figuras`
+      (`.claude/skills/figuras-blog`).
 - [ ] **7.4** Cambiar la tabla y la lista del post de orjson por un gráfico y un diagrama.
 - [ ] **7.5** Notas al margen, que el diseño ya contempla. Falta decidir cómo se escriben: el editor
       del backoffice descartaría las etiquetas que necesitan.
