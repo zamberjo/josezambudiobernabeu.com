@@ -72,9 +72,7 @@ describe.skipIf(!url || !key)('supabase adapters', () => {
 	});
 
 	it('the database rejects a translation missing a language', async () => {
-		const { error } = await admin
-			.from('skills')
-			.insert({ name: 'Half', level: 1, detail: { es: 'solo' } });
+		const { error } = await admin.from('skills').insert({ name: 'Half', detail: { es: 'solo' } });
 		expect(error?.code).toBe('23514');
 	});
 

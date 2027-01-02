@@ -10,7 +10,7 @@ insert into public.site_sections (key, value) values
   ('education', '{"degree":{"es":"Ingeniero Técnico en Sistemas (plan 2001)","en":"Technical Engineer in Computer Systems (2001 curriculum)"},"school":"Universidad de Alicante"}'::jsonb),
   ('quote', '{"text":"Talk is cheap. Show me the code.","author":"Linus Torvalds"}'::jsonb),
   ('footer', '{"brand":"Zambu","site":"JoseZambudioBernabeu.com","siteUrl":"https://josezambudiobernabeu.com/"}'::jsonb),
-  ('ui', '{"aboutTitle":{"es":"Sobre mí","en":"About me"},"blogTitle":{"es":"Blog","en":"Blog"},"experienceTitle":{"es":"Experiencia","en":"Experience"},"skillsTitle":{"es":"Skills","en":"Skills"},"educationTitle":{"es":"Estudios","en":"Education"},"projectsTitle":{"es":"Side Projects","en":"Side Projects"},"menu":{"es":"Menú","en":"Menu"},"readBlog":{"es":"Leer el blog","en":"Read the blog"},"seeProjects":{"es":"Ver proyectos","en":"See projects"},"draft":{"es":"Borrador","en":"Draft"},"minRead":{"es":"min de lectura","en":"min read"},"closePost":{"es":"Cerrar artículo","en":"Close article"},"backToBlog":{"es":"Volver al blog","en":"Back to blog"},"inThisPost":{"es":"En este artículo","en":"In this post"},"contents":{"es":"Índice","en":"Contents"},"show":{"es":"Ver","en":"Show"},"hide":{"es":"Ocultar","en":"Hide"},"keepReading":{"es":"Seguir leyendo","en":"Keep reading"},"previousPost":{"es":"Artículo anterior","en":"Previous article"},"nextPost":{"es":"Artículo siguiente","en":"Next article"},"firstPost":{"es":"Es el primer artículo. El siguiente saldrá aquí y en el RSS.","en":"This is the first article. The next one will show up here and in the RSS feed."},"followRss":{"es":"Suscribirse por RSS","en":"Subscribe by RSS"},"share":{"es":"Compartir","en":"Share"},"linkCopied":{"es":"Enlace copiado","en":"Link copied"}}'::jsonb);
+  ('ui', '{"aboutTitle":{"es":"Sobre mí","en":"About me"},"blogTitle":{"es":"Blog","en":"Blog"},"experienceTitle":{"es":"Experiencia","en":"Experience"},"skillsTitle":{"es":"Skills","en":"Skills"},"educationTitle":{"es":"Estudios","en":"Education"},"projectsTitle":{"es":"Side Projects","en":"Side Projects"},"menu":{"es":"Menú","en":"Menu"},"readBlog":{"es":"Leer el blog","en":"Read the blog"},"seeProjects":{"es":"Ver proyectos","en":"See projects"},"draft":{"es":"Borrador","en":"Draft"},"minRead":{"es":"min de lectura","en":"min read"},"closePost":{"es":"Cerrar artículo","en":"Close article"},"backToBlog":{"es":"Volver al blog","en":"Back to blog"},"inThisPost":{"es":"En este artículo","en":"In this post"},"contents":{"es":"Índice","en":"Contents"},"show":{"es":"Ver","en":"Show"},"hide":{"es":"Ocultar","en":"Hide"},"keepReading":{"es":"Seguir leyendo","en":"Keep reading"},"previousPost":{"es":"Artículo anterior","en":"Previous article"},"nextPost":{"es":"Artículo siguiente","en":"Next article"},"firstPost":{"es":"Es el primer artículo. El siguiente saldrá aquí y en el RSS.","en":"This is the first article. The next one will show up here and in the RSS feed."},"followRss":{"es":"Suscribirse por RSS","en":"Subscribe by RSS"},"share":{"es":"Compartir","en":"Share"},"linkCopied":{"es":"Enlace copiado","en":"Link copied"},"since":{"es":"desde {from}","en":"since {from}"}}'::jsonb);
 
 -- posts: empty
 
@@ -23,13 +23,13 @@ insert into public.projects (position, name, featured, project_url, production_u
   (5, 'Home hosted', false, 'https://github.com/zamberjo/home-hosted', null, array['docker', 'github']::text[], '{"es":"Utilidades open source autoalojadas que uso en casa.","en":"Self-hosted open-source utilities I use at home."}'::jsonb),
   (6, 'HeSidoHackeadoBot', false, 'https://github.com/zamberjo/hesidohackeadobot', 'https://haveibeenpwned.com/', array['python3', 'python-telegram-bot', 'github']::text[], '{"es":"Bot de Telegram que consulta la API de hesidohackeado.com.","en":"A Telegram bot that queries the hesidohackeado.com API."}'::jsonb);
 
-insert into public.skills (position, name, level, accent, detail) values
-  (0, 'Python', 45, true, '{"es":"Odoo, ORM y scripting. Lo uso en Nexe.","en":"Odoo, ORM and scripting. I use it in Nexe."}'::jsonb),
-  (1, 'PostgreSQL', 50, true, '{"es":"SQL y modelado de datos.","en":"SQL and data modelling."}'::jsonb),
-  (2, 'Odoo', 55, true, '{"es":"Ventas, compras, CRM y MRP. Lo uso en Nexe.","en":"Sales, purchasing, CRM and MRP. I use it in Nexe."}'::jsonb),
-  (3, 'Docker', 60, false, '{"es":"Self-hosting y despliegue.","en":"Self-hosting and deployment."}'::jsonb),
-  (4, 'Linux', 52, false, '{"es":"Servidores y shell.","en":"Servers and shell."}'::jsonb),
-  (5, 'JavaScript', 58, false, '{"es":"ES6 y frontend.","en":"ES6 and frontend."}'::jsonb);
+insert into public.skills (position, name, detail, since, project) values
+  (0, 'Python', '{"es":"Odoo, ORM y scripting. Lo uso en Nexe.","en":"Odoo, ORM and scripting. I use it in Nexe."}'::jsonb, null, null),
+  (1, 'PostgreSQL', '{"es":"SQL y modelado de datos.","en":"SQL and data modelling."}'::jsonb, null, null),
+  (2, 'Odoo', '{"es":"Ventas, compras, CRM y MRP. Lo uso en Nexe.","en":"Sales, purchasing, CRM and MRP. I use it in Nexe."}'::jsonb, null, null),
+  (3, 'Docker', '{"es":"Self-hosting y despliegue.","en":"Self-hosting and deployment."}'::jsonb, null, null),
+  (4, 'Linux', '{"es":"Servidores y shell.","en":"Servers and shell."}'::jsonb, null, null),
+  (5, 'JavaScript', '{"es":"ES6 y frontend.","en":"ES6 and frontend."}'::jsonb, null, null);
 
 insert into public.experience (position, role, period, summary) values
   (0, 'Odoo senior developer', '{"es":"Actualidad","en":"Present"}'::jsonb, '{"es":"Ventas, compras, CRM, MRP y almacén, en empresas pequeñas y grandes.","en":"Sales, purchasing, CRM, MRP and inventory, in small and large companies."}'::jsonb),

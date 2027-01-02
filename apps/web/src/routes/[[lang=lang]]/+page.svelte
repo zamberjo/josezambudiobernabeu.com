@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { alternatePaths, localePath } from '@jzb/domain';
+	import { alternatePaths, localePath, placeAndTime } from '@jzb/domain';
 	import { lang, t } from '#lib/i18n.svelte.ts';
 	import About from '#lib/components/About.svelte';
 	import Blog from '#lib/components/Blog.svelte';
@@ -21,6 +21,8 @@
 	const site = $derived(view.site);
 	const ui = $derived(site.ui);
 	const origin = $derived(site.footer.siteUrl);
+	const since = (from: number | null) =>
+		from === null ? null : t(ui.since).replace('{from}', String(from));
 	const absolute = (path: string) => new URL(path, origin).href;
 </script>
 
@@ -81,7 +83,12 @@
 		<Section id="skills" title={t(ui.skillsTitle)}>
 			<ul class="rows double">
 				{#each view.skills as skill (skill.name)}
-					<Row title={skill.name}><p>{t(skill.detail)}</p></Row>
+					<Row title={skill.name}>
+						<p>{t(skill.detail)}</p>
+						{#if skill.project || skill.since}
+							<p>{placeAndTime(skill.project, since(skill.since))}</p>
+						{/if}
+					</Row>
 				{/each}
 			</ul>
 		</Section>

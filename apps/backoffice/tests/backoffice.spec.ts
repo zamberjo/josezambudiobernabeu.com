@@ -25,9 +25,13 @@ test('an editor can sign in, edit every kind of content and publish', async ({ p
 	await page.getByRole('link', { name: 'Python' }).click();
 	await page.waitForLoadState('networkidle');
 	await page.getByLabel('Detalle (es)').fill('Scripts y módulos');
+	await page.getByLabel('Desde (año)').fill('2015');
+	await page.getByLabel('Dónde se usó').fill('Un ERP');
 	await page.getByRole('button', { name: 'Guardar' }).click();
 	await expect(page.getByRole('status')).toContainText('Guardado');
 	await expect(page.getByLabel('Detalle (es)')).toHaveValue('Scripts y módulos');
+	await expect(page.getByLabel('Desde (año)')).toHaveValue('2015');
+	await expect(page.getByLabel('Dónde se usó')).toHaveValue('Un ERP');
 
 	// Server-side validation keeps what was typed and marks the field.
 	await page.getByLabel('Nombre').fill('');

@@ -121,6 +121,8 @@ export type Database = {
           level: number | null
           name: string | null
           position: number | null
+          project: string | null
+          since: number | null
         }
         Insert: {
           accent?: boolean | null
@@ -128,6 +130,8 @@ export type Database = {
           level?: number | null
           name?: string | null
           position?: number | null
+          project?: string | null
+          since?: number | null
         }
         Update: {
           accent?: boolean | null
@@ -135,6 +139,8 @@ export type Database = {
           level?: number | null
           name?: string | null
           position?: number | null
+          project?: string | null
+          since?: number | null
         }
         Relationships: []
       }
@@ -307,6 +313,8 @@ export type Database = {
           level: number
           name: string
           position: number
+          project: string | null
+          since: number | null
           updated_at: string
         }
         Insert: {
@@ -314,9 +322,11 @@ export type Database = {
           created_at?: string
           detail: Json
           id?: string
-          level: number
+          level?: number
           name: string
           position?: number
+          project?: string | null
+          since?: number | null
           updated_at?: string
         }
         Update: {
@@ -327,6 +337,8 @@ export type Database = {
           level?: number
           name?: string
           position?: number
+          project?: string | null
+          since?: number | null
           updated_at?: string
         }
         Relationships: []

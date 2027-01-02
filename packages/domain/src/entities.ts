@@ -12,6 +12,7 @@ const Slug = v.pipe(
 	v.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Must be lowercase words joined by hyphens')
 );
 const IsoDate = v.pipe(v.string(), v.isoDate('Must be a YYYY-MM-DD date'));
+const Year = v.pipe(v.number(), v.integer(), v.minValue(1980), v.maxValue(2100));
 const Url = v.pipe(v.string(), v.url('Must be an absolute URL'));
 /** Covers and images may be site-relative (`/assets/…`) or absolute (Supabase Storage). */
 const ImageSrc = v.pipe(
@@ -91,11 +92,11 @@ export type Project = v.InferOutput<typeof ProjectSchema>;
 
 export const SkillSchema = v.strictObject({
 	name: v.pipe(v.string(), v.nonEmpty()),
-	/** 0–100. No longer shown: a percentage says nothing. Goes with task 4.2 of docs/plan-mejoras.md. */
-	level: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)),
-	/** The colour of the meter that showed `level`; goes with it. */
-	accent: v.boolean(),
-	detail: LocalizedSchema
+	detail: LocalizedSchema,
+	/** The year of first use. */
+	since: v.nullable(Year),
+	/** Where it has been used. */
+	project: v.nullable(v.pipe(v.string(), v.nonEmpty()))
 });
 
 export type Skill = v.InferOutput<typeof SkillSchema>;
